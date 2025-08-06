@@ -1,0 +1,1160 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV Premium | Notifications Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(90deg, #3b82f6, #ef4444);
+        }
+        
+        .notification-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .notification-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .unread {
+            position: relative;
+            background-color: rgba(59, 130, 246, 0.05) !important;
+        }
+        
+        .dark .unread {
+            background-color: rgba(59, 130, 246, 0.15) !important;
+        }
+        
+        .unread::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: -8px;
+            width: 8px;
+            height: 8px;
+            background-color: #3b82f6;
+            border-radius: 50%;
+        }
+        
+        .page-transition {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dark .notification-card {
+            background-color: #1f2937;
+            border-color: #374151;
+        }
+        
+        .notification-type-badge {
+            font-size: 0.65rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .notification-priority-high {
+            border-left: 4px solid #ef4444;
+        }
+        
+        .notification-priority-medium {
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .notification-priority-low {
+            border-left: 4px solid #10b981;
+        }
+        
+        .notification-actions {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        
+        .notification-card:hover .notification-actions {
+            opacity: 1;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        .dark .custom-scrollbar::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #6b7280;
+        }
+        
+        .notification-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        
+        .notification-dot.unread {
+            background-color: #3b82f6;
+        }
+        
+        .notification-dot.read {
+            background-color: #9ca3af;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+    <!-- Universal Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-800 text-white z-50">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <div class="logo">
+                <a href="dashboard.html" class="flex items-center">
+                    <span class="ml-2 font-bold text-xl">VVV Platform</span>
+                </a>
+            </div>
+            <ul class="hidden md:flex space-x-4">
+                <li><a href='store.html'>Store</a></li>
+                <li><a href='dashboard.html'>Dashboard</a></li>
+                <li><a href='walletrechargepage.html'>Wallet</a></li>
+                <li><a href='#'>Orders</a></li>
+                <li><a href='accountsettings.html'>Account</a></li>
+            </ul>
+            <div class="user-actions flex items-center">
+                <a href="checkout.html" class="mr-4 relative">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-1.5 py-0.5 text-xs">0</span>
+                </a>
+                <a href="#" class="bg-yellow-500 text-black px-4 py-2 rounded font-medium hover:bg-yellow-600 transition">SignOut</a>
+                <button id="mobile-menu-button" class="md:hidden ml-4 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-700 p-4">
+            <ul class="space-y-3">
+                <li><a href='Store.html' class="block py-2">Store</a></li>
+                <li><a href='Dashboard.html' class="block py-2">Dashboard</a></li>
+                <li><a href='walletrechargepage.html' class="block py-2">Wallet</a></li>
+                <li><a href='Order.html' class="block py-2">Orders</a></li>
+                <li><a href='accountsettings.html' class="block py-2">Account</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="app" class="pt-16">
+        <!-- Notifications Header -->
+        <section class="py-8 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Notifications Center</h1>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Stay updated with your orders, rewards, and exclusive offers
+                        </p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-3">
+                        <div class="relative">
+                            <button id="notification-actions-btn" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition flex items-center">
+                                <i class="fas fa-ellipsis-h mr-2"></i>Actions
+                            </button>
+                            <div id="notification-actions-menu" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg z-10 border border-gray-200 dark:border-gray-700">
+                                <div class="py-1">
+                                    <button id="mark-all-read" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <i class="fas fa-check-circle mr-2"></i>Mark all as read
+                                    </button>
+                                    <button id="delete-all-read" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <i class="fas fa-trash-alt mr-2"></i>Delete all read
+                                    </button>
+                                    <button id="archive-all" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <i class="fas fa-archive mr-2"></i>Archive all
+                                    </button>
+                                    <button id="export-notifications" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <i class="fas fa-file-export mr-2"></i>Export as CSV
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="notification-settings" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition flex items-center">
+                            <i class="fas fa-cog mr-2"></i>Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications Content -->
+        <section class="py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Main Notifications Area -->
+                    <div class="w-full lg:w-2/3">
+                        <!-- Filter and Search Bar -->
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                            <!-- Filter Tabs -->
+                            <div class="flex border-b border-gray-200 dark:border-gray-700 overflow-x-auto pb-1 custom-scrollbar" style="min-width: 0;">
+                                <button class="notification-tab whitespace-nowrap px-4 py-3 font-medium text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400" data-filter="all">
+                                    All Notifications
+                                </button>
+                                <button class="notification-tab whitespace-nowrap px-4 py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400" data-filter="unread">
+                                    Unread
+                                </button>
+                                <button class="notification-tab whitespace-nowrap px-4 py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400" data-filter="orders">
+                                    Orders
+                                </button>
+                                <button class="notification-tab whitespace-nowrap px-4 py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400" data-filter="rewards">
+                                    Rewards
+                                </button>
+                                <button class="notification-tab whitespace-nowrap px-4 py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400" data-filter="promotions">
+                                    Promotions
+                                </button>
+                                <button class="notification-tab whitespace-nowrap px-4 py-3 font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400" data-filter="system">
+                                    System
+                                </button>
+                            </div>
+                            
+                            <!-- Search and Sort -->
+                            <div class="flex items-center space-x-2 w-full md:w-auto">
+                                <div class="relative flex-1 md:w-48">
+                                    <input type="text" id="notification-search" placeholder="Search notifications..." class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <div class="absolute left-3 top-2.5 text-gray-400">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                </div>
+                                <div class="relative">
+                                    <select id="notification-sort" class="appearance-none bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="newest">Newest first</option>
+                                        <option value="oldest">Oldest first</option>
+                                        <option value="priority">Priority</option>
+                                    </select>
+                                    <div class="absolute right-3 top-2.5 text-gray-400 pointer-events-none">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notifications List -->
+                        <div class="space-y-4">
+                            <!-- Today's Notifications -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300 flex items-center">
+                                    <i class="fas fa-calendar-day mr-2 text-blue-500"></i>Today
+                                </h3>
+                                
+                                <!-- Notification 1 - High Priority -->
+                                <div class="notification-card bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 transition unread notification-priority-high" data-type="rewards" data-read="false" data-priority="high" data-date="2023-11-10T10:42:00">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center text-purple-600 dark:text-purple-400 mr-4 mt-1">
+                                            <i class="fas fa-gift"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold">Double Points Activated!</h4>
+                                                    <span class="notification-type-badge bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 mt-1">Rewards</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <span class="text-xs text-gray-500 mr-2">10:42 AM</span>
+                                                    <button class="notification-star text-gray-400 hover:text-yellow-500 transition">
+                                                        <i class="far fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">
+                                                Your account has been credited with double points for your recent purchase. 250 points added! This is a limited time offer valid until November 15th.
+                                            </p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <div class="notification-actions flex space-x-2">
+                                                    <button class="notification-action px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
+                                                        View Points
+                                                    </button>
+                                                    <button class="notification-action px-3 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 text-xs rounded-full hover:bg-purple-100 dark:hover:bg-purple-900/50 transition">
+                                                        Shop More
+                                                    </button>
+                                                </div>
+                                                <div class="text-xs text-gray-500">
+                                                    <span class="notification-priority-label bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 px-2 py-0.5 rounded">High Priority</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Notification 2 - Medium Priority -->
+                                <div class="notification-card bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 transition unread notification-priority-medium" data-type="orders" data-read="false" data-priority="medium" data-date="2023-11-10T09:15:00">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center text-green-600 dark:text-green-400 mr-4 mt-1">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold">Order Shipped!</h4>
+                                                    <span class="notification-type-badge bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 mt-1">Order #VVV-2023-5874</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <span class="text-xs text-gray-500 mr-2">09:15 AM</span>
+                                                    <button class="notification-star text-gray-400 hover:text-yellow-500 transition">
+                                                        <i class="far fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">
+                                                Your order has been shipped via FedEx and will arrive in 2-3 business days. Tracking number: FX123456789. Expected delivery: Nov 12.
+                                            </p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <div class="notification-actions flex space-x-2">
+                                                    <button class="notification-action px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
+                                                        Track Order
+                                                    </button>
+                                                    <button class="notification-action px-3 py-1 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs rounded-full hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                                                        View Details
+                                                    </button>
+                                                </div>
+                                                <div class="text-xs text-gray-500">
+                                                    <span class="notification-priority-label bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 px-2 py-0.5 rounded">Medium Priority</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Notification 3 - Promotion -->
+                                <div class="notification-card bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 transition unread" data-type="promotions" data-read="false" data-priority="low" data-date="2023-11-10T08:30:00">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900 flex items-center justify-center text-red-600 dark:text-red-400 mr-4 mt-1">
+                                            <i class="fas fa-percentage"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold">Flash Sale: 40% Off Electronics</h4>
+                                                    <span class="notification-type-badge bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 mt-1">Limited Time</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <span class="text-xs text-gray-500 mr-2">08:30 AM</span>
+                                                    <button class="notification-star text-gray-400 hover:text-yellow-500 transition">
+                                                        <i class="far fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">
+                                                Today only! Get 40% off all electronics in our store. Use code FLASH40 at checkout. Offer ends at midnight.
+                                            </p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <div class="notification-actions flex space-x-2">
+                                                    <button class="notification-action px-3 py-1 bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs rounded-full hover:bg-red-100 dark:hover:bg-red-900/50 transition">
+                                                        Shop Now
+                                                    </button>
+                                                    <button class="notification-action px-3 py-1 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs rounded-full hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                                                        Copy Code
+                                                    </button>
+                                                </div>
+                                                <div class="text-xs text-gray-500">
+                                                    <span class="notification-priority-label bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-2 py-0.5 rounded">Low Priority</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Yesterday's Notifications -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300 flex items-center">
+                                    <i class="fas fa-calendar-week mr-2 text-purple-500"></i>Yesterday
+                                </h3>
+                                
+                                <!-- Notification 4 - Rewards -->
+                                <div class="notification-card bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 transition" data-type="rewards" data-read="true" data-priority="medium" data-date="2023-11-09T17:30:00">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-yellow-100 dark:bg-yellow-900 flex items-center justify-center text-yellow-600 dark:text-yellow-400 mr-4 mt-1">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold">New Tier Unlocked!</h4>
+                                                    <span class="notification-type-badge bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 mt-1">Gold Tier</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <span class="text-xs text-gray-500 mr-2">5:30 PM</span>
+                                                    <button class="notification-star text-yellow-500">
+                                                        <i class="fas fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">
+                                                Congratulations! You've reached Gold Tier status with 2,150 points. Enjoy your new benefits including free shipping, early access to sales, and exclusive coupons.
+                                            </p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <div class="notification-actions flex space-x-2">
+                                                    <button class="notification-action px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
+                                                        View Benefits
+                                                    </button>
+                                                    <button class="notification-action px-3 py-1 bg-yellow-50 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 text-xs rounded-full hover:bg-yellow-100 dark:hover:bg-yellow-900/50 transition">
+                                                        Share
+                                                    </button>
+                                                </div>
+                                                <div class="text-xs text-gray-500">
+                                                    <span class="notification-priority-label bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 px-2 py-0.5 rounded">Medium Priority</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Notification 5 - Orders -->
+                                <div class="notification-card bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 transition" data-type="orders" data-read="true" data-priority="low" data-date="2023-11-09T14:15:00">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400 mr-4 mt-1">
+                                            <i class="fas fa-shopping-bag"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold">Order Confirmed</h4>
+                                                    <span class="notification-type-badge bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 mt-1">Order #VVV-2023-5874</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <span class="text-xs text-gray-500 mr-2">2:15 PM</span>
+                                                    <button class="notification-star text-gray-400 hover:text-yellow-500 transition">
+                                                        <i class="far fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">
+                                                Your order has been confirmed and is being processed. Expected ship date: Today. You'll receive another notification when it ships.
+                                            </p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <div class="notification-actions flex space-x-2">
+                                                    <button class="notification-action px-3 py-1 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs rounded-full hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                                                        View Order
+                                                    </button>
+                                                </div>
+                                                <div class="text-xs text-gray-500">
+                                                    <span class="notification-priority-label bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-2 py-0.5 rounded">Low Priority</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Notification 6 - System -->
+                                <div class="notification-card bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 transition" data-type="system" data-read="true" data-priority="high" data-date="2023-11-09T11:00:00">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-400 mr-4 mt-1">
+                                            <i class="fas fa-cog"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold">Security Alert</h4>
+                                                    <span class="notification-type-badge bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 mt-1">System</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <span class="text-xs text-gray-500 mr-2">11:00 AM</span>
+                                                    <button class="notification-star text-gray-400 hover:text-yellow-500 transition">
+                                                        <i class="far fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">
+                                                We've detected a login to your account from a new device in New York, NY. If this wasn't you, please secure your account immediately.
+                                            </p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <div class="notification-actions flex space-x-2">
+                                                    <button class="notification-action px-3 py-1 bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs rounded-full hover:bg-red-100 dark:hover:bg-red-900/50 transition">
+                                                        Secure Account
+                                                    </button>
+                                                    <button class="notification-action px-3 py-1 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs rounded-full hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                                                        View Activity
+                                                    </button>
+                                                </div>
+                                                <div class="text-xs text-gray-500">
+                                                    <span class="notification-priority-label bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 px-2 py-0.5 rounded">High Priority</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- This Week's Notifications -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300 flex items-center">
+                                    <i class="fas fa-calendar mr-2 text-green-500"></i>This Week
+                                </h3>
+                                
+                                <!-- Notification 7 - VIP Event -->
+                                <div class="notification-card bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 transition" data-type="rewards" data-read="true" data-priority="medium" data-date="2023-11-07T10:30:00">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-pink-100 dark:bg-pink-900 flex items-center justify-center text-pink-600 dark:text-pink-400 mr-4 mt-1">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold">VIP Event Invitation</h4>
+                                                    <span class="notification-type-badge bg-pink-100 dark:bg-pink-900 text-pink-800 dark:text-pink-200 mt-1">Exclusive</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <span class="text-xs text-gray-500 mr-2">Tue, 10:30 AM</span>
+                                                    <button class="notification-star text-gray-400 hover:text-yellow-500 transition">
+                                                        <i class="far fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">
+                                                You're invited to our exclusive Gold Tier shopping event on November 15th. 20% off all purchases, private styling sessions, and champagne reception.
+                                            </p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <div class="notification-actions flex space-x-2">
+                                                    <button class="notification-action px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
+                                                        RSVP Now
+                                                    </button>
+                                                    <button class="notification-action px-3 py-1 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs rounded-full hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                                                        More Details
+                                                    </button>
+                                                </div>
+                                                <div class="text-xs text-gray-500">
+                                                    <span class="notification-priority-label bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 px-2 py-0.5 rounded">Medium Priority</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Notification 8 - Birthday Reward -->
+                                <div class="notification-card bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 transition" data-type="rewards" data-read="true" data-priority="low" data-date="2023-11-06T09:00:00">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900 flex items-center justify-center text-red-600 dark:text-red-400 mr-4 mt-1">
+                                            <i class="fas fa-birthday-cake"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold">Birthday Reward!</h4>
+                                                    <span class="notification-type-badge bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 mt-1">Special Offer</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <span class="text-xs text-gray-500 mr-2">Mon, 9:00 AM</span>
+                                                    <button class="notification-star text-yellow-500">
+                                                        <i class="fas fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">
+                                                Happy Birthday! Here's a special 15% off coupon just for you: BDAY15. Expires in 7 days. Plus, earn double points on all purchases this week!
+                                            </p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <div class="notification-actions flex space-x-2">
+                                                    <button class="notification-action px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
+                                                        Shop Now
+                                                    </button>
+                                                    <button class="notification-action px-3 py-1 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs rounded-full hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                                                        Copy Code
+                                                    </button>
+                                                </div>
+                                                <div class="text-xs text-gray-500">
+                                                    <span class="notification-priority-label bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-2 py-0.5 rounded">Low Priority</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Load More Button -->
+                            <div class="text-center mt-8">
+                                <button id="load-more-notifications" class="px-6 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                                    <i class="fas fa-chevron-down mr-2"></i>Load More Notifications
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notification Sidebar -->
+                    <div class="w-full lg:w-1/3 space-y-6">
+                        <!-- Quick Stats -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+                            <h3 class="font-bold text-lg mb-4">Notification Stats</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                                    <div class="text-blue-600 dark:text-blue-400 font-bold text-xl">8</div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">Total</div>
+                                </div>
+                                <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg">
+                                    <div class="text-purple-600 dark:text-purple-400 font-bold text-xl">3</div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">Unread</div>
+                                </div>
+                                <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+                                    <div class="text-green-600 dark:text-green-400 font-bold text-xl">4</div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">Rewards</div>
+                                </div>
+                                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg">
+                                    <div class="text-yellow-600 dark:text-yellow-400 font-bold text-xl">2</div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">High Priority</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notification Preferences -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 sticky top-24">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-bold text-lg">Notification Preferences</h3>
+                                <button class="text-blue-600 dark:text-blue-400 text-sm font-medium">Edit All</button>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-medium">Order Updates</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Shipping, delivery, returns</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" value="" class="sr-only peer" checked>
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-medium">Rewards & Points</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Earnings, redemptions</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" value="" class="sr-only peer" checked>
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-medium">VIP Events</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Exclusive shopping events</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" value="" class="sr-only peer" checked>
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-medium">Promotions</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Special offers, discounts</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" value="" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-medium">System Alerts</h4>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm">Security, account changes</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" value="" class="sr-only peer" checked>
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="pt-4 border-t border-gray-200 dark:border-gray-700 mt-4">
+                                    <h4 class="font-medium mb-2">Delivery Method</h4>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center">
+                                            <input id="push-notifications" name="delivery-method" type="radio" checked class="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500">
+                                            <label for="push-notifications" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                                                Push Notifications
+                                            </label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input id="email-notifications" name="delivery-method" type="radio" class="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500">
+                                            <label for="email-notifications" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                                                Email Notifications
+                                            </label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input id="both-methods" name="delivery-method" type="radio" class="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500">
+                                            <label for="both-methods" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                                                Both
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="pt-4 border-t border-gray-200 dark:border-gray-700 mt-4">
+                                    <h4 class="font-medium mb-2">Priority Settings</h4>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center">
+                                            <input id="high-priority" name="priority-settings" type="checkbox" checked class="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500">
+                                            <label for="high-priority" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                                                High Priority Alerts
+                                            </label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input id="sound-alerts" name="sound-settings" type="checkbox" class="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500">
+                                            <label for="sound-alerts" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                                                Sound for Urgent Notifications
+                                            </label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input id="vibrate-alerts" name="vibrate-settings" type="checkbox" checked class="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500">
+                                            <label for="vibrate-alerts" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                                                Vibrate for High Priority
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notification Categories -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+                            <h3 class="font-bold text-lg mb-4">Quick Filters</h3>
+                            <div class="space-y-2">
+                                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-filter="all">
+                                    <div class="flex items-center">
+                                        <span class="notification-dot" style="background-color: #6b7280;"></span>
+                                        <span>All Notifications</span>
+                                    </div>
+                                    <span class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded-full">8</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-filter="unread">
+                                    <div class="flex items-center">
+                                        <span class="notification-dot unread"></span>
+                                        <span>Unread</span>
+                                    </div>
+                                    <span class="text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 px-2 py-1 rounded-full">3</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-filter="orders">
+                                    <div class="flex items-center">
+                                        <span class="notification-dot" style="background-color: #3b82f6;"></span>
+                                        <span>Orders</span>
+                                    </div>
+                                    <span class="text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 px-2 py-1 rounded-full">2</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-filter="rewards">
+                                    <div class="flex items-center">
+                                        <span class="notification-dot" style="background-color: #8b5cf6;"></span>
+                                        <span>Rewards</span>
+                                    </div>
+                                    <span class="text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200 px-2 py-1 rounded-full">4</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-filter="promotions">
+                                    <div class="flex items-center">
+                                        <span class="notification-dot" style="background-color: #ef4444;"></span>
+                                        <span>Promotions</span>
+                                    </div>
+                                    <span class="text-xs bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200 px-2 py-1 rounded-full">1</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-filter="system">
+                                    <div class="flex items-center">
+                                        <span class="notification-dot" style="background-color: #6b7280;"></span>
+                                        <span>System</span>
+                                    </div>
+                                    <span class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded-full">1</span>
+                                </a>
+                                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-filter="starred">
+                                    <div class="flex items-center">
+                                        <span class="notification-dot" style="background-color: #f59e0b;"></span>
+                                        <span>Starred</span>
+                                    </div>
+                                    <span class="text-xs bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 px-2 py-1 rounded-full">2</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Premium Shopping</h3>
+                    <p class="text-gray-400">Your exclusive gateway to the world's best shopping experiences.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="store.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="Store2.html" class="text-gray-400 hover:text-white transition">Premuin Stores</a></li>
+                        <li><a href="Search.html" class="text-gray-400 hover:text-white transition">Categories</a></li>
+                        <li><a href="accountsettings.html" class="text-gray-400 hover:text-white transition">My Account</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href='faq.html' class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href='contactus.html' class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="termsandcondition.html" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates and offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 text-gray-800 rounded-l focus:outline-none w-full">
+                        <button class="bg-yellow-500 text-white px-4 rounded-r hover:bg-yellow-600 transition">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 VVV Premium Shopping. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dark Mode Toggle -->
+    <div class="fixed bottom-4 right-4">
+        <button id="dark-mode-toggle" class="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-700 shadow-lg flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+            <i class="fas fa-moon dark:hidden"></i>
+            <i class="fas fa-sun hidden dark:block"></i>
+        </button>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Notification actions menu toggle
+        document.getElementById('notification-actions-btn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('notification-actions-menu').classList.toggle('hidden');
+        });
+
+        // Close notification actions menu when clicking outside
+        document.addEventListener('click', function() {
+            document.getElementById('notification-actions-menu').classList.add('hidden');
+        });
+
+        // Mark all as read
+        document.getElementById('mark-all-read').addEventListener('click', function() {
+            const unreadNotifications = document.querySelectorAll('.unread');
+            const notificationBadge = document.querySelector('.fa-bell').nextElementSibling;
+            
+            unreadNotifications.forEach(notification => {
+                notification.classList.remove('unread');
+                notification.setAttribute('data-read', 'true');
+                notification.style.backgroundColor = '';
+            });
+            
+            // Update badge count
+            notificationBadge.textContent = '0';
+            notificationBadge.classList.remove('bg-red-500');
+            notificationBadge.classList.add('bg-gray-500');
+            
+            // Show toast notification
+            showToast('All notifications marked as read', 'success');
+        });
+
+        // Delete all read notifications
+        document.getElementById('delete-all-read').addEventListener('click', function() {
+            const readNotifications = document.querySelectorAll('.notification-card[data-read="true"]');
+            
+            if (readNotifications.length === 0) {
+                showToast('No read notifications to delete', 'info');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to delete all read notifications?')) {
+                readNotifications.forEach(notification => {
+                    notification.style.transition = 'all 0.3s ease';
+                    notification.style.opacity = '0';
+                    notification.style.height = '0';
+                    notification.style.margin = '0';
+                    notification.style.padding = '0';
+                    notification.style.border = 'none';
+                    
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                });
+                
+                showToast(`${readNotifications.length} read notifications deleted`, 'success');
+            }
+        });
+
+        // Archive all notifications
+        document.getElementById('archive-all').addEventListener('click', function() {
+            const notifications = document.querySelectorAll('.notification-card');
+            
+            if (notifications.length === 0) {
+                showToast('No notifications to archive', 'info');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to archive all notifications?')) {
+                notifications.forEach(notification => {
+                    notification.style.transition = 'all 0.3s ease';
+                    notification.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                });
+                
+                showToast(`${notifications.length} notifications archived`, 'success');
+            }
+        });
+
+        // Export notifications
+        document.getElementById('export-notifications').addEventListener('click', function() {
+            showToast('Exporting notifications as CSV...', 'info');
+            // In a real app, this would generate and download a CSV file
+            setTimeout(() => {
+                showToast('Notifications exported successfully', 'success');
+            }, 1500);
+        });
+
+        // Notification settings
+        document.getElementById('notification-settings').addEventListener('click', function() {
+            showToast('Redirecting to notification settings page...', 'info');
+        });
+
+        // Filter notifications
+        const tabs = document.querySelectorAll('.notification-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('text-blue-600', 'dark:text-blue-400', 'border-blue-600', 'dark:border-blue-400'));
+                tabs.forEach(t => t.classList.add('text-gray-600', 'dark:text-gray-400', 'hover:text-blue-600', 'dark:hover:text-blue-400'));
+                this.classList.remove('text-gray-600', 'dark:text-gray-400', 'hover:text-blue-600', 'dark:hover:text-blue-400');
+                this.classList.add('text-blue-600', 'dark:text-blue-400', 'border-blue-600', 'dark:border-blue-400');
+                
+                // Filter notifications
+                const filter = this.getAttribute('data-filter');
+                const notifications = document.querySelectorAll('.notification-card');
+                
+                notifications.forEach(notification => {
+                    if (filter === 'all') {
+                        notification.style.display = 'block';
+                    } else if (filter === 'unread') {
+                        if (notification.getAttribute('data-read') === 'false') {
+                            notification.style.display = 'block';
+                        } else {
+                            notification.style.display = 'none';
+                        }
+                    } else if (filter === 'starred') {
+                        const starIcon = notification.querySelector('.notification-star i');
+                        if (starIcon.classList.contains('fas')) {
+                            notification.style.display = 'block';
+                        } else {
+                            notification.style.display = 'none';
+                        }
+                    } else {
+                        if (notification.getAttribute('data-type') === filter) {
+                            notification.style.display = 'block';
+                        } else {
+                            notification.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // Quick filters in sidebar
+        const quickFilters = document.querySelectorAll('[data-filter]');
+        quickFilters.forEach(filter => {
+            filter.addEventListener('click', function(e) {
+                e.preventDefault();
+                const filterType = this.getAttribute('data-filter');
+                
+                // Find and click the corresponding tab
+                tabs.forEach(tab => {
+                    if (tab.getAttribute('data-filter') === filterType) {
+                        tab.click();
+                    }
+                });
+            });
+        });
+
+        // Search notifications
+        document.getElementById('notification-search').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const notifications = document.querySelectorAll('.notification-card');
+            
+            notifications.forEach(notification => {
+                const title = notification.querySelector('h4').textContent.toLowerCase();
+                const content = notification.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                    notification.style.display = 'block';
+                } else {
+                    notification.style.display = 'none';
+                }
+            });
+        });
+
+        // Sort notifications
+        document.getElementById('notification-sort').addEventListener('change', function() {
+            const sortBy = this.value;
+            const notificationsContainer = document.querySelector('.space-y-4');
+            const notifications = Array.from(document.querySelectorAll('.notification-card'));
+            
+            notifications.sort((a, b) => {
+                if (sortBy === 'newest') {
+                    return new Date(b.getAttribute('data-date')) - new Date(a.getAttribute('data-date'));
+                } else if (sortBy === 'oldest') {
+                    return new Date(a.getAttribute('data-date')) - new Date(b.getAttribute('data-date'));
+                } else if (sortBy === 'priority') {
+                    const priorityOrder = { 'high': 3, 'medium': 2, 'low': 1 };
+                    return priorityOrder[b.getAttribute('data-priority')] - priorityOrder[a.getAttribute('data-priority')];
+                }
+                return 0;
+            });
+            
+            // Re-append notifications in sorted order
+            notifications.forEach(notification => {
+                notificationsContainer.appendChild(notification);
+            });
+        });
+
+        // Star/unstar notifications
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('notification-star') || e.target.closest('.notification-star')) {
+                const starBtn = e.target.classList.contains('notification-star') ? e.target : e.target.closest('.notification-star');
+                const starIcon = starBtn.querySelector('i');
+                
+                if (starIcon.classList.contains('far')) {
+                    starIcon.classList.remove('far');
+                    starIcon.classList.add('fas', 'text-yellow-500');
+                } else {
+                    starIcon.classList.remove('fas', 'text-yellow-500');
+                    starIcon.classList.add('far');
+                }
+            }
+        });
+
+        // Mark as read when clicked
+        const notificationCards = document.querySelectorAll('.notification-card');
+        notificationCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Don't mark as read if clicking an action button or star
+                if (!e.target.classList.contains('notification-action') && 
+                    !e.target.classList.contains('notification-star') && 
+                    !e.target.closest('.notification-action') && 
+                    !e.target.closest('.notification-star')) {
+                    
+                    if (this.classList.contains('unread')) {
+                        this.classList.remove('unread');
+                        this.setAttribute('data-read', 'true');
+                        this.style.backgroundColor = '';
+                        
+                        // Update badge count
+                        const notificationBadge = document.querySelector('.fa-bell').nextElementSibling;
+                        const currentCount = parseInt(notificationBadge.textContent);
+                        if (currentCount > 0) {
+                            notificationBadge.textContent = currentCount - 1;
+                            
+                            if (currentCount - 1 === 0) {
+                                notificationBadge.classList.remove('bg-red-500');
+                                notificationBadge.classList.add('bg-gray-500');
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        // Load more notifications
+        document.getElementById('load-more-notifications').addEventListener('click', function() {
+            // Simulate loading more notifications
+            showToast('Loading more notifications...', 'info');
+            
+            setTimeout(() => {
+                // In a real app, this would fetch more notifications from the server
+                showToast('No more notifications to load', 'info');
+            }, 1000);
+        });
+
+        // Dark mode toggle
+        document.getElementById('dark-mode-toggle').addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('darkMode', document.documentElement.classList.contains('dark') ? 'enabled' : 'disabled');
+        });
+        
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.documentElement.classList.add('dark');
+        }
+
+        // Toast notification function
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-4 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-lg shadow-lg text-white font-medium flex items-center ${type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500'}`;
+            toast.innerHTML = `
+                ${type === 'success' ? '<i class="fas fa-check-circle mr-2"></i>' : 
+                  type === 'error' ? '<i class="fas fa-exclamation-circle mr-2"></i>' : 
+                  '<i class="fas fa-info-circle mr-2"></i>'}
+                ${message}
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transition = 'opacity 0.5s ease';
+                toast.style.opacity = '0';
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

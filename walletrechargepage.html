@@ -1,0 +1,1299 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV - Digital Wallet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .card-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+        .card-gradient-secondary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.2);
+        }
+        .tab-active {
+            border-bottom: 3px solid #667eea;
+            color: #667eea;
+            font-weight: 600;
+        }
+        .payment-method:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        .transaction-row:hover {
+            background-color: #f8fafc;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        .floating-label {
+            position: absolute;
+            pointer-events: none;
+            left: 12px;
+            top: 12px;
+            transition: 0.2s ease all;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+        input:focus ~ .floating-label,
+        input:not(:placeholder-shown) ~ .floating-label {
+            top: -8px;
+            left: 8px;
+            font-size: 12px;
+            background-color: white;
+            padding: 0 4px;
+            color: #667eea;
+        }
+        .input-container {
+            position: relative;
+            margin-top: 20px;
+        }
+        .card-chip {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            width: 40px;
+            height: 30px;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-chip::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(255,255,255,0.3) 0%, 
+                rgba(255,255,255,0) 50%, 
+                rgba(255,255,255,0.3) 100%);
+        }
+        .wave-pattern {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' opacity='.25' fill='%23000'/%3E%3Cpath d='M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z' opacity='.5' fill='%23000'/%3E%3Cpath d='M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z' fill='%23000'/%3E%3C/svg%3E");
+            background-size: 1200px 120px;
+            opacity: 0.1;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="#" class="text-2xl font-bold text-indigo-600 flex items-center">
+                    <i class="fas fa-wallet mr-2"></i>
+                    <span>VVV</span>
+                </a>
+                <span class="hidden md:inline text-gray-500 font-medium">Payments</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="store.html" class="hover:text-indigo-600 transition-colors">Store</a>
+                <a href="dashboard.html" class="hover:text-indigo-600 transition-colors">Dashboard</a>
+                <a href="transactions.html" class="text-indigo-600 font-medium">Wallet</a>
+                <a href="#" class="hover:text-indigo-600 transition-colors">Orders</a>
+                <a href="accountsettings.html" class="hover:text-indigo-600 transition-colors">Account</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-moon text-gray-600"></i>
+                </button>
+                <div class="relative">
+                    <button class="flex items-center space-x-2 focus:outline-none">
+                        <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center">
+                            <span class="text-indigo-600 font-medium">U</span>
+                        </div>
+                        <span class="hidden md:inline">User</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden bg-white shadow-sm sticky top-16 z-10">
+        <div class="container mx-auto px-4 py-2 flex justify-between overflow-x-auto">
+            <a href="search.html" class="px-3 py-2 text-sm hover:text-indigo-600">Categories</a>
+            <a href="store.html" class="px-3 py-2 text-sm hover:text-indigo-600">Stores</a>
+            <a href="dashboard.html" class="px-3 py-2 text-sm hover:text-indigo-600">Dashboard</a>
+            <a href="hubPickupPage.html" class="px-3 py-2 text-sm hover:text-indigo-600">Hubs</a>
+            <a href="#" class="px-3 py-2 text-sm hover:text-indigo-600">Club</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Sidebar -->
+            <aside class="w-full md:w-64 flex-shrink-0">
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
+                            <span class="text-indigo-600 font-medium">U</span>
+                        </div>
+                        <div>
+                            <h3 class="font-medium">Welcome, User</h3>
+                            <p class="text-xs text-gray-500 flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-1"></span>
+                                Premium Member
+                            </p>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <a href="dashboard.html" class="block py-2 px-3 rounded hover:bg-indigo-50 text-gray-700 transition-colors flex items-center">
+                            <i class="fas fa-tachometer-alt mr-2 text-gray-500"></i>
+                            Dashboard
+                        </a>
+                        <a href="transactions.html" class="block py-2 px-3 rounded bg-indigo-50 text-indigo-600 flex items-center">
+                            <i class="fas fa-wallet mr-2 text-indigo-600"></i>
+                            My Wallet
+                        </a>
+                        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 text-gray-700 transition-colors flex items-center">
+                            <i class="fas fa-shopping-bag mr-2 text-gray-500"></i>
+                            Orders
+                        </a>
+                        <a href="accountsettings.html" class="block py-2 px-3 rounded hover:bg-indigo-50 text-gray-700 transition-colors flex items-center">
+                            <i class="fas fa-cog mr-2 text-gray-500"></i>
+                            Account Settings
+                        </a>
+                        <a href="#" class="block py-2 px-3 rounded hover:bg-indigo-50 text-gray-700 transition-colors flex items-center">
+                            <i class="fas fa-sign-out-alt mr-2 text-gray-500"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="font-medium mb-4">Quick Actions</h3>
+                    <button class="w-full bg-indigo-600 text-white py-3 px-4 rounded-lg mb-3 hover:bg-indigo-700 transition flex items-center justify-center">
+                        <i class="fas fa-exchange-alt mr-2"></i>
+                        Transfer Funds
+                    </button>
+                    <button class="w-full border border-indigo-600 text-indigo-600 py-3 px-4 rounded-lg hover:bg-indigo-50 transition flex items-center justify-center">
+                        <i class="fas fa-hand-holding-usd mr-2"></i>
+                        Request Payment
+                    </button>
+                    
+                    <div class="mt-6 pt-4 border-t border-gray-100">
+                        <h4 class="text-sm font-medium text-gray-700 mb-3">Recent Contacts</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                    <span class="text-blue-600 text-sm">JD</span>
+                                </div>
+                                <span class="text-sm">John Doe</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                    <span class="text-green-600 text-sm">AS</span>
+                                </div>
+                                <span class="text-sm">Alice Smith</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                                    <span class="text-purple-600 text-sm">RJ</span>
+                                </div>
+                                <span class="text-sm">Robert Johnson</span>
+                            </div>
+                        </div>
+                        <button class="mt-3 text-indigo-600 hover:text-indigo-800 text-sm flex items-center">
+                            <i class="fas fa-plus mr-1"></i> Add New
+                        </button>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Main Wallet Content -->
+            <div class="flex-1">
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                        <div>
+                            <h1 class="text-2xl font-bold mb-1">My Wallet</h1>
+                            <p class="text-gray-600">Manage your funds and payment methods</p>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <button class="bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition flex items-center">
+                                <i class="fas fa-plus mr-2"></i> Add Money
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Balance Card -->
+                    <div class="card-gradient rounded-xl p-6 text-white mb-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-8 -mt-8"></div>
+                        <div class="absolute bottom-0 right-0 w-16 h-16 bg-white opacity-10 rounded-full -mr-4 -mb-4"></div>
+                        <p class="text-sm opacity-80 mb-1">Available Balance</p>
+                        <h2 class="text-3xl font-bold mb-2">$1,245.50</h2>
+                        <p class="text-sm opacity-80">≈  ₦950,000.00</p>
+                        <div class="flex mt-6 space-x-3">
+                            <div class="bg-white bg-opacity-20 rounded-lg px-3 py-1 text-xs">VVV Card</div>
+                            <div class="bg-white bg-opacity-20 rounded-lg px-3 py-1 text-xs">Premium</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                        <div class="bg-white border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-gray-500">Total Deposits</p>
+                                    <h3 class="text-lg font-semibold">$2,450.00</h3>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                    <i class="fas fa-arrow-down text-green-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-gray-500">Total Withdrawals</p>
+                                    <h3 class="text-lg font-semibold">$1,204.50</h3>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+                                    <i class="fas fa-arrow-up text-red-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-gray-500">Monthly Savings</p>
+                                    <h3 class="text-lg font-semibold">$150.00</h3>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fas fa-piggy-bank text-blue-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Wallet Tabs -->
+                    <div class="border-b border-gray-200 mb-6 overflow-x-auto">
+                        <div class="flex space-x-8 min-w-max">
+                            <button id="deposit-tab" class="py-3 px-1 tab-active">Deposit</button>
+                            <button id="withdraw-tab" class="py-3 px-1 text-gray-500 hover:text-indigo-600">Withdraw</button>
+                            <button id="transactions-tab" class="py-3 px-1 text-gray-500 hover:text-indigo-600">Transactions</button>
+                            <button id="cards-tab" class="py-3 px-1 text-gray-500 hover:text-indigo-600">Cards</button>
+                            <button id="settings-tab" class="py-3 px-1 text-gray-500 hover:text-indigo-600">Settings</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Deposit Content -->
+                    <div id="deposit-content" class="wallet-tab-content">
+                        <h3 class="text-lg font-medium mb-4">Deposit Funds</h3>
+                        <p class="text-gray-600 mb-6">Add money to your VVV wallet using any of the payment methods below.</p>
+                        
+                        <form 
+                            id="depositForm" 
+                            action="/wallet/deposit" 
+                            method="POST" 
+                            class="bg-white border border-gray-200 rounded-lg p-6 space-y-4"
+                        >
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Deposit Funds</h3>
+                            
+                            <div class="relative">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Amount</label>
+                                <div class="flex items-center">
+                                    <input 
+                                        type="number" 
+                                        name="amount" 
+                                        id="depositAmount" 
+                                        required 
+                                        min="1" 
+                                        step="0.01" 
+                                        placeholder="Enter deposit amount" 
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="relative">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Currency</label>
+                                <select 
+                                    name="currency" 
+                                    id="depositCurrency" 
+                                    required 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                >
+                                    <option value="">Select Currency</option>
+                                    <option value="XAF">CFA (XAF)</option>
+                                    <option value="NGN">Naira (NGN)</option>
+                                    <option value="KES">Kenya Shilling (KES)</option>
+                                    <option value="AED">AED</option>
+                                    <option value="USD">USD</option>
+                                </select>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <p id="usdPreview" class="text-sm text-gray-700 font-medium">
+                                    USD: $0.00
+                                </p>
+                            </div>
+                            
+                            <button 
+                                type="submit" 
+                                class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition-colors"
+                            >
+                                Deposit Funds
+                            </button>
+                        </form>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-700 mb-4">Select Payment Method</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <!-- Payment Method Cards -->
+                                <div class="payment-method bg-white border border-gray-200 rounded-lg p-4 cursor-pointer transition">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                            <i class="fas fa-mobile-alt text-blue-600"></i>
+                                        </div>
+                                        <h5 class="font-medium">Mobile Money</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Deposit via M-Pesa, MTN MoMo, Airtel Money, etc.</p>
+                                    <div class="mt-3 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Fee: 1.5%</span>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Instant</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method bg-white border border-gray-200 rounded-lg p-4 cursor-pointer transition">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                            <i class="fas fa-university text-green-600"></i>
+                                        </div>
+                                        <h5 class="font-medium">Bank Transfer</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Direct transfer from your bank account</p>
+                                    <div class="mt-3 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Fee: Free</span>
+                                        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">1-3 days</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method bg-white border border-gray-200 rounded-lg p-4 cursor-pointer transition">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                                            <i class="far fa-credit-card text-purple-600"></i>
+                                        </div>
+                                        <h5 class="font-medium">Debit/Credit Card</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Visa, Mastercard, Verve, etc.</p>
+                                    <div class="mt-3 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Fee: 2.5%</span>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Instant</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method bg-white border border-gray-200 rounded-lg p-4 cursor-pointer transition">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center mr-3">
+                                            <i class="fas fa-code text-yellow-600"></i>
+                                        </div>
+                                        <h5 class="font-medium">USSD</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Make payments via USSD code</p>
+                                    <div class="mt-3 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Fee: 1%</span>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Instant</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method bg-white border border-gray-200 rounded-lg p-4 cursor-pointer transition">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                            <i class="fab fa-paypal text-blue-600"></i>
+                                        </div>
+                                        <h5 class="font-medium">PayPal</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Send money via PayPal</p>
+                                    <div class="mt-3 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Fee: 3%</span>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Instant</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method bg-white border border-gray-200 rounded-lg p-4 cursor-pointer transition">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center mr-3">
+                                            <i class="fab fa-bitcoin text-orange-600"></i>
+                                        </div>
+                                        <h5 class="font-medium">Cryptocurrency</h5>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Bitcoin, USDT, Ethereum, etc.</p>
+                                    <div class="mt-3 flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">Fee: 0.5%</span>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Instant</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="mt-6 text-indigo-600 hover:text-indigo-800 flex items-center transition-colors">
+                                <span>Show More Payment Options</span>
+                                <i class="fas fa-chevron-down ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Withdraw Content (Hidden by default) -->
+                    <div id="withdraw-content" class="wallet-tab-content hidden">
+                        <h3 class="text-lg font-medium mb-4">Withdraw Funds</h3>
+                        <p class="text-gray-600 mb-6">Transfer money from your VVV wallet to your bank account or mobile money.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-700 mb-4">Withdrawal Details</h4>
+                                
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Amount</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">$</span>
+                                        <input type="number" class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="0.00">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Withdrawal Method</label>
+                                    <select class="w-full py-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                        <option>Bank Transfer</option>
+                                        <option>Mobile Money</option>
+                                        <option>PayPal</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Account Details</label>
+                                    <select class="w-full py-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                        <option>GTBank - •••• 4567</option>
+                                        <option>MTN MoMo - •••• 8910</option>
+                                    </select>
+                                </div>
+                                
+                                <button class="w-full bg-indigo-600 text-white py-3 px-4 rounded-lg hover:bg-indigo-700 transition flex items-center justify-center">
+                                    <i class="fas fa-paper-plane mr-2"></i>
+                                    Request Withdrawal
+                                </button>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-700 mb-4">Withdrawal Limits</h4>
+                                
+                                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-sm text-gray-600">Daily Limit</span>
+                                        <span class="text-sm font-medium">$5,000</span>
+                                    </div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-sm text-gray-600">Weekly Limit</span>
+                                        <span class="text-sm font-medium">$20,000</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-sm text-gray-600">Minimum Withdrawal</span>
+                                        <span class="text-sm font-medium">$10</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-blue-50 rounded-lg p-4">
+                                    <h5 class="text-sm font-medium text-blue-800 mb-2">Processing Time</h5>
+                                    <p class="text-sm text-blue-700">Withdrawals are typically processed within 1-3 business days. Mobile money transfers may be instant.</p>
+                                </div>
+                                
+                                <div class="mt-4 bg-yellow-50 rounded-lg p-4">
+                                    <h5 class="text-sm font-medium text-yellow-800 mb-2">Important Notice</h5>
+                                    <p class="text-sm text-yellow-700">For security reasons, withdrawals to new accounts may take up to 24 hours to process for the first time.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Transactions Content (Hidden by default) -->
+                    <div id="transactions-content" class="wallet-tab-content hidden">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                            <h3 class="text-lg font-medium">Transaction History</h3>
+                            <div class="flex space-x-3">
+                                <div class="relative">
+                                    <select class="appearance-none px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm pr-8">
+                                        <option>All Transactions</option>
+                                        <option>Deposits</option>
+                                        <option>Withdrawals</option>
+                                        <option>Payments</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down absolute right-3 top-3 text-gray-400 text-xs"></i>
+                                </div>
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm flex items-center">
+                                    <i class="fas fa-filter mr-2"></i> Filter
+                                </button>
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm flex items-center">
+                                    <i class="fas fa-file-export mr-2"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr class="transaction-row">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Jun 15, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                                    <i class="fas fa-arrow-down text-green-600 text-xs"></i>
+                                                </div>
+                                                Deposit via Paystack
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-medium">+$100.00</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-600 hover:text-indigo-900">
+                                            <a href="#" class="flex items-center">
+                                                <span>View</span>
+                                                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr class="transaction-row">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Jun 12, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mr-3">
+                                                    <i class="fas fa-arrow-up text-red-600 text-xs"></i>
+                                                </div>
+                                                Payment to Store #4567
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600 font-medium">-$45.20</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-600 hover:text-indigo-900">
+                                            <a href="#" class="flex items-center">
+                                                <span>View</span>
+                                                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr class="transaction-row">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Jun 10, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mr-3">
+                                                    <i class="fas fa-arrow-up text-red-600 text-xs"></i>
+                                                </div>
+                                                Withdrawal to GTBank
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600 font-medium">-$200.00</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-600 hover:text-indigo-900">
+                                            <a href="#" class="flex items-center">
+                                                <span>View</span>
+                                                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr class="transaction-row">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Jun 5, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                                    <i class="fas fa-arrow-down text-green-600 text-xs"></i>
+                                                </div>
+                                                Deposit via MTN MoMo
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-medium">+$50.00</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-600 hover:text-indigo-900">
+                                            <a href="#" class="flex items-center">
+                                                <span>View</span>
+                                                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr class="transaction-row">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Jun 1, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                                    <i class="fas fa-arrow-down text-green-600 text-xs"></i>
+                                                </div>
+                                                Referral Bonus
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-medium">+$10.00</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-600 hover:text-indigo-900">
+                                            <a href="#" class="flex items-center">
+                                                <span>View</span>
+                                                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row items-center justify-between mt-6">
+                            <div class="mb-4 md:mb-0">
+                                <p class="text-sm text-gray-700">
+                                    Showing <span class="font-medium">1</span> to <span class="font-medium">5</span> of <span class="font-medium">24</span> results
+                                </p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 text-sm flex items-center">
+                                    <i class="fas fa-chevron-left mr-1 text-xs"></i> Previous
+                                </button>
+                                <button class="px-3 py-1 bg-indigo-600 text-white rounded text-sm">1</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 text-sm">2</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 text-sm">3</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 text-sm flex items-center">
+                                    Next <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cards Content (Hidden by default) -->
+                    <div id="cards-content" class="wallet-tab-content hidden">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                            <h3 class="text-lg font-medium">My Payment Cards</h3>
+                            <button id="add-card-btn" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm flex items-center">
+                                <i class="fas fa-plus mr-2"></i> Add New Card
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Card 1 -->
+                            <div class="card-gradient rounded-xl p-6 text-white relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-8 -mt-8"></div>
+                                <div class="absolute bottom-0 right-0 w-16 h-16 bg-white opacity-10 rounded-full -mr-4 -mb-4"></div>
+                                <div class="flex justify-between items-start mb-8">
+                                    <div>
+                                        <p class="text-xs opacity-80 mb-1">Balance</p>
+                                        <h4 class="text-xl font-bold">$1,245.50</h4>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-xs opacity-80 mb-1">Expires</p>
+                                        <h4 class="text-sm font-medium">06/25</h4>
+                                    </div>
+                                </div>
+                                <div class="flex items-center mb-6">
+                                    <div class="card-chip mr-3"></div>
+                                    <div>
+                                        <p class="text-xs opacity-80 mb-1">Card Number</p>
+                                        <h4 class="text-lg font-medium tracking-wider">•••• •••• •••• 4567</h4>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <p class="text-xs opacity-80 mb-1">Card Holder</p>
+                                        <h4 class="text-sm font-medium">John Doe</h4>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button class="w-8 h-8 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition">
+                                            <i class="fas fa-pen text-xs"></i>
+                                        </button>
+                                        <button class="w-8 h-8 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition">
+                                            <i class="fas fa-trash text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 2 -->
+                            <div class="card-gradient-secondary rounded-xl p-6 text-white relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-8 -mt-8"></div>
+                                <div class="absolute bottom-0 right-0 w-16 h-16 bg-white opacity-10 rounded-full -mr-4 -mb-4"></div>
+                                <div class="flex justify-between items-start mb-8">
+                                    <div>
+                                        <p class="text-xs opacity-80 mb-1">Balance</p>
+                                        <h4 class="text-xl font-bold">$350.00</h4>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-xs opacity-80 mb-1">Expires</p>
+                                        <h4 class="text-sm font-medium">09/24</h4>
+                                    </div>
+                                </div>
+                                <div class="flex items-center mb-6">
+                                    <div class="card-chip mr-3"></div>
+                                    <div>
+                                        <p class="text-xs opacity-80 mb-1">Card Number</p>
+                                        <h4 class="text-lg font-medium tracking-wider">•••• •••• •••• 8910</h4>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <p class="text-xs opacity-80 mb-1">Card Holder</p>
+                                        <h4 class="text-sm font-medium">John Doe</h4>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button class="w-8 h-8 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition">
+                                            <i class="fas fa-pen text-xs"></i>
+                                        </button>
+                                        <button class="w-8 h-8 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-30 transition">
+                                            <i class="fas fa-trash text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Add New Card Form (Hidden by default) -->
+                        <div id="add-card-form" class="mt-8 hidden">
+                            <div class="bg-white border border-gray-200 rounded-xl p-6">
+                                <h4 class="text-lg font-medium mb-4">Add New Card</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="input-container">
+                                        <input type="text" class="w-full py-3 px-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder=" ">
+                                        <label class="floating-label">Card Number</label>
+                                    </div>
+                                    <div class="input-container">
+                                        <input type="text" class="w-full py-3 px-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder=" ">
+                                        <label class="floating-label">Card Holder Name</label>
+                                    </div>
+                                    <div class="input-container">
+                                        <input type="text" class="w-full py-3 px-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder=" ">
+                                        <label class="floating-label">Expiration Date</label>
+                                    </div>
+                                    <div class="input-container">
+                                        <input type="text" class="w-full py-3 px-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder=" ">
+                                        <label class="floating-label">CVV</label>
+                                    </div>
+                                </div>
+                                <div class="mt-6 flex space-x-3">
+                                    <button class="bg-indigo-600 text-white py-3 px-6 rounded-lg hover:bg-indigo-700 transition">
+                                        Save Card
+                                    </button>
+                                    <button id="cancel-add-card" class="border border-gray-300 text-gray-700 py-3 px-6 rounded-lg hover:bg-gray-50 transition">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Settings Content (Hidden by default) -->
+                    <div id="settings-content" class="wallet-tab-content hidden">
+                        <h3 class="text-lg font-medium mb-6">Wallet Settings</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-700 mb-4">Security Settings</h4>
+                                
+                                <div class="flex items-center justify-between mb-4 p-4 border border-gray-200 rounded-lg hover:border-indigo-300 transition">
+                                    <div>
+                                        <h5 class="text-sm font-medium">Two-Factor Authentication</h5>
+                                        <p class="text-xs text-gray-600">Add an extra layer of security to your wallet</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between mb-4 p-4 border border-gray-200 rounded-lg hover:border-indigo-300 transition">
+                                    <div>
+                                        <h5 class="text-sm font-medium">Email Notifications</h5>
+                                        <p class="text-xs text-gray-600">Receive email alerts for transactions</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-indigo-300 transition">
+                                    <div>
+                                        <h5 class="text-sm font-medium">SMS Notifications</h5>
+                                        <p class="text-xs text-gray-600">Receive text alerts for transactions</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="mt-6 p-4 border border-gray-100">
+                                    <h5 class="text-sm font-medium mb-2">Login Activity</h5>
+                                    <p class="text-xs text-gray-600 mb-3">Review recent login attempts to your account</p>
+                                    <button class="text-indigo-600 hover:text-indigo-800 text-sm flex items-center">
+                                        <span>View Activity</span>
+                                        <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-700 mb-4">Transaction Limits</h4>
+                                
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Daily Deposit Limit</label>
+                                    <input type="number" class="w-full py-3 px-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="$5,000">
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Daily Withdrawal Limit</label>
+                                    <input type="number" class="w-full py-3 px-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="$2,000">
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Single Transaction Limit</label>
+                                    <input type="number" class="w-full py-3 px-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="$1,000">
+                                </div>
+                                
+                                <button class="w-full bg-indigo-600 text-white py-3 px-4 rounded-lg hover:bg-indigo-700 transition flex items-center justify-center">
+                                    <i class="fas fa-save mr-2"></i>
+                                    Save Settings
+                                </button>
+                                
+                                <div class="mt-6 bg-red-50 rounded-lg p-4">
+                                    <h5 class="text-sm font-medium text-red-800 mb-2">Danger Zone</h5>
+                                    <p class="text-sm text-red-700 mb-3">These actions are irreversible. Proceed with caution.</p>
+                                    <button class="text-red-600 hover:text-red-800 text-sm flex items-center">
+                                        <i class="fas fa-lock mr-2"></i>
+                                        Freeze Wallet
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="text-sm font-medium text-gray-700 mb-4">Wallet PIN</h4>
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <p class="text-sm text-gray-600 mb-4">Set a 4-digit PIN for authorizing transactions</p>
+                                <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm flex items-center">
+                                    <i class="fas fa-key mr-2"></i>
+                                    Set PIN
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="text-sm font-medium text-gray-700 mb-4">Linked Accounts</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-indigo-300 transition">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                            <i class="fas fa-university text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-sm font-medium">GTBank</span>
+                                            <p class="text-xs text-gray-500">•••• 4567</p>
+                                        </div>
+                                    </div>
+                                    <button class="text-red-600 hover:text-red-800 text-sm">
+                                        Remove
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-indigo-300 transition">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                            <i class="fas fa-mobile-alt text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-sm font-medium">MTN MoMo</span>
+                                            <p class="text-xs text-gray-500">•••• 8910</p>
+                                        </div>
+                                    </div>
+                                    <button class="text-red-600 hover:text-red-800 text-sm">
+                                        Remove
+                                    </button>
+                                </div>
+                                
+                                <button class="mt-3 text-indigo-600 hover:text-indigo-800 flex items-center text-sm">
+                                    <i class="fas fa-plus mr-2"></i> Link New Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promo Banner -->
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-6 text-white mb-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-8 -mt-8"></div>
+                    <div class="absolute bottom-0 right-0 w-16 h-16 bg-white opacity-10 rounded-full -mr-4 -mb-4"></div>
+                    <h3 class="text-xl font-bold mb-2">Upgrade to Premium</h3>
+                    <p class="text-sm opacity-90 mb-4">Get higher limits, lower fees, and exclusive benefits with our Premium membership.</p>
+                    <button class="bg-white text-indigo-600 py-2 px-4 rounded-lg hover:bg-opacity-90 transition font-medium">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4 flex items-center">
+                        <i class="fas fa-wallet mr-2"></i>
+                        VVV Wallet
+                    </h3>
+                    <p class="text-gray-400 text-sm mb-4">Your secure digital wallet for all transactions.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-apple"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-google-play"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 uppercase">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="store.html" class="text-gray-400 hover:text-white transition-colors text-sm">Home</a></li>
+                        <li><a href="wishlist.html" class="text-gray-400 hover:text-white transition-colors text-sm">Stores</a></li>
+                        <li><a href="search.html" class="text-gray-400 hover:text-white transition-colors text-sm">Categories</a></li>
+                        <li><a href="accountsettings.html" class="text-gray-400 hover:text-white transition-colors text-sm">My Account</a></li>
+                        <li><a href="transferfundpage.html" class="text-gray-400 hover:text-white transition-colors text-sm">Send Fundd</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 uppercase">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="faq.html" class="text-gray-400 hover:text-white transition-colors text-sm">FAQ</a></li>
+                        <li><a href="contactus.html" class="text-gray-400 hover:text-white transition-colors text-sm">Contact Us</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</a></li>
+                        <li><a href="termsandcondition.html" class="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold mb-4 uppercase">Connect With Us</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-400 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-pink-600 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-red-600 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    
+                    <div>
+                        <h5 class="text-xs font-medium mb-2">Subscribe to our newsletter</h5>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="py-2 px-3 text-gray-800 rounded-l-lg focus:outline-none w-full text-sm">
+                            <button class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-r-lg text-sm transition-colors">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+                2023 VVV Wallet. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        const tabs = {
+            'deposit-tab': 'deposit-content',
+            'withdraw-tab': 'withdraw-content',
+            'transactions-tab': 'transactions-content',
+            'cards-tab': 'cards-content',
+            'settings-tab': 'settings-content'
+        };
+        
+        Object.entries(tabs).forEach(([tabId, contentId]) => {
+            const tab = document.getElementById(tabId);
+            const content = document.getElementById(contentId);
+            
+            if (tab && content) {
+                tab.addEventListener('click', () => {
+                    // Hide all tab contents
+                    document.querySelectorAll('.wallet-tab-content').forEach(el => {
+                        el.classList.add('hidden');
+                    });
+                    
+                    // Remove active class from all tabs
+                    document.querySelectorAll('[id$="-tab"]').forEach(el => {
+                        el.classList.remove('tab-active');
+                        el.classList.add('text-gray-500');
+                        el.classList.remove('text-indigo-600');
+                    });
+                    
+                    // Show selected tab content
+                    content.classList.remove('hidden');
+                    
+                    // Add active class to selected tab
+                    tab.classList.add('tab-active');
+                    tab.classList.remove('text-gray-500');
+                    tab.classList.add('text-indigo-600');
+                });
+            }
+        });
+        
+        // Add card form toggle
+        const addCardBtn = document.getElementById('add-card-btn');
+        const cancelAddCardBtn = document.getElementById('cancel-add-card');
+        const addCardForm = document.getElementById('add-card-form');
+        
+        if (addCardBtn && addCardForm) {
+            addCardBtn.addEventListener('click', () => {
+                addCardForm.classList.remove('hidden');
+                addCardBtn.classList.add('hidden');
+            });
+        }
+        
+        if (cancelAddCardBtn && addCardForm) {
+            cancelAddCardBtn.addEventListener('click', () => {
+                addCardForm.classList.add('hidden');
+                addCardBtn.classList.remove('hidden');
+            });
+        }
+        
+        // Dark mode toggle
+        const darkModeBtn = document.querySelector('header button');
+        if (darkModeBtn) {
+            darkModeBtn.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const icon = darkModeBtn.querySelector('i');
+                if (icon) {
+                    if (document.documentElement.classList.contains('dark')) {
+                        icon.classList.remove('fa-moon');
+                        icon.classList.add('fa-sun');
+                    } else {
+                        icon.classList.remove('fa-sun');
+                        icon.classList.add('fa-moon');
+                    }
+                }
+            });
+        }
+        
+        // Floating labels
+        document.querySelectorAll('.input-container input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.previousElementSibling.classList.add('floating-label-active');
+            });
+            input.addEventListener('blur', () => {
+                if (input.value === '') {
+                    input.previousElementSibling.classList.remove('floating-label-active');
+                }
+            });
+        });
+        
+        // Deposit form submission
+        document.getElementById('depositForm').addEventListener('input', async function(e) {
+            const amount = document.getElementById('depositAmount').value;
+            const currency = document.getElementById('depositCurrency').value;
+            const usdPreview = document.getElementById('usdPreview');
+
+            if (amount && currency) {
+                try {
+                    const res = await fetch(`/wallet/convert?amount=${amount}&currency=${currency}`);
+                    const data = await res.json();
+                    usdPreview.innerText = `USD: ${data.usd}`;
+                } catch (error) {
+                    console.error('Conversion error:', error);
+                    usdPreview.innerText = 'USD: Conversion unavailable';
+                }
+            } else {
+                usdPreview.innerText = 'USD: $0.00';
+            }
+        });
+
+        // Optional: Add form submission handler for additional validation
+        document.getElementById('depositForm').addEventListener('submit', function(e) {
+            const amount = document.getElementById('depositAmount').value;
+            const currency = document.getElementById('depositCurrency').value;
+
+            if (!amount || !currency) {
+                e.preventDefault();
+                alert('Please fill in all fields');
+            }
+        });
+    </script>
+    
+    <!-- Deposit Handling Script -->
+    <script>
+    // ======== Real-time USD Conversion on Deposit ========
+    document.addEventListener('DOMContentLoaded', () => {
+        const depositForm = document.getElementById('depositForm');
+        const depositAmount = document.getElementById('depositAmount');
+        const depositCurrency = document.getElementById('depositCurrency');
+        const usdPreview = document.getElementById('usdPreview');
+
+        async function updateUSDPreview() {
+            const amount = depositAmount.value;
+            const currency = depositCurrency.value;
+            
+            // Clear preview if no input
+            if (!amount || !currency) {
+                usdPreview.textContent = "USD: $0.00";
+                return;
+            }
+
+            try {
+                const res = await fetch(`/wallet/convert?amount=${amount}&currency=${currency}`);
+                
+                if (!res.ok) {
+                    throw new Error('Conversion failed');
+                }
+                
+                const data = await res.json();
+                usdPreview.textContent = `USD: ${data.usd}`;
+            } catch (error) {
+                console.error('Conversion error:', error);
+                usdPreview.textContent = "USD: Conversion unavailable";
+            }
+        }
+
+        depositAmount.addEventListener('input', updateUSDPreview);
+        depositCurrency.addEventListener('change', updateUSDPreview);
+
+        // ======== Handle Deposit Submit ========
+        depositForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const amount = depositAmount.value;
+            const currency = depositCurrency.value;
+            
+            // Basic validation
+            if (!amount || !currency) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch('/wallet/deposit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount, currency })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    // Success scenario
+                    showNotification(data.message || 'Deposit successful', 'success');
+                    depositForm.reset();
+                    usdPreview.textContent = "USD: $0.00";
+                } else {
+                    // Error scenario
+                    showNotification(data.error || 'Deposit failed', 'error');
+                }
+            } catch (error) {
+                console.error('Deposit error:', error);
+                showNotification('Network error. Please try again.', 'error');
+            }
+        });
+
+        // Notification function
+        function showNotification(message, type = 'success') {
+            const notificationContainer = document.createElement('div');
+            notificationContainer.classList.add(
+                'fixed', 'top-4', 'right-4', 'z-50', 'px-4', 'py-2', 'rounded-lg', 
+                'text-white', 'transition-all', 'duration-300',
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            );
+            notificationContainer.textContent = message;
+            
+            document.body.appendChild(notificationContainer);
+
+            // Animate in
+            setTimeout(() => {
+                notificationContainer.classList.add('translate-x-0');
+            }, 10);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notificationContainer.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notificationContainer);
+                }, 300);
+            }, 3000);
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,674 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | VVV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        .floating-card {
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .floating-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .store-tab.active {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border-left: 3px solid #8b5cf6;
+        }
+        
+        .price-tag {
+            clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
+        }
+        
+        .empty-state {
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+        
+        .dark .empty-state {
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, rgba(17, 24, 39, 0) 70%);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold gradient-text">VVV</a>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex space-x-8">
+                            <a href="#" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition">Home</a>
+                            <a href="#" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition">Stores</a>
+                            <a href="#" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition">Dashboard</a>
+                            <a href="#" class="text-indigo-500 dark:text-indigo-400 font-medium">Wishlist</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <a href="#" class="p-2 text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 relative">
+                            <i class="fas fa-heart text-xl"></i>
+                            <span class="absolute -top-1 -right-1 bg-pink-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <a href="#" class="p-2 text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 relative">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span class="absolute -top-1 -right-1 bg-indigo-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">2</span>
+                        </a>
+                    </div>
+                    
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 focus:outline-none">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 flex items-center justify-center text-white font-bold">U</div>
+                            <span class="hidden md:inline font-medium">User</span>
+                        </button>
+                    </div>
+                    
+                    <button id="dark-mode-toggle" class="p-2 rounded-full focus:outline-none">
+                        <i class="fas fa-moon text-gray-500 dark:text-yellow-300"></i>
+                    </button>
+                    
+                    <button id="mobile-menu-button" class="md:hidden p-2 focus:outline-none">
+                        <i class="fas fa-bars text-xl text-gray-500 dark:text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden pb-4 px-4">
+            <div class="flex flex-col space-y-3">
+                <a href="#" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition">Home</a>
+                <a href="#" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition">Stores</a>
+                <a href="#" class="text-gray-500 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition">Dashboard</a>
+                <a href="#" class="text-indigo-500 dark:text-indigo-400 font-medium">Wishlist</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Your <span class="gradient-text">Wishlist</span></h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    All your favorite items in one place. Ready when you are.
+                </p>
+                <div class="mt-6 flex justify-center space-x-4">
+                    <button class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-medium transition flex items-center">
+                        <i class="fas fa-store mr-2"></i> Browse Stores
+                    </button>
+                    <button class="px-6 py-2 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full font-medium transition flex items-center">
+                        <i class="fas fa-share-alt mr-2"></i> Share List
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Store Filter -->
+            <div class="mb-8 overflow-x-auto scrollbar-hide">
+                <div class="inline-flex space-x-1 p-1 bg-gray-100 dark:bg-gray-800 rounded-full">
+                    <button class="store-tab active px-4 py-2 rounded-full text-sm font-medium" data-store="all">
+                        All Items (12)
+                    </button>
+                    <button class="store-tab px-4 py-2 rounded-full text-sm font-medium" data-store="apple">
+                        <i class="fab fa-apple mr-2"></i> Apple (4)
+                    </button>
+                    <button class="store-tab px-4 py-2 rounded-full text-sm font-medium" data-store="nike">
+                        <i class="fas fa-shoe-prints mr-2"></i> Nike (3)
+                    </button>
+                    <button class="store-tab px-4 py-2 rounded-full text-sm font-medium" data-store="lv">
+                        <i class="fas fa-gem mr-2"></i> Luxury (2)
+                    </button>
+                    <button class="store-tab px-4 py-2 rounded-full text-sm font-medium" data-store="amazon">
+                        <i class="fab fa-amazon mr-2"></i> Amazon (3)
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Sort & Filter -->
+            <div class="flex justify-between items-center mb-6">
+                <div class="text-sm text-gray-500">
+                    Showing <span class="font-medium text-gray-700 dark:text-gray-300">12</span> items
+                </div>
+                <div class="relative">
+                    <select class="appearance-none bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-full pl-4 pr-8 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option>Sort by: Recently Added</option>
+                        <option>Sort by: Price Low to High</option>
+                        <option>Sort by: Price High to Low</option>
+                        <option>Sort by: Most Popular</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wishlist Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Product Card 1 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden floating-card" data-store="apple">
+                    <div class="relative">
+                        <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1693009279096" 
+                             alt="iPhone 15 Pro" 
+                             class="w-full h-64 object-contain p-6">
+                        <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-pink-500 hover:bg-pink-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-indigo-500 hover:bg-indigo-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 text-xs font-bold rounded-full">NEW</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">iPhone 15 Pro Max</h3>
+                            <div class="price-tag bg-indigo-600 text-white px-3 py-1 text-sm font-bold flex items-center">
+                                $1,199
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">Titanium Blue • 256GB</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                                <i class="fab fa-apple mr-1"></i> Apple
+                            </div>
+                            <div class="flex items-center text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-500 dark:text-gray-400 ml-1 text-xs">(128)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 2 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden floating-card" data-store="nike">
+                    <div class="relative">
+                        <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/61734ec7-dad8-40f3-9b39-c1f0ff4f9c19/air-jordan-1-mid-shoes-1zMCFJ.png" 
+                             alt="Nike Air Jordan 1 Mid" 
+                             class="w-full h-64 object-contain p-6">
+                        <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-pink-500 hover:bg-pink-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-indigo-500 hover:bg-indigo-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">Air Jordan 1 Mid</h3>
+                            <div class="price-tag bg-indigo-600 text-white px-3 py-1 text-sm font-bold flex items-center">
+                                $125
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">Black/White/Red • Men's</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-shoe-prints mr-1"></i> Nike
+                            </div>
+                            <div class="flex items-center text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="text-gray-500 dark:text-gray-400 ml-1 text-xs">(256)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 3 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden floating-card" data-store="lv">
+                    <div class="relative">
+                        <img src="https://eu.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-monogram-onthego-mm-handbags--M44010_PM2_Front%20view.png" 
+                             alt="Louis Vuitton OnTheGo MM" 
+                             class="w-full h-64 object-contain p-6">
+                        <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-pink-500 hover:bg-pink-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-indigo-500 hover:bg-indigo-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2 py-1 bg-pink-100 dark:bg-pink-900 text-pink-800 dark:text-pink-200 text-xs font-bold rounded-full">LUXURY</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">Onthego MM Bag</h3>
+                            <div class="price-tag bg-indigo-600 text-white px-3 py-1 text-sm font-bold flex items-center">
+                                $2,850
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">Monogram Giant • Brown</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-gem mr-1"></i> Louis Vuitton
+                            </div>
+                            <div class="flex items-center text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 dark:text-gray-400 ml-1 text-xs">(89)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 4 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden floating-card" data-store="amazon">
+                    <div class="relative">
+                        <img src="https://m.media-amazon.com/images/I/71pC69I3lzL._AC_SL1500_.jpg" 
+                             alt="AirPods Pro" 
+                             class="w-full h-64 object-contain p-6">
+                        <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-pink-500 hover:bg-pink-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-indigo-500 hover:bg-indigo-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs font-bold rounded-full">-20%</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">AirPods Pro (2nd Gen)</h3>
+                            <div class="flex flex-col items-end">
+                                <span class="text-xs text-gray-400 line-through">$249</span>
+                                <div class="price-tag bg-indigo-600 text-white px-3 py-1 text-sm font-bold flex items-center">
+                                    $199
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">White • MagSafe Case</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                                <i class="fab fa-amazon mr-1"></i> Amazon
+                            </div>
+                            <div class="flex items-center text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-500 dark:text-gray-400 ml-1 text-xs">(2.4k)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 5 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden floating-card" data-store="apple">
+                    <div class="relative">
+                        <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/MKUQ3_VW_34FR+watch-45-titanium-ultra_VW_34FR_WF_CO+watch-face-49-ocean-ultra_VW_34FR_WF_CO_GEO_IN?wid=750&hei=712&trim=1%2C0&fmt=p-jpg&qlt=95&.v=1683224241054" 
+                             alt="Apple Watch Ultra" 
+                             class="w-full h-64 object-contain p-6">
+                        <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-pink-500 hover:bg-pink-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-indigo-500 hover:bg-indigo-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">Apple Watch Ultra 2</h3>
+                            <div class="price-tag bg-indigo-600 text-white px-3 py-1 text-sm font-bold flex items-center">
+                                $799
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">Titanium • Ocean Band</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                                <i class="fab fa-apple mr-1"></i> Apple
+                            </div>
+                            <div class="flex items-center text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 dark:text-gray-400 ml-1 text-xs">(512)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 6 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden floating-card" data-store="nike">
+                    <div class="relative">
+                        <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/0f1b1d1e-1e8e-4f2e-8e9f-9f1b1d1e1e8e/air-force-1-07-shoes-1zMCFJ.png" 
+                             alt="Nike Air Force 1" 
+                             class="w-full h-64 object-contain p-6">
+                        <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-pink-500 hover:bg-pink-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-9 h-9 rounded-full bg-white dark:bg-gray-700 shadow-md flex items-center justify-center text-indigo-500 hover:bg-indigo-50 dark:hover:bg-gray-600 transition">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs font-bold rounded-full">LIMITED</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg">Air Force 1 '07</h3>
+                            <div class="price-tag bg-indigo-600 text-white px-3 py-1 text-sm font-bold flex items-center">
+                                $110
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">White • Men's Shoes</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-shoe-prints mr-1"></i> Nike
+                            </div>
+                            <div class="flex items-center text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="text-gray-500 dark:text-gray-400 ml-1 text-xs">(1.2k)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Empty State (hidden) -->
+            <div id="empty-wishlist" class="hidden">
+                <div class="empty-state rounded-2xl p-12 text-center">
+                    <div class="max-w-md mx-auto">
+                        <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-pink-100 to-purple-100 dark:from-pink-900/20 dark:to-purple-900/20 flex items-center justify-center animate-float">
+                            <i class="fas fa-heart text-5xl text-pink-500 dark:text-pink-400"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-4">Your Wishlist is Empty</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-8">
+                            Discover amazing products and save them here for later. Your wishlist is the perfect place to keep track of items you love.
+                        </p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-full font-medium transition">
+                                <i class="fas fa-store mr-2"></i> Browse Stores
+                            </a>
+                            <a href="#" class="inline-block border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 px-8 py-3 rounded-full font-medium transition">
+                                <i class="fas fa-search mr-2"></i> Explore
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="mt-12 flex justify-center">
+                <nav class="flex items-center space-x-2">
+                    <button class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-indigo-600 hover:text-white transition">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-medium">1</button>
+                    <button class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-indigo-600 hover:text-white transition">2</button>
+                    <button class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-indigo-600 hover:text-white transition">3</button>
+                    <span class="px-2 text-gray-600 dark:text-gray-300">...</span>
+                    <button class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-indigo-600 hover:text-white transition">8</button>
+                    <button class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-indigo-600 hover:text-white transition">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">VVV Platform</h3>
+                    <p class="text-gray-400">Your premium shopping destination for the world's best brands and products.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">All Stores</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Trending Now</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sales & Deals</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Returns & Exchanges</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to get updates on new stores and exclusive offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 text-gray-800 rounded-l focus:outline-none w-full">
+                        <button class="bg-indigo-600 hover:bg-indigo-700 px-4 rounded-r transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 VVV Platform. All rights reserved.</p>
+                <div class="mt-2 text-sm">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a> • 
+                    <a href="#" class="hover:text-white transition">Terms of Service</a> • 
+                    <a href="#" class="hover:text-white transition">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Dark mode toggle
+        document.getElementById('dark-mode-toggle').addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('darkMode', document.documentElement.classList.contains('dark') ? 'enabled' : 'disabled');
+            
+            // Toggle icon
+            const icon = this.querySelector('i');
+            if (document.documentElement.classList.contains('dark')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                icon.classList.add('text-yellow-300');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.remove('text-yellow-300');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.documentElement.classList.add('dark');
+            const icon = document.querySelector('#dark-mode-toggle i');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+            icon.classList.add('text-yellow-300');
+        }
+
+        // Store filter tabs functionality
+        const storeTabs = document.querySelectorAll('.store-tab');
+        const productCards = document.querySelectorAll('.product-card');
+
+        storeTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                storeTabs.forEach(t => t.classList.remove('active', 'bg-indigo-100', 'dark:bg-indigo-900', 'text-indigo-800', 'dark:text-indigo-200'));
+                this.classList.add('active', 'bg-indigo-100', 'dark:bg-indigo-900', 'text-indigo-800', 'dark:text-indigo-200');
+                
+                const store = this.getAttribute('data-store');
+                
+                // Filter products
+                if (store === 'all') {
+                    productCards.forEach(card => card.style.display = 'block');
+                    document.getElementById('empty-wishlist').classList.add('hidden');
+                } else {
+                    let hasItems = false;
+                    productCards.forEach(card => {
+                        if (card.getAttribute('data-store') === store) {
+                            card.style.display = 'block';
+                            hasItems = true;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    if (!hasItems) {
+                        document.getElementById('empty-wishlist').classList.remove('hidden');
+                    } else {
+                        document.getElementById('empty-wishlist').classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Heart icon toggle (add/remove from wishlist)
+        document.querySelectorAll('.product-card button:first-child').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const icon = this.querySelector('i');
+                
+                if (icon.classList.contains('fas')) {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    
+                    // In a real app, you would also update the wishlist count
+                    const wishlistCount = document.querySelector('nav a[href="#"] .absolute');
+                    if (wishlistCount) {
+                        const count = parseInt(wishlistCount.textContent);
+                        wishlistCount.textContent = count - 1;
+                        
+                        if (count - 1 === 0) {
+                            wishlistCount.classList.add('hidden');
+                        }
+                    }
+                    
+                    // Check if current filtered view is now empty
+                    const activeTab = document.querySelector('.store-tab.active');
+                    if (activeTab) {
+                        const store = activeTab.getAttribute('data-store');
+                        if (store !== 'all') {
+                            const visibleCards = document.querySelectorAll(`.product-card[data-store="${store}"][style="display: block"]`);
+                            if (visibleCards.length === 0) {
+                                document.getElementById('empty-wishlist').classList.remove('hidden');
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.product-card button:last-child').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                // Create notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg flex items-center animate-bounce';
+                notification.innerHTML = `
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>Item added to cart!</span>
+                `;
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.classList.remove('animate-bounce');
+                    notification.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+                
+                // In a real app, this would update the cart count
+                const cartCount = document.querySelector('nav a[href="#"]:nth-child(2) .absolute');
+                if (cartCount) {
+                    const count = parseInt(cartCount.textContent);
+                    cartCount.textContent = count + 1;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV - Terms & Conditions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Custom animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        /* Section highlight */
+        .active-section {
+            border-left: 4px solid #3b82f6;
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        
+        /* Print styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                padding: 0;
+                margin: 0;
+                font-size: 12pt;
+            }
+            .print-section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">VVV</div>
+                <h1 class="text-xl font-bold text-gray-800">Terms & Conditions</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="printBtn" class="hidden md:flex items-center space-x-1 text-blue-600 hover:text-blue-800 transition">
+                    <i class="fas fa-print"></i>
+                    <span>Print</span>
+                </button>
+                <button id="darkModeToggle" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+                    <i class="fas fa-moon text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 flex flex-col lg:flex-row">
+        <!-- Sidebar Navigation -->
+        <aside class="lg:w-1/4 pr-8 mb-8 lg:mb-0 no-print">
+            <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                <h2 class="text-lg font-semibold mb-4 text-gray-700">Table of Contents</h2>
+                <nav class="space-y-2">
+                    <a href="#introduction" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">1. Introduction</a>
+                    <a href="#account-terms" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">2. Account Terms</a>
+                    <a href="#purchases-payments" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">3. Purchases & Payments</a>
+                    <a href="#hub-services" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">4. Hub Services</a>
+                    <a href="#intellectual-property" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">5. Intellectual Property</a>
+                    <a href="#user-content" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">6. User Content</a>
+                    <a href="#prohibited-conduct" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">7. Prohibited Conduct</a>
+                    <a href="#termination" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">8. Termination</a>
+                    <a href="#disclaimers" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">9. Disclaimers</a>
+                    <a href="#limitation-liability" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">10. Limitation of Liability</a>
+                    <a href="#disputes" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">11. Disputes</a>
+                    <a href="#changes-terms" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">12. Changes to Terms</a>
+                    <a href="#contact-us" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">13. Contact Us</a>
+                </nav>
+                
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <div class="flex items-center space-x-2 text-sm text-gray-500">
+                        <i class="fas fa-clock"></i>
+                        <span>Last updated: <span id="lastUpdated">June 15, 2023</span></span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm text-gray-500 mt-2">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Version: 2.1.0</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="lg:w-3/4 bg-white rounded-lg shadow-md p-8 print-section">
+            <!-- Introduction -->
+            <section id="introduction" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">1</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Introduction</h2>
+                </div>
+                
+                <p class="mb-4 text-gray-700">Welcome to VVV ("we," "our," or "us"). These Terms and Conditions ("Terms") govern your access to and use of our website, mobile applications, physical hubs, and related services (collectively, the "Services").</p>
+                
+                <p class="mb-6 text-gray-700">By accessing or using our Services, you agree to be bound by these Terms and our Privacy Policy. If you do not agree to these Terms, you may not use our Services.</p>
+                
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r mb-6">
+                    <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                        <i class="fas fa-exclamation-circle text-blue-600 mr-2"></i>
+                        Eligibility
+                    </h3>
+                    <p class="text-gray-700">You must be at least 18 years old to use our Services. By using our Services, you represent and warrant that you meet this age requirement and have the legal capacity to enter into these Terms.</p>
+                </div>
+            </section>
+
+            <!-- Account Terms -->
+            <section id="account-terms" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">2</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Account Terms</h2>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-user-plus text-blue-500 mr-2"></i>
+                        Account Creation
+                    </h3>
+                    <p class="text-gray-700">To access certain features of our Services, you must create an account. You agree to provide accurate, current, and complete information during registration and to update such information as necessary.</p>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-lock text-blue-500 mr-2"></i>
+                        Account Security
+                    </h3>
+                    <p class="text-gray-700">You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You must immediately notify us of any unauthorized use of your account.</p>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-ban text-blue-500 mr-2"></i>
+                        Account Restrictions
+                    </h3>
+                    <p class="text-gray-700 mb-2">You may not:</p>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                        <li>Create more than one personal account</li>
+                        <li>Create an account for anyone other than yourself</li>
+                        <li>Transfer your account to another person</li>
+                        <li>Use another user's account without permission</li>
+                    </ul>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-pause-circle text-blue-500 mr-2"></i>
+                        Account Suspension
+                    </h3>
+                    <p class="text-gray-700">We reserve the right to suspend or terminate your account at any time for any reason, including if we suspect that you have violated these Terms.</p>
+                </div>
+            </section>
+
+            <!-- Purchases & Payments -->
+            <section id="purchases-payments" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">3</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Purchases & Payments</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-box-open text-blue-500 mr-2"></i>
+                            Product Availability
+                        </h3>
+                        <p class="text-gray-700">All products are subject to availability. We reserve the right to limit quantities and to discontinue products at any time without notice.</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-tag text-blue-500 mr-2"></i>
+                            Pricing
+                        </h3>
+                        <p class="text-gray-700">Prices are shown in your local currency and are subject to change without notice. We are not responsible for typographical errors in pricing.</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-credit-card text-blue-500 mr-2"></i>
+                            Payment Methods
+                        </h3>
+                        <p class="text-gray-700">We accept various payment methods, including credit cards, debit cards, and digital wallets. By providing payment information, you represent that you are authorized to use the payment method.</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-receipt text-blue-500 mr-2"></i>
+                            Taxes
+                        </h3>
+                        <p class="text-gray-700">You are responsible for all applicable taxes, duties, and other governmental charges related to your purchases.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r">
+                    <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                        <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                        Order Acceptance
+                    </h3>
+                    <p class="text-gray-700">Your receipt of an order confirmation does not constitute our acceptance of your order. We reserve the right to refuse or cancel any order for any reason, including errors in product descriptions or pricing.</p>
+                </div>
+            </section>
+
+            <!-- Hub Services -->
+            <section id="hub-services" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">4</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Hub Services</h2>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-full mr-4 mt-1">
+                            <i class="fas fa-map-marker-alt text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Hub Locations</h3>
+                            <p class="text-gray-700">Our hub locations, operating hours, and services may vary. We do not guarantee the availability of any specific hub or service.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-full mr-4 mt-1">
+                            <i class="fas fa-shopping-bag text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Pickup Procedures</h3>
+                            <p class="text-gray-700">You must follow our pickup procedures, including presenting valid identification when required. Failure to pick up items within the specified timeframe may result in additional charges or cancellation of your order.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-full mr-4 mt-1">
+                            <i class="fas fa-users text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Hub Conduct</h3>
+                            <p class="text-gray-700">When visiting our hubs, you agree to comply with all posted rules and regulations. We reserve the right to refuse service to anyone for any reason at any time.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-full mr-4 mt-1">
+                            <i class="fas fa-shield-alt text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Hub Safety</h3>
+                            <p class="text-gray-700">You assume all risks associated with visiting our hubs, including but not limited to risks related to health and safety. You agree to follow all safety guidelines and instructions from hub staff.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Intellectual Property -->
+            <section id="intellectual-property" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">5</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Intellectual Property</h2>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Ownership</h3>
+                        <p class="text-gray-700">All content included in our Services, including text, graphics, logos, images, and software, is our property or the property of our licensors and is protected by intellectual property laws.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Limited License</h3>
+                        <p class="text-gray-700">We grant you a limited, non-exclusive, non-transferable license to access and use our Services for personal, non-commercial purposes in accordance with these Terms.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Restrictions</h3>
+                        <p class="text-gray-700 mb-2">You may not:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                            <li>Modify, copy, or create derivative works based on our Services</li>
+                            <li>Use our content for any commercial purpose without our express written consent</li>
+                            <li>Attempt to decompile or reverse engineer any software</li>
+                            <li>Remove any copyright or proprietary notices</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Trademarks</h3>
+                        <p class="text-gray-700">The VVV name and logos are our trademarks. You may not use these marks without our prior written permission.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Content -->
+            <section id="user-content" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">6</div>
+                    <h2 class="text-2xl font-bold text-gray-800">User Content</h2>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Definition</h3>
+                        <p class="text-gray-700">"User Content" means any content you submit, post, or display on or through our Services, including reviews, comments, photos, and messages.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Your Responsibility</h3>
+                        <p class="text-gray-700">You are solely responsible for your User Content and the consequences of posting it. You represent that you own or have the necessary rights to your User Content.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">License to Us</h3>
+                        <p class="text-gray-700">By posting User Content, you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and display your User Content in connection with our Services.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Prohibited Content</h3>
+                        <p class="text-gray-700 mb-2">You may not post User Content that:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                            <li>Is unlawful, harmful, or fraudulent</li>
+                            <li>Infringes intellectual property rights</li>
+                            <li>Contains viruses or malicious code</li>
+                            <li>Is false or misleading</li>
+                            <li>Is obscene or offensive</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Removal</h3>
+                        <p class="text-gray-700">We may remove any User Content that violates these Terms or that we find objectionable in our sole discretion.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prohibited Conduct -->
+            <section id="prohibited-conduct" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">7</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Prohibited Conduct</h2>
+                </div>
+                
+                <p class="text-gray-700 mb-6">You agree not to engage in any of the following prohibited activities:</p>
+                
+                <div class="space-y-4">
+                    <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-gavel text-red-500 mr-2"></i>
+                            Illegal Activities
+                        </h3>
+                        <p class="text-gray-700">Using our Services for any unlawful purpose</p>
+                    </div>
+                    
+                    <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-user-secret text-red-500 mr-2"></i>
+                            Impersonation
+                        </h3>
+                        <p class="text-gray-700">Impersonating any person or entity</p>
+                    </div>
+                    
+                    <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-shield-alt text-red-500 mr-2"></i>
+                            Security Violations
+                        </h3>
+                        <p class="text-gray-700">Attempting to interfere with our systems</p>
+                    </div>
+                    
+                    <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-robot text-red-500 mr-2"></i>
+                            Automated Access
+                        </h3>
+                        <p class="text-gray-700">Using bots, scrapers, or other automated means</p>
+                    </div>
+                    
+                    <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-store text-red-500 mr-2"></i>
+                            Commercial Use
+                        </h3>
+                        <p class="text-gray-700">Using our Services for commercial purposes without authorization</p>
+                    </div>
+                    
+                    <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r">
+                        <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                            Harmful Content
+                        </h3>
+                        <p class="text-gray-700">Posting harmful or offensive content</p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 bg-red-100 p-4 rounded-lg">
+                    <h3 class="font-semibold text-gray-800 mb-2 flex items-center">
+                        <i class="fas fa-hand-paper text-red-600 mr-2"></i>
+                        Consequences
+                    </h3>
+                    <p class="text-gray-700">Violation of these prohibitions may result in termination of your access to our Services and may subject you to civil and criminal penalties.</p>
+                </div>
+            </section>
+
+            <!-- Termination -->
+            <section id="termination" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">8</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Termination</h2>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">By You</h3>
+                        <p class="text-gray-700">You may stop using our Services at any time. Certain provisions of these Terms will survive termination.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">By Us</h3>
+                        <p class="text-gray-700">We may suspend or terminate your access to our Services at any time, with or without cause, and with or without notice.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Effect of Termination</h3>
+                        <p class="text-gray-700">Upon termination, your right to use our Services will immediately cease. We may delete your account information and any User Content.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Disclaimers -->
+            <section id="disclaimers" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">9</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Disclaimers</h2>
+                </div>
+                
+                <div class="bg-gray-100 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                        As-Is Basis
+                    </h3>
+                    <p class="text-gray-700 mb-6">Our Services are provided "as is" and "as available" without warranties of any kind, either express or implied.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation text-gray-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Service Interruptions</h4>
+                                <p class="text-gray-700">We do not guarantee that our Services will be uninterrupted, secure, or error-free.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation text-gray-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Accuracy</h4>
+                                <p class="text-gray-700">We do not warrant that product descriptions, pricing, or other content is accurate, complete, or current.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation text-gray-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Third-Party Services</h4>
+                                <p class="text-gray-700">We are not responsible for any third-party services linked to or from our Services.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Limitation of Liability -->
+            <section id="limitation-liability" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">10</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Limitation of Liability</h2>
+                </div>
+                
+                <div class="bg-red-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-balance-scale text-red-600 mr-2"></i>
+                        General Limitation
+                    </h3>
+                    <p class="text-gray-700 mb-6">To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from:</p>
+                    
+                    <ul class="list-disc pl-6 space-y-2 text-gray-700 mb-6">
+                        <li>Your use or inability to use our Services</li>
+                        <li>Any unauthorized access to or use of our servers</li>
+                        <li>Any interruption or cessation of transmission to or from our Services</li>
+                        <li>Any bugs, viruses, or other harmful code</li>
+                        <li>Any errors or omissions in any content</li>
+                    </ul>
+                    
+                    <div class="bg-white p-4 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-dollar-sign text-blue-500 mr-2"></i>
+                            Maximum Liability
+                        </h4>
+                        <p class="text-gray-700">Our total liability for any claims under these Terms shall not exceed the greater of $100 or the amount you paid us in the past six months for the Services giving rise to the claim.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Disputes -->
+            <section id="disputes" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">11</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Disputes</h2>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Governing Law</h3>
+                        <p class="text-gray-700">These Terms shall be governed by the laws of the State of California, without regard to its conflict of law provisions.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Informal Resolution</h3>
+                        <p class="text-gray-700">Before filing a claim, you agree to attempt to resolve the dispute informally by contacting us at disputes@vvv.com.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Binding Arbitration</h3>
+                        <p class="text-gray-700">Any disputes that cannot be resolved informally shall be resolved through binding arbitration in San Francisco, California, rather than in court.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Class Action Waiver</h3>
+                        <p class="text-gray-700">You may only resolve disputes with us on an individual basis and may not bring a claim as a plaintiff or class member in a class, consolidated, or representative action.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Changes to Terms -->
+            <section id="changes-terms" class="mb-12 fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">12</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Changes to Terms</h2>
+                </div>
+                
+                <p class="text-gray-700 mb-4">We may modify these Terms at any time. If we make material changes, we will notify you through our Services or by other means.</p>
+                
+                <p class="text-gray-700">Your continued use of our Services after the effective date of the revised Terms constitutes your acceptance of the changes. We encourage you to review the Terms periodically.</p>
+            </section>
+
+            <!-- Contact Us -->
+            <section id="contact-us" class="fade-in">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">13</div>
+                    <h2 class="text-2xl font-bold text-gray-800">Contact Us</h2>
+                </div>
+                
+                <p class="text-gray-700 mb-6">If you have any questions about these Terms, please contact us:</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-envelope text-blue-600 mr-3 text-xl"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Email</h3>
+                                <p class="text-gray-700">legal@vvv.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-phone-alt text-blue-600 mr-3 text-xl"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Phone</h3>
+                                <p class="text-gray-700">+1 (800) 555-0200</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-building text-blue-600 mr-3 mt-1 text-xl"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Mail</h3>
+                                <p class="text-gray-700">
+                                    VVV Legal Department<br>
+                                    456 Legal Avenue<br>
+                                    San Francisco, CA 94103
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-clock text-blue-600 mr-3 text-xl"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Hours</h3>
+                                <p class="text-gray-700">
+                                    Monday - Friday<br>
+                                    9:00 AM - 5:00 PM PST
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-calendar-alt text-blue-600 mr-3 text-xl"></i>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Last Updated</h3>
+                                <p class="text-gray-700">June 15, 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 no-print">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm">VVV</div>
+                        <span class="font-bold">VVV Terms & Conditions</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-2">© 2023 VVV. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center transition opacity-0 invisible hover:bg-blue-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Mobile menu button -->
+    <button id="mobileMenuBtn" class="lg:hidden fixed bottom-8 left-8 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center z-50">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black bg-opacity-75 z-40 hidden">
+        <div class="absolute top-0 left-0 w-3/4 h-full bg-white p-6 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm">VVV</div>
+                    <span class="font-bold">Menu</span>
+                </div>
+                <button id="closeMobileMenu" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="space-y-3">
+                <a href="#introduction" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">1. Introduction</a>
+                <a href="#account-terms" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">2. Account Terms</a>
+                <a href="#purchases-payments" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">3. Purchases & Payments</a>
+                <a href="#hub-services" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">4. Hub Services</a>
+                <a href="communityguidelinesterm.html" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">5. Community Guideline</a>
+                <a href="#user-content" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">6. User Content</a>
+                <a href="#prohibited-conduct" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">7. Prohibited Conduct</a>
+                <a href="#termination" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">8. Termination</a>
+                <a href="#disclaimers" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">9. Disclaimers</a>
+                <a href="#limitation-liability" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">10. Limitation of Liability</a>
+                <a href="vipdisputeterms.html" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">11. Disputes</a>
+                <a href="#changes-terms" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">12. Changes to Terms</a>
+                <a href="contactus.html" class="block py-2 px-3 rounded hover:bg-blue-50 transition text-gray-700 hover:text-blue-600">13. Contact Us</a>
+            </nav>
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <button id="printBtnMobile" class="w-full flex items-center justify-center space-x-2 bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition">
+                    <i class="fas fa-print"></i>
+                    <span>Print Terms</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Back to top button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Print functionality
+        const printBtn = document.getElementById('printBtn');
+        const printBtnMobile = document.getElementById('printBtnMobile');
+        
+        if (printBtn) {
+            printBtn.addEventListener('click', () => {
+                window.print();
+            });
+        }
+        
+        if (printBtnMobile) {
+            printBtnMobile.addEventListener('click', () => {
+                window.print();
+            });
+        }
+        
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        let darkMode = false;
+        
+        darkModeToggle.addEventListener('click', () => {
+            darkMode = !darkMode;
+            
+            if (darkMode) {
+                document.documentElement.classList.add('dark');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun text-yellow-400"></i>';
+                document.body.classList.remove('bg-gray-50');
+                document.body.classList.add('bg-gray-900', 'text-gray-100');
+            } else {
+                document.documentElement.classList.remove('dark');
+                darkModeToggle.innerHTML = '<i class="fas fa-moon text-gray-600"></i>';
+                document.body.classList.remove('bg-gray-900', 'text-gray-100');
+                document.body.classList.add('bg-gray-50');
+            }
+        });
+        
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+        
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Highlight current section in sidebar
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('aside nav a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('bg-blue-100', 'text-blue-700');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('bg-blue-100', 'text-blue-700');
+                }
+            });
+        });
+        
+        // Set current year in footer
+        document.addEventListener('DOMContentLoaded', () => {
+            const year = new Date().getFullYear();
+            const yearElement = document.querySelector('footer p.text-gray-400');
+            if (yearElement) {
+                yearElement.textContent = `© ${year} VVV. All rights reserved.`;
+            }
+        });
+    </script>
+</body>
+</html>

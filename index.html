@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV - Your Vision, Our Mission</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .logo-glow {
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.7);
+            animation: pulse 3s infinite;
+        }
+        
+        .metallic-gradient {
+            background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 50%, #3a7bd5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(58, 123, 213, 0.5);
+        }
+        
+        .luxury-pink-bg {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+        }
+        
+        .metallic-blue-bg {
+            background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #3a7bd5;
+            color: white;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+            50% { box-shadow: 0 0 30px rgba(0, 150, 255, 0.9); }
+            100% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        
+        .store-slider {
+            animation: slide 40s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .image-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%);
+        }
+        
+        .store-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .store-icon:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.2);
+        }
+
+        #adminDashboard {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="w-full py-4 px-6 flex justify-between items-center bg-black/90 backdrop-blur-sm border-b border-gray-800 sticky top-0 z-40">
+        <!-- Left Branding -->
+        <div class="flex items-center space-x-4">
+            <div class="flex flex-col">
+                <h1 class="text-3xl font-bold metallic-gradient hover:scale-105 transition-transform">VVV</h1>
+                <span class="text-xs uppercase tracking-wider text-gray-300">VENI VIDI VICI</span>
+            </div>
+            <span class="text-xs bg-pink-600 px-2 py-1 rounded-full animate-pulse">#FREEDOME</span>
+        </div>
+        
+        <!-- Center Slogan -->
+        <div class="hidden md:block">
+            <h2 class="text-xl uppercase tracking-widest font-bold bg-gradient-to-r from-blue-400 to-pink-500 bg-clip-text text-transparent">YOUR VISION, OUR MISSION</h2>
+        </div>
+        
+        <!-- Right Buttons -->
+        <div class="flex items-center space-x-6">
+            <div class="relative group">
+                <button class="luxury-pink-bg px-6 py-2 rounded-full font-medium hover:opacity-90 transition hover:scale-105 flex items-center space-x-2">
+                    <span>PREMIUM</span>
+                    <i class="fas fa-crown text-sm"></i>
+                </button>
+                <div class="absolute right-0 mt-2 w-64 bg-gray-900/90 backdrop-blur-sm rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-gray-800">
+                    <div class="p-2">
+                        <a href="vipDisputeterms.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                            <i class="fas fa-star text-sm"></i>
+                            <span>VIP Membership</span>
+                        </a>
+                        <a href="coupons.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                            <i class="fas fa-tag text-sm"></i>
+                            <span>Exclusive Deals</span>
+                        </a>
+                        <a href="comingsoon.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                            <i class="fas fa-user-tie text-sm"></i>
+                            <span>Personal Shopper</span>
+                        </a>
+                        <a href="contactus.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                            <i class="fas fa-headset text-sm"></i>
+                            <span>Priority Support</span>
+                        </a>
+                        <a href="comingsoon.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                            <i class="fas fa-clock text-sm"></i>
+                            <span>Early Access</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <a href="contactus.html" class="metallic-blue-bg px-6 py-2 rounded-full font-medium hover:opacity-90 transition hover:scale-105 flex items-center space-x-2">
+                <span>DROP US</span>
+                <i class="fas fa-paper-plane text-sm"></i>
+            </a>
+            <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center cursor-pointer hover:bg-gray-700 transition hover:scale-105" onclick="document.getElementById('adminDashboard').classList.remove('hidden')">
+                <i class="fas fa-user text-gray-300"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Slogan -->
+    <div class="md:hidden w-full py-3 bg-gray-900 text-center">
+        <h2 class="text-lg uppercase tracking-widest font-bold">YOUR VISION, OUR MISSION</h2>
+    </div>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Central Logo and Mission -->
+        <div class="flex flex-col items-center mb-12 relative">
+            <!-- Shopping Lady Background -->
+            <div class="absolute -z-10 opacity-20 w-full h-full flex justify-center">
+                <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80"
+                      alt="Shopping lady" class="h-full object-contain">
+            </div>
+            <!-- 3D Logo -->
+            <div class="w-40 h-40 md:w-60 md:h-60 rounded-full logo-glow bg-gray-900 flex flex-col items-center justify-center mb-8 relative">
+                <h1 class="text-5xl md:text-7xl font-bold metallic-gradient">VVV</h1>
+                <span class="text-xs md:text-sm uppercase tracking-widest text-gray-300 mt-2">VENI VIDI VICI</span>
+            </div>
+            
+            <!-- Mission Section -->
+            <div class="w-full max-w-3xl text-center">
+                <h3 class="text-2xl font-bold mb-6">OUR MISSION</h3>
+                
+                <!-- Tabs -->
+                <div class="flex justify-center space-x-6 mb-8 overflow-x-auto pb-2">
+                    <button class="tab-active px-4 py-2 min-w-max flex items-center space-x-2">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </button>
+                    <button class="text-gray-400 px-4 py-2 min-w-max hover:text-white transition flex items-center space-x-2">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Orders</span>
+                    </button>
+                    <button class="text-gray-400 px-4 py-2 min-w-max hover:text-white transition flex items-center space-x-2">
+                        <i class="fas fa-users"></i>
+                        <span>Community</span>
+                    </button>
+                    <button class="text-gray-400 px-4 py-2 min-w-max hover:text-white transition flex items-center space-x-2">
+                        <i class="fas fa-gem"></i>
+                        <span>Premium</span>
+                    </button>
+                    <button class="text-gray-400 px-4 py-2 min-w-max hover:text-white transition flex items-center space-x-2">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+                
+                <!-- Buttons -->
+                <div class="flex justify-center space-x-4">
+                    <button class="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-full font-medium transition"><a href="overview.html">Overview</a></button>
+                    <button class="metallic-blue-bg px-6 py-3 rounded-full font-medium hover:opacity-90 transition"><a href="login.html">Login/Signup</a></button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+            <!-- Left Panel -->
+            <div class="space-y-6">
+                <!-- Rose and Metallic Texture -->
+                <div class="relative rounded-xl overflow-hidden hover-scale h-64">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                          alt="Rose with metallic texture" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 image-overlay flex items-end p-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-pink-400">Luxury</span>
+                            <h3 class="text-xl font-bold">Elegance Redefined</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Plaza Image -->
+                <div class="relative rounded-xl overflow-hidden hover-scale h-64">
+                    <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                          alt="Modern plaza" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-blue-300">OVERVIEW</span>
+                            <p class="text-sm mt-1">Discover our premium shopping experience at VVV hubs worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Welcome Message -->
+                <div class="relative rounded-xl overflow-hidden hover-scale h-48 bg-gradient-to-r from-blue-900 to-purple-900 flex flex-col items-center justify-center p-6 text-center">
+                    <h3 class="text-2xl font-bold mb-4 metallic-gradient">Welcome to VVV!</h3>
+                    <p class="text-gray-300 mb-6 max-w-md">Your premier destination for luxury shopping and exclusive deals. Start your journey with us today.</p>
+                    <button class="bg-white text-blue-900 px-6 py-2 rounded-full font-medium hover:bg-opacity-90 transition">
+                        Explore Now
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Center Panel (only on large screens) -->
+            <div class="hidden lg:block">
+                <!-- This space intentionally left blank to create the desired layout -->
+            </div>
+            
+            <!-- Right Panel -->
+            <div class="space-y-6">
+                <!-- Wavy Texture with Apple -->
+                <div class="relative rounded-xl overflow-hidden hover-scale h-40">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80"
+                          alt="Wavy texture with Apple" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center">
+                        <i class="fab fa-apple text-5xl text-white mr-4"></i>
+                        <span class="text-xl font-bold">Premium Selection</span>
+                    </div>
+                </div>
+                
+                <!-- Home Essentials Display -->
+                <div class="relative rounded-xl overflow-hidden hover-scale h-64">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1400&q=80"
+                          alt="Modern home equipment" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-pink-300">HOME ESSENTIALS</span>
+                            <p class="text-sm mt-1">Upgrade your home with our premium equipment collection.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Staircase Interior -->
+                <div class="relative rounded-xl overflow-hidden hover-scale h-64">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1558&q=80"
+                          alt="Luxury staircase" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 flex items-end p-4">
+                        <span class="text-xs uppercase tracking-widest text-white bg-black bg-opacity-60 px-2 py-1 rounded">Futuristic Ambiance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Center Panel -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <!-- Apple Product Section -->
+            <div class="relative rounded-xl overflow-hidden hover-scale h-64 bg-gray-900 flex items-center justify-center">
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <i class="fab fa-apple text-7xl text-gray-300 mb-4"></i>
+                    <div class="flex space-x-2">
+                        <div class="w-1 h-16 bg-blue-500"></div>
+                        <div class="w-1 h-16 bg-pink-500"></div>
+                        <div class="w-1 h-16 bg-blue-500"></div>
+                        <div class="w-1 h-16 bg-pink-500"></div>
+                        <div class="w-1 h-16 bg-blue-500"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Architectural View -->
+            <div class="relative rounded-xl overflow-hidden hover-scale h-64">
+                <div class="absolute inset-0 flex items-center space-x-8 animate-slide">
+                    <!-- Luxury Clothing Items -->
+                    <div class="flex flex-col items-center min-w-[200px]">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=736&q=80" alt="Designer Jacket" class="h-48 object-contain">
+                        <span class="text-xs mt-2 text-gray-300">Balenciaga Jacket</span>
+                    </div>
+                    <div class="flex flex-col items-center min-w-[200px]">
+                        <img src="https://images.unsplash.com/photo-1539109132441-3caaf439d72a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Designer Dress" class="h-48 object-contain">
+                        <span class="text-xs mt-2 text-gray-300">Gucci Dress</span>
+                    </div>
+                    <div class="flex flex-col items-center min-w-[200px]">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Designer Shoes" class="h-48 object-contain">
+                        <span class="text-xs mt-2 text-gray-300">Prada Shoes</span>
+                    </div>
+                    <div class="flex flex-col items-center min-w-[200px]">
+                        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=738&q=80" alt="Designer Bag" class="h-48 object-contain">
+                        <span class="text-xs mt-2 text-gray-300">Louis Vuitton Bag</span>
+                    </div>
+                </div>
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-end p-4">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-pink-300">FASHION</span>
+                        <h3 class="text-xl font-bold mt-1">Luxury Collections</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin Dashboard Section -->
+    <div class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden" id="adminDashboard">
+        <button class="absolute top-6 right-6 text-white text-2xl z-50 hover:text-gray-300 transition" onclick="document.getElementById('adminDashboard').classList.add('hidden')">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="flex h-full">
+            <!-- Sidebar -->
+            <div class="w-64 bg-gray-900 border-r border-gray-800 flex flex-col">
+                <div class="p-4 border-b border-gray-800">
+                    <h1 class="text-2xl font-bold metallic-gradient">VVV Admin</h1>
+                </div>
+                <nav class="flex-1 overflow-y-auto py-4">
+                    <div class="px-4 space-y-1">
+                        <h3 class="text-xs uppercase text-gray-500 tracking-wider px-4 py-2">Dashboard</h3>
+                        <a href="#" class="block px-4 py-2 text-white bg-blue-900 rounded-md">Overview</a>
+                        <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Activity Logs</a>
+                        
+                        <h3 class="text-xs uppercase text-gray-500 tracking-wider px-4 py-2 mt-4">Users</h3>
+                        <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">User List</a>
+                        <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Badges & Tiers</a>
+                        <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Referrals</a>
+                        <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Wallets</a>
+
+                        <h3 class="text-xs uppercase text-gray-500 tracking-wider px-4 py-2 mt-4">Content</h3>
+                        <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Pages</a>
+                        <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Announcements</a>
+                        <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Community</a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 overflow-y-auto">
+                <!-- Top Bar -->
+                <div class="bg-gray-800 border-b border-gray-700 p-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <button class="text-gray-400 hover:text-white">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="relative w-64">
+                            <input type="text" class="bg-gray-700 text-white px-4 py-2 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Search...">
+                            <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="text-gray-400 hover:text-white relative">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                        </button>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <span class="text-white">Admin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div class="p-6">
+                    <h2 class="text-2xl font-bold text-white mb-6">Dashboard Overview</h2>
+                    
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Total Users</p>
+                                    <h3 class="text-2xl font-bold text-white">12,458</h3>
+                                </div>
+                                <div class="text-blue-400">
+                                    <i class="fas fa-users text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Active Sessions</p>
+                                    <h3 class="text-2xl font-bold text-white">1,024</h3>
+                                </div>
+                                <div class="text-green-400">
+                                    <i class="fas fa-signal text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Today's Orders</p>
+                                    <h3 class="text-2xl font-bold text-white">342</h3>
+                                </div>
+                                <div class="text-yellow-400">
+                                    <i class="fas fa-shopping-bag text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Pending Payments</p>
+                                    <h3 class="text-2xl font-bold text-white">$12,450</h3>
+                                </div>
+                                <div class="text-red-400">
+                                    <i class="fas fa-dollar-sign text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+                            <h3 class="text-lg font-semibold text-white mb-4">Sales Overview</h3>
+                            <div class="h-64 bg-gray-700 rounded flex items-center justify-center">
+                                <p class="text-gray-400">Chart will be displayed here</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+                            <h3 class="text-lg font-semibold text-white mb-4">User Growth</h3>
+                            <div class="h-64 bg-gray-700 rounded flex items-center justify-center">
+                                <p class="text-gray-400">Chart will be displayed here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+                        <h3 class="text-lg font-semibold text-white mb-4">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-blue-500 rounded-full p-2">
+                                    <i class="fas fa-user-plus text-white text-sm"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-white">New user registered: johndoe@example.com</p>
+                                    <p class="text-xs text-gray-400">2 minutes ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-green-500 rounded-full p-2">
+                                    <i class="fas fa-shopping-cart text-white text-sm"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-white">Order #12345 completed</p>
+                                    <p class="text-xs text-gray-400">15 minutes ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section 1 - Social Links -->
+    <footer class="bg-gray-900 py-8 px-6 border-t border-gray-800">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex flex-col">
+                        <h1 class="text-3xl font-bold metallic-gradient">VVV</h1>
+                        <span class="text-xs uppercase tracking-wider text-gray-300">VENI VIDI VICI</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">Your Vision, Our Mission</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin-in text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-youtube text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                </div>
+            </div>
+            
+            <div class="relative overflow-hidden">
+                <div class="flex space-x-4 py-4 store-slider" style="width: 200%;">
+                    <!-- Store icons will be duplicated for infinite loop effect -->
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fab fa-amazon text-3xl mb-2"></i>
+                        <span class="text-xs">Amazon</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fab fa-apple text-3xl mb-2"></i>
+                        <span class="text-xs">Apple</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-mobile-alt text-3xl mb-2"></i>
+                        <span class="text-xs">Samsung</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-shopping-bag text-3xl mb-2"></i>
+                        <span class="text-xs">Alibaba</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-tshirt text-3xl mb-2"></i>
+                        <span class="text-xs">Shein</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-store text-3xl mb-2"></i>
+                        <span class="text-xs">Nike</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-headphones text-3xl mb-2"></i>
+                        <span class="text-xs">Bose</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-car text-3xl mb-2"></i>
+                        <span class="text-xs">Tesla</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-gamepad text-3xl mb-2"></i>
+                        <span class="text-xs">Sony</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-camera text-3xl mb-2"></i>
+                        <span class="text-xs">Canon</span>
+                    </a>
+                    <!-- Duplicate the same set for infinite loop -->
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fab fa-amazon text-3xl mb-2"></i>
+                        <span class="text-xs">Amazon</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fab fa-apple text-3xl mb-2"></i>
+                        <span class="text-xs">Apple</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-mobile-alt text-3xl mb-2"></i>
+                        <span class="text-xs">Samsung</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-shopping-bag text-3xl mb-2"></i>
+                        <span class="text-xs">Alibaba</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-tshirt text-3xl mb-2"></i>
+                        <span class="text-xs">Shein</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-store text-3xl mb-2"></i>
+                        <span class="text-xs">Nike</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-headphones text-3xl mb-2"></i>
+                        <span class="text-xs">Bose</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-car text-3xl mb-2"></i>
+                        <span class="text-xs">Tesla</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-gamepad text-3xl mb-2"></i>
+                        <span class="text-xs">Sony</span>
+                    </a>
+                    <a href="viewpage.html" class="store-icon flex flex-col items-center p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition min-w-max">
+                        <i class="fas fa-camera text-3xl mb-2"></i>
+                        <span class="text-xs">Canon</span>
+                    </a>
+                </div>
+                <div class="absolute top-0 right-0 bottom-0 w-20 bg-gradient-to-l from-gray-900 to-transparent"></div>
+                <div class="absolute top-0 left-0 bottom-0 w-20 bg-gradient-to-r from-gray-900 to-transparent"></div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Footer Section 2 - Copyright -->
+    <div class="bg-black py-4 px-6 text-center text-gray-500 text-sm">
+        <p> 2023 VVV. All rights reserved. | Your Vision, Our Mission</p>
+    </div>
+
+    <script>
+        // Simple tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Store slider animation
+            const slider = document.querySelector('.store-slider');
+            let position = 0;
+            const speed = 1;
+            
+            function animateSlider() {
+                position -= speed;
+                if (position <= -slider.scrollWidth / 2) {
+                    position = 0;
+                }
+                slider.style.transform = `translateX(${position}px)`;
+                requestAnimationFrame(animateSlider);
+            }
+            
+            animateSlider();
+            
+            const tabs = document.querySelectorAll('.flex.justify-center.space-x-6 button');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('tab-active', 'text-white'));
+                    tabs.forEach(t => t.classList.add('text-gray-400'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('tab-active', 'text-white');
+                    this.classList.remove('text-gray-400');
+                });
+            });
+            
+            // Add hover effect to all hover-scale elements
+            const hoverElements = document.querySelectorAll('.hover-scale');
+            hoverElements.forEach(el => {
+                el.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.03)';
+                });
+                el.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

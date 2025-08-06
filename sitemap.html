@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV | Master Sitemap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            color: #374151;
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #d4af37, #f1c40f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .link-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-color: #d4af37;
+        }
+        
+        .category-header {
+            background: white;
+            border-left: 4px solid #d4af37;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .search-box {
+            background: white;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        
+        .search-box:focus {
+            outline: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .floating-nav {
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .nav-link {
+            color: #4b5563;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #111827;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background: linear-gradient(90deg, #d4af37, #f1c40f);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .icon-bg {
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+        
+        /* Animation for cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        
+        /* Delay classes */
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+        .delay-400 {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Floating Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 floating-nav py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-300 flex items-center justify-center">
+                    <span class="font-bold text-gray-900">VVV</span>
+                </div>
+                <span class="text-sm uppercase tracking-wider font-medium text-gray-800">Veni Vidi Vici</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">Store</a>
+                <a href="#" class="nav-link">VIP</a>
+                <a href="#" class="nav-link">Support</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="relative group">
+                    <i class="fas fa-search text-gray-500 hover:text-gray-800 transition"></i>
+                    <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-gray-200">
+                        <input type="text" class="w-full bg-white text-gray-800 px-4 py-2 rounded-lg focus:outline-none" placeholder="Search...">
+                    </div>
+                </button>
+                <a href="#" class="bg-gradient-to-r from-yellow-600 to-yellow-400 text-gray-900 px-4 py-2 rounded-full text-sm font-bold hover:opacity-90 transition shadow-sm">
+                    VIP ACCESS
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                <span class="gold-gradient">VVV</span> Master Sitemap
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Navigate through our premium e-commerce platform with ease. Every corner of the VVV empire at your fingertips.
+            </p>
+            
+            <!-- Search Box -->
+            <div class="mt-8 max-w-2xl mx-auto relative">
+                <input type="text" 
+                        placeholder="Search for pages..." 
+                        class="search-box w-full px-6 py-4 rounded-full text-gray-800 placeholder-gray-400 focus:placeholder-gray-500 transition">
+                <button class="absolute right-3 top-3 bg-gradient-to-r from-yellow-600 to-yellow-400 text-gray-900 p-2 rounded-full hover:opacity-90 transition shadow-sm">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+                
+        <!-- Sitemap Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Category: Shopping -->
+            <div class="col-span-full">
+                <div class="category-header px-6 py-3 rounded-lg mb-4">
+                    <h2 class="text-xl font-bold flex items-center text-gray-800">
+                        <i class="fas fa-shopping-bag mr-3 text-yellow-500"></i>
+                        Shopping Experience
+                    </h2>
+                </div>
+            </div>
+            
+            <a href="store.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-yellow-500">
+                    <i class="fas fa-store text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Storefront</h3>
+                    <p class="text-gray-500 text-sm">Browse our premium collections</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="new-arrivals.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-100">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-blue-500">
+                    <i class="fas fa-star text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">New Arrivals</h3>
+                    <p class="text-gray-500 text-sm">Latest additions to our catalog</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="collections.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-200">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-purple-500">
+                    <i class="fas fa-layer-group text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Collections</h3>
+                    <p class="text-gray-500 text-sm">Curated product selections</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="checkout.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-300">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-green-500">
+                    <i class="fas fa-credit-card text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Checkout</h3>
+                    <p class="text-gray-500 text-sm">Secure payment processing</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="order-tracking.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-400">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-indigo-500">
+                    <i class="fas fa-truck text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Order Tracking</h3>
+                    <p class="text-gray-500 text-sm">Real-time shipment updates</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="wishlist.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-red-500">
+                    <i class="fas fa-heart text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Wishlist</h3>
+                    <p class="text-gray-500 text-sm">Save your favorite items</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <!-- Category: Account -->
+            <div class="col-span-full mt-8">
+                <div class="category-header px-6 py-3 rounded-lg mb-4">
+                    <h2 class="text-xl font-bold flex items-center text-gray-800">
+                        <i class="fas fa-user-circle mr-3 text-yellow-500"></i>
+                        Account Management
+                    </h2>
+                </div>
+            </div>
+            
+            <a href="dashboard.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-cyan-500">
+                    <i class="fas fa-tachometer-alt text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Dashboard</h3>
+                    <p class="text-gray-500 text-sm">Your personalized control center</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="login.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-100">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-blue-500">
+                    <i class="fas fa-sign-in-alt text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Login</h3>
+                    <p class="text-gray-500 text-sm">Access your account</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="signup.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-200">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-green-500">
+                    <i class="fas fa-user-plus text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Sign Up</h3>
+                    <p class="text-gray-500 text-sm">Join the VVV community</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="profile.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-300">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-purple-500">
+                    <i class="fas fa-user-cog text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Profile Settings</h3>
+                    <p class="text-gray-500 text-sm">Manage your personal details</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="security.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-400">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-red-500">
+                    <i class="fas fa-shield-alt text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Security</h3>
+                    <p class="text-gray-500 text-sm">Password & authentication</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="signout.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-gray-500">
+                    <i class="fas fa-sign-out-alt text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Sign Out</h3>
+                    <p class="text-gray-500 text-sm">Securely exit your account</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <!-- Category: VIP -->
+            <div class="col-span-full mt-8">
+                <div class="category-header px-6 py-3 rounded-lg mb-4">
+                    <h2 class="text-xl font-bold flex items-center text-gray-800">
+                        <i class="fas fa-crown mr-3 text-yellow-500"></i>
+                        Conqueror's Club (VIP)
+                    </h2>
+                </div>
+            </div>
+            
+            <a href="vip-dashboard.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-500">
+                    <i class="fas fa-gem text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">VIP Dashboard</h3>
+                    <p class="text-gray-500 text-sm">Exclusive member area</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="vip-benefits.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-100">
+                <div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-500">
+                    <i class="fas fa-medal text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">VIP Benefits</h3>
+                    <p class="text-gray-500 text-sm">Your exclusive privileges</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="vip-events.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-200">
+                <div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-500">
+                    <i class="fas fa-calendar-star text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">VIP Events</h3>
+                    <p class="text-gray-500 text-sm">Exclusive experiences</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="vip-upgrade.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-300">
+                <div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-500">
+                    <i class="fas fa-arrow-up text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Upgrade to VIP</h3>
+                    <p class="text-gray-500 text-sm">Join the elite circle</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="vip-rewards.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-400">
+                <div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-500">
+                    <i class="fas fa-gift text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">VIP Rewards</h3>
+                    <p class="text-gray-500 text-sm">Claim your benefits</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="vip-support.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-500">
+                    <i class="fas fa-headset text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">VIP Support</h3>
+                    <p class="text-gray-500 text-sm">Dedicated assistance</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <!-- Category: Support -->
+            <div class="col-span-full mt-8">
+                <div class="category-header px-6 py-3 rounded-lg mb-4">
+                    <h2 class="text-xl font-bold flex items-center text-gray-800">
+                        <i class="fas fa-question-circle mr-3 text-yellow-500"></i>
+                        Help & Support
+                    </h2>
+                </div>
+            </div>
+            
+            <a href="faq.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-blue-500">
+                    <i class="fas fa-question text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">FAQ</h3>
+                    <p class="text-gray-500 text-sm">Frequently asked questions</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="contact.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-100">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-green-500">
+                    <i class="fas fa-envelope text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Contact Us</h3>
+                    <p class="text-gray-500 text-sm">Get in touch with our team</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="returns.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-200">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-purple-500">
+                    <i class="fas fa-exchange-alt text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Returns & Exchanges</h3>
+                    <p class="text-gray-500 text-sm">Our hassle-free policy</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="shipping.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-300">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-indigo-500">
+                    <i class="fas fa-shipping-fast text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Shipping Info</h3>
+                    <p class="text-gray-500 text-sm">Delivery options & timelines</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="size-guide.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-400">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-red-500">
+                    <i class="fas fa-ruler-combined text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Size Guide</h3>
+                    <p class="text-gray-500 text-sm">Find your perfect fit</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="care-guide.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-cyan-500">
+                    <i class="fas fa-info-circle text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Product Care</h3>
+                    <p class="text-gray-500 text-sm">Maintenance instructions</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <!-- Category: Company -->
+            <div class="col-span-full mt-8">
+                <div class="category-header px-6 py-3 rounded-lg mb-4">
+                    <h2 class="text-xl font-bold flex items-center text-gray-800">
+                        <i class="fas fa-building mr-3 text-yellow-500"></i>
+                        About VVV
+                    </h2>
+                </div>
+            </div>
+            
+            <a href="about.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-gray-500">
+                    <i class="fas fa-info text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">About Us</h3>
+                    <p class="text-gray-500 text-sm">Our story and mission</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="blog.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-100">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-blue-500">
+                    <i class="fas fa-newspaper text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Blog</h3>
+                    <p class="text-gray-500 text-sm">Latest news and articles</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="press.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-200">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-purple-500">
+                    <i class="fas fa-microphone text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Press</h3>
+                    <p class="text-gray-500 text-sm">Media coverage</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="careers.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-300">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-green-500">
+                    <i class="fas fa-briefcase text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Careers</h3>
+                    <p class="text-gray-500 text-sm">Join our team</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="sustainability.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up delay-400">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-yellow-500">
+                    <i class="fas fa-leaf text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Sustainability</h3>
+                    <p class="text-gray-500 text-sm">Our environmental commitment</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="legal.html" class="link-card rounded-xl p-6 flex items-start space-x-4 animate-fade-in-up">
+                <div class="w-12 h-12 rounded-lg icon-bg flex items-center justify-center text-red-500">
+                    <i class="fas fa-balance-scale text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 text-gray-800">Legal</h3>
+                    <p class="text-gray-500 text-sm">Terms, privacy & policies</p>
+                </div>
+                <div class="ml-auto text-yellow-500">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+        </div>
+        
+        <div class="mt-8">
+            <h2 class="text-lg font-bold mb-4 text-gray-800">All Pages</h2>
+            <ul class="list-disc list-inside space-y-1">
+                <li><a class="text-blue-600 hover:underline" href="aboutus.html">aboutus.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="accountsettings.html">accountsettings.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="activity.html">activity.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="admin.html">admin.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="aiSupport.html">aiSupport.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="announcements.html">announcements.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="carreers.html">carreers.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="checkout.html">checkout.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="comingsoon.html">comingsoon.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="community.html">community.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="communityguidelines.html">communityguidelines.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="conqueror.html">conqueror.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="contactus.html">contactus.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="coupons.html">coupons.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="dashboard.html">dashboard.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="disputes.html">disputes.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="errorpage.html">errorpage.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="faq.html">faq.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="fees.html">fees.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="forgetpassword.html">forgetpassword.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="hubPickupPage.html">hubPickupPage.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="index.html">index.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="login.html">login.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="messages.html">messages.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="missedpickup.html">missedpickup.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="myhubs.html">myhubs.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="notification.html">notification.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="ordertracking.html">ordertracking.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="overview.html">overview.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="payment.html">payment.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="phoneemailverification.html">phoneemailverification.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="privacy.html">privacy.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="productpaymentpage.html">productpaymentpage.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="referal.html">referal.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="rewards.html">rewards.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="search.html">search.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="security.html">security.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="signup.html">signup.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="sitemap.html">sitemap.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="store.html">store.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="store2.html">store2.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="termsandcondition.html">termsandcondition.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="tiers.html">tiers.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="transactions.html">transactions.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="transferfundpage.html">transferfundpage.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="userbadge.html">userbadge.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="verification.html">verification.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="view.html">view.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="viewpage.html">viewpage.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="vipDisputeterms.html">vipDisputeterms.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="vipdispute.html">vipdispute.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="walletrechargepage.html">walletrechargepage.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="wishlist.html">wishlist.html</a></li>
+                <li><a class="text-blue-600 hover:underline" href="workonit.html">workonit.html</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-400 text-white flex items-center justify-center shadow-lg hover:opacity-90 transition opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4 flex items-center text-gray-800">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-300 flex items-center justify-center mr-2">
+                            <span class="font-bold text-gray-900 text-sm">VVV</span>
+                        </div>
+                        VENI VIDI VICI
+                    </h3>
+                    <p class="text-gray-500 text-sm">
+                        Premium e-commerce platform offering exclusive products and VIP experiences.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-800">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">Home</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">Store</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">VIP Club</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-800">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">FAQ</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">Shipping</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">Returns</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-800">Connect</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-yellow-500 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-yellow-500 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-yellow-500 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-yellow-500 hover:text-white transition">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h4 class="text-sm font-bold mb-2 text-gray-800">Subscribe to Newsletter</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="bg-gray-100 text-gray-800 px-3 py-2 text-sm rounded-l focus:outline-none w-full">
+                            <button class="bg-yellow-500 text-white px-3 py-2 text-sm rounded-r font-bold hover:bg-yellow-600 transition">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2025 VVV Platform. All rights reserved.
+                </p>
+                
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">Terms</a>
+                    <a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">Privacy</a>
+                    <a href="#" class="text-gray-500 hover:text-yellow-500 transition text-sm">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.querySelector('.search-box');
+        const searchButton = document.querySelector('.search-box + button');
+        
+        searchButton.addEventListener('click', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            const cards = document.querySelectorAll('.link-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Allow search on Enter key
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchButton.click();
+            }
+        });
+    </script>
+</body>
+</html>

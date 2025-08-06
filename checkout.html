@@ -1,0 +1,1068 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | VVV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fa;
+            color: #1f2937;
+        }
+        
+        .logo-glow {
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+        }
+        
+        .checkout-progress {
+            --progress-color: #2563eb;
+            --progress-bg: #e5e7eb;
+        }
+        
+        .checkout-progress .step {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .checkout-progress .step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 100%;
+            height: 2px;
+            background-color: var(--progress-bg);
+            z-index: -1;
+        }
+        
+        .checkout-progress .step.active:not(:last-child):after,
+        .checkout-progress .step.completed:not(:last-child):after {
+            background-color: var(--progress-color);
+        }
+        
+        .checkout-progress .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--progress-bg);
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-progress .step.active .step-number,
+        .checkout-progress .step.completed .step-number {
+            background-color: var(--progress-color);
+            color: white;
+        }
+        
+        .checkout-progress .step.completed .step-number {
+            background-color: #10b981;
+        }
+        
+        .service-card {
+            transition: all 0.2s ease;
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-color: #2563eb;
+        }
+        
+        .service-card.selected {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.1);
+        }
+        
+        .quantity-btn {
+            transition: all 0.2s ease;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #e5e7eb;
+        }
+        
+        .cart-item {
+            transition: all 0.2s ease;
+            background-color: white;
+            border-radius: 0.5rem;
+        }
+        
+        .cart-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Mobile menu styles */
+        .mobile-menu {
+            transition: all 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+
+        /* Floating chat button */
+        .floating-chat-btn {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .floating-chat-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hamburger menu animation */
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Side menu styles */
+        .side-menu {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .side-menu.open {
+            transform: translateX(0);
+        }
+        
+        .side-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .side-menu-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .side-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #4b5563;
+            transition: all 0.2s ease;
+        }
+        
+        .side-menu-item:hover {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        
+        .side-menu-item.active {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border-left: 3px solid #2563eb;
+        }
+        
+        .side-menu-item i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Dropdown menu styles */
+        .dropdown-menu {
+            transition: all 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        .dropdown-menu.open {
+            max-height: 500px;
+        }
+        
+        .dropdown-toggle {
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-toggle.open {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Side Menu Overlay -->
+    <div class="side-menu-overlay" id="sideMenuOverlay"></div>
+    
+    <!-- Side Menu -->
+    <div class="side-menu" id="sideMenu">
+        <div class="p-4 border-b border-gray-200 flex items-center justify-between bg-white">
+            <div class="flex items-center">
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold text-blue-600">VVV</span>
+                    <span class="text-xs uppercase tracking-wider text-gray-500">MENU</span>
+                </div>
+            </div>
+            <button id="closeSideMenu" class="text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="py-2">
+            <a href="index.html" class="side-menu-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            
+            <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Shopping</div>
+            <a href="checkout.html" class="side-menu-item active">
+                <i class="fas fa-shopping-cart"></i>
+                <span>My Cart</span>
+            </a>
+            <a href="ordertracking.html" class="side-menu-item">
+                <i class="fas fa-box-open"></i>
+                <span>Order Summary</span>
+            </a>
+            
+            <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Account</div>
+            <a href="accountsettings.html" class="side-menu-item">
+                <i class="fas fa-user-circle"></i>
+                <span>Account</span>
+            </a>
+            <a href="walletrechargepage.html" class="side-menu-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+            
+            <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Support</div>
+            <a href="faq.html" class="side-menu-item">
+                <i class="fas fa-question-circle"></i>
+                <span>Help Center</span>
+            </a>
+            <a href="contactus.html" class="side-menu-item">
+                <i class="fas fa-headset"></i>
+                <span>Contact Support</span>
+            </a>
+            <a href="privacy.html" class="side-menu-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Security & Privacy</span>
+            </a>
+            
+            <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Shop</div>
+            <a href="store.html" class="side-menu-item">
+                <i class="fas fa-store"></i>
+                <span>Return to Shop</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-sm z-50 border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <!-- Hamburger Menu Button -->
+                    <button id="mobile-menu-button" class="hamburger mr-4 focus:outline-none">
+                        <div class="hamburger-line w-6 h-0.5 bg-gray-600 mb-1.5"></div>
+                        <div class="hamburger-line w-6 h-0.5 bg-gray-600 mb-1.5"></div>
+                        <div class="hamburger-line w-6 h-0.5 bg-gray-600"></div>
+                    </button>
+                    
+                    <!-- Side Menu Button -->
+                    <button id="sideMenuButton" class="mr-4 text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <a href="index.html" class="flex items-center">
+                        <div class="flex flex-col">
+                            <span class="text-2xl font-bold text-blue-600">VVV</span>
+                            <span class="text-xs uppercase tracking-wider text-gray-500">VENI VIDI VICI</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <div class="relative group">
+                        <button class="text-gray-600 hover:text-blue-600 transition flex items-center">
+                            Store
+                            <i class="fas fa-chevron-down ml-1 text-xs dropdown-toggle"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="store.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-home mr-2 text-blue-500"></i> Home
+                            </a>
+                            <a href="store.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-star mr-2 text-yellow-500"></i> New Arrivals
+                            </a>
+                            <a href="store.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-fire mr-2 text-red-500"></i> Best Sellers
+                            </a>
+                            <a href="store.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-tag mr-2 text-green-500"></i> Special Offers
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="relative group">
+                        <button class="text-gray-600 hover:text-blue-600 transition flex items-center">
+                            Dashboard
+                            <i class="fas fa-chevron-down ml-1 text-xs dropdown-toggle"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-tachometer-alt mr-2 text-blue-500"></i> Dashboard
+                            </a>
+                            <a href="dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-user mr-2 text-purple-500"></i> Profile
+                            </a>
+                            <a href="wishlist.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-heart mr-2 text-red-500"></i> Wishlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="relative group">
+                        <button class="text-gray-600 hover:text-blue-600 transition flex items-center">
+                            Wallet
+                            <i class="fas fa-chevron-down ml-1 text-xs dropdown-toggle"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="walletrechargepage.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-wallet mr-2 text-green-500"></i> Wallet
+                            </a>
+                            <a href="payment.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-credit-card mr-2 text-blue-500"></i> Payment Methods
+                            </a>
+                            <a href="ordertracking.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-exchange-alt mr-2 text-orange-500"></i> Transactions
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="relative group">
+                        <button class="text-gray-600 hover:text-blue-600 transition flex items-center">
+                            Orders
+                            <i class="fas fa-chevron-down ml-1 text-xs dropdown-toggle"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="ordertracking.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-shopping-bag mr-2 text-blue-500"></i> My Orders
+                            </a>
+                            <a href="ordertracking.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-truck mr-2 text-green-500"></i> Track Order
+                            </a>
+                            <a href="shipping.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-undo-alt mr-2 text-red-500"></i> Returns
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="relative group">
+                        <button class="text-gray-600 hover:text-blue-600 transition flex items-center">
+                            Account
+                            <i class="fas fa-chevron-down ml-1 text-xs dropdown-toggle"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="accountsettings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-cog mr-2 text-blue-500"></i> Settings
+                            </a>
+                            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
+                                <i class="fas fa-sign-out-alt mr-2 text-red-500"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="checkout.html" class="relative text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="absolute -top-2 -right-2 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden bg-white">
+                <div class="px-2 pt-2 pb-4 space-y-1">
+                    <!-- Store Dropdown -->
+                    <div class="relative">
+                        <button onclick="toggleMobileDropdown('store-dropdown')" class="w-full flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <span>Store</span>
+                            <i class="fas fa-chevron-down text-xs dropdown-toggle"></i>
+                        </button>
+                        <div id="store-dropdown" class="dropdown-menu pl-4">
+                            <a href="store.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-home mr-2 text-blue-500"></i> Home
+                            </a>
+                            <a href="store.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-star mr-2 text-yellow-500"></i> New Arrivals
+                            </a>
+                            <a href="store.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-fire mr-2 text-red-500"></i> Best Sellers
+                            </a>
+                            <a href="store.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-tag mr-2 text-green-500"></i> Special Offers
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard Dropdown -->
+                    <div class="relative">
+                        <button onclick="toggleMobileDropdown('dashboard-dropdown')" class="w-full flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <span>Dashboard</span>
+                            <i class="fas fa-chevron-down text-xs dropdown-toggle"></i>
+                        </button>
+                        <div id="dashboard-dropdown" class="dropdown-menu pl-4">
+                            <a href="dashboard.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-tachometer-alt mr-2 text-blue-500"></i> Dashboard
+                            </a>
+                            <a href="dashboard.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-user mr-2 text-purple-500"></i> Profile
+                            </a>
+                            <a href="wishlist.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-heart mr-2 text-red-500"></i> Wishlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Wallet Dropdown -->
+                    <div class="relative">
+                        <button onclick="toggleMobileDropdown('wallet-dropdown')" class="w-full flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <span>Wallet</span>
+                            <i class="fas fa-chevron-down text-xs dropdown-toggle"></i>
+                        </button>
+                        <div id="wallet-dropdown" class="dropdown-menu pl-4">
+                            <a href="walletrechargepage.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-wallet mr-2 text-green-500"></i> Wallet
+                            </a>
+                            <a href="payment.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-credit-card mr-2 text-blue-500"></i> Payment Methods
+                            </a>
+                            <a href="ordertracking.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-exchange-alt mr-2 text-orange-500"></i> Transactions
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Orders Dropdown -->
+                    <div class="relative">
+                        <button onclick="toggleMobileDropdown('orders-dropdown')" class="w-full flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <span>Orders</span>
+                            <i class="fas fa-chevron-down text-xs dropdown-toggle"></i>
+                        </button>
+                        <div id="orders-dropdown" class="dropdown-menu pl-4">
+                            <a href="ordertracking.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-shopping-bag mr-2 text-blue-500"></i> My Orders
+                            </a>
+                            <a href="ordertracking.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-truck mr-2 text-green-500"></i> Track Order
+                            </a>
+                            <a href="shipping.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-undo-alt mr-2 text-red-500"></i> Returns
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Account Dropdown -->
+                    <div class="relative">
+                        <button onclick="toggleMobileDropdown('account-dropdown')" class="w-full flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <span>Account</span>
+                            <i class="fas fa-chevron-down text-xs dropdown-toggle"></i>
+                        </button>
+                        <div id="account-dropdown" class="dropdown-menu pl-4">
+                            <a href="accountsettings.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-cog mr-2 text-blue-500"></i> Settings
+                            </a>
+                            <a href="login.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                                <i class="fas fa-sign-out-alt mr-2 text-red-500"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Links -->
+                    <a href="checkout.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                        <i class="fas fa-shopping-cart mr-2 text-blue-500"></i> My Cart
+                    </a>
+                    <a href="ordertracking.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                        <i class="fas fa-receipt mr-2 text-blue-500"></i> Order Summary
+                    </a>
+                    <a href="privacy.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                        <i class="fas fa-lock mr-2 text-blue-500"></i> Security & Payment Policy
+                    </a>
+                    <a href="contactus.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                        <i class="fas fa-headset mr-2 text-blue-500"></i> Support / Help
+                    </a>
+                    <a href="store.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 flex items-center">
+                        <i class="fas fa-store mr-2 text-blue-500"></i> Return to Shop
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Chat Button -->
+    <button class="floating-chat-btn bg-blue-600 text-white rounded-full p-4 shadow-lg hover:bg-blue-700 transition">
+        <i class="fas fa-comment-dots text-xl"></i>
+    </button>
+
+    <div class="container mx-auto pt-24 pb-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Checkout Progress -->
+            <div class="checkout-progress mb-12">
+                <div class="grid grid-cols-3">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div class="text-center">
+                            <h3 class="text-sm font-medium text-gray-900">Cart Review</h3>
+                            <p class="text-xs text-gray-500">Your items</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="text-center">
+                            <h3 class="text-sm font-medium text-gray-500">Delivery</h3>
+                            <p class="text-xs text-gray-400">Shipping details</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="text-center">
+                            <h3 class="text-sm font-medium text-gray-500">Payment</h3>
+                            <p class="text-xs text-gray-400">Complete purchase</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                    
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Main Content -->
+                <div class="lg:w-2/3">
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden mb-6 border border-gray-200">
+                        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                            <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                                <i class="fas fa-shopping-cart text-blue-600 mr-2"></i>
+                                Your Shopping Cart (3 items)
+                            </h2>
+                        </div>
+                                                                            
+                        <!-- Cart Items -->
+                        <div class="divide-y divide-gray-200">
+                            <!-- Item 1 -->
+                            <div class="p-5 flex cart-item transition">
+                                <div class="flex-shrink-0 relative">
+                                    <img src="https://m.media-amazon.com/images/I/71TPda7cwUL._AC_UL320_.jpg" alt="Product" class="w-24 h-24 rounded-lg object-cover">
+                                    <span class="absolute -top-2 -right-2 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">1</span>
+                                </div>
+                                <div class="ml-4 flex-1 flex flex-col">
+                                    <div class="flex justify-between">
+                                        <div>
+                                            <p class="text-xs text-gray-500">Gucci</p>
+                                            <h3 class="text-base font-medium text-gray-900">GG Marmont Matelassé Mini Bag</h3>
+                                            <p class="mt-1 text-sm text-gray-500">Black</p>
+                                            <div class="mt-2 flex items-center">
+                                                <span class="text-sm font-medium text-gray-900">$1,290.00</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col items-end">
+                                            <button type="button" class="text-gray-400 hover:text-red-500 transition">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 flex items-center justify-between">
+                                        <div class="flex items-center border border-gray-200 rounded-md overflow-hidden">
+                                            <button class="quantity-btn px-3 py-1 text-gray-600 hover:bg-gray-100">
+                                                <i class="fas fa-minus text-xs"></i>
+                                            </button>
+                                            <span class="px-3 text-sm font-medium text-gray-900">1</span>
+                                            <button class="quantity-btn px-3 py-1 text-gray-600 hover:bg-gray-100">
+                                                <i class="fas fa-plus text-xs"></i>
+                                            </button>
+                                        </div>
+                                        <button type="button" class="text-sm font-medium text-red-500 hover:text-red-600 transition">
+                                            <i class="fas fa-trash-alt mr-1"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                                    
+                            <!-- Item 2 -->
+                            <div class="p-5 flex cart-item transition">
+                                <div class="flex-shrink-0 relative">
+                                    <img src="https://m.media-amazon.com/images/I/61-jBuhtgZL._AC_UL320_.jpg" alt="Product" class="w-24 h-24 rounded-lg object-cover">
+                                    <span class="absolute -top-2 -right-2 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">1</span>
+                                </div>
+                                <div class="ml-4 flex-1 flex flex-col">
+                                    <div class="flex justify-between">
+                                        <div>
+                                            <p class="text-xs text-gray-500">Apple</p>
+                                            <h3 class="text-base font-medium text-gray-900">Watch Series 8</h3>
+                                            <p class="mt-1 text-sm text-gray-500">45mm, Midnight Aluminum Case</p>
+                                            <div class="mt-2 flex items-center">
+                                                <span class="text-sm font-medium text-gray-900">$429.00</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col items-end">
+                                            <button type="button" class="text-gray-400 hover:text-red-500 transition">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 flex items-center justify-between">
+                                        <div class="flex items-center border border-gray-200 rounded-md overflow-hidden">
+                                            <button class="quantity-btn px-3 py-1 text-gray-600 hover:bg-gray-100">
+                                                <i class="fas fa-minus text-xs"></i>
+                                            </button>
+                                            <span class="px-3 text-sm font-medium text-gray-900">1</span>
+                                            <button class="quantity-btn px-3 py-1 text-gray-600 hover:bg-gray-100">
+                                                <i class="fas fa-plus text-xs"></i>
+                                            </button>
+                                        </div>
+                                        <button type="button" class="text-sm font-medium text-red-500 hover:text-red-600 transition">
+                                            <i class="fas fa-trash-alt mr-1"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                                    
+                            <!-- Item 3 -->
+                            <div class="p-5 flex cart-item transition">
+                                <div class="flex-shrink-0 relative">
+                                    <img src="https://m.media-amazon.com/images/I/71YHhZiWj3L._AC_UL320_.jpg" alt="Product" class="w-24 h-24 rounded-lg object-cover">
+                                    <span class="absolute -top-2 -right-2 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">1</span>
+                                </div>
+                                <div class="ml-4 flex-1 flex flex-col">
+                                    <div class="flex justify-between">
+                                        <div>
+                                            <p class="text-xs text-gray-500">Nike</p>
+                                            <h3 class="text-base font-medium text-gray-900">Air Force 1 '07</h3>
+                                            <p class="mt-1 text-sm text-gray-500">White/White, Size 10</p>
+                                            <div class="mt-2 flex items-center">
+                                                <span class="text-sm font-medium text-gray-900">$110.00</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col items-end">
+                                            <button type="button" class="text-gray-400 hover:text-red-500 transition">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 flex items-center justify-between">
+                                        <div class="flex items-center border border-gray-200 rounded-md overflow-hidden">
+                                            <button class="quantity-btn px-3 py-1 text-gray-600 hover:bg-gray-100">
+                                                <i class="fas fa-minus text-xs"></i>
+                                            </button>
+                                            <span class="px-3 text-sm font-medium text-gray-900">1</span>
+                                            <button class="quantity-btn px-3 py-1 text-gray-600 hover:bg-gray-100">
+                                                <i class="fas fa-plus text-xs"></i>
+                                            </button>
+                                        </div>
+                                        <button type="button" class="text-sm font-medium text-red-500 hover:text-red-600 transition">
+                                            <i class="fas fa-trash-alt mr-1"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                            
+                        <!-- Premium Services -->
+                        <div class="px-6 py-5 border-t border-gray-200 bg-gray-50">
+                            <h3 class="text-base font-medium text-gray-900 flex items-center">
+                                <i class="fas fa-crown text-blue-600 mr-2"></i>
+                                Premium Services
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="service-card rounded-lg p-4 cursor-pointer" onclick="selectService(this, 1)">
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 h-5 w-5 rounded-full border-2 border-gray-400 flex items-center justify-center mr-3 mt-1">
+                                            <div class="h-3 w-3 rounded-full bg-blue-600 hidden"></div>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Standard</p>
+                                            <p class="text-xs text-gray-500 mt-1">Regular processing time</p>
+                                            <p class="text-sm font-semibold text-gray-900 mt-2">$1 service fee</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="service-card rounded-lg p-4 cursor-pointer" onclick="selectService(this, 3)">
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 h-5 w-5 rounded-full border-2 border-gray-400 flex items-center justify-center mr-3 mt-1">
+                                            <div class="h-3 w-3 rounded-full bg-blue-600 hidden"></div>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Express</p>
+                                            <p class="text-xs text-gray-500 mt-1">Faster processing</p>
+                                            <p class="text-sm font-semibold text-gray-900 mt-2">$3 service fee</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="service-card rounded-lg p-4 cursor-pointer selected" onclick="selectService(this, 5)">
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 h-5 w-5 rounded-full border-2 border-gray-400 flex items-center justify-center mr-3 mt-1">
+                                            <div class="h-3 w-3 rounded-full bg-blue-600"></div>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Premium</p>
+                                            <p class="text-xs text-gray-500 mt-1">Priority service</p>
+                                            <p class="text-sm font-semibold text-gray-900 mt-2">$5 service fee</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-xs text-blue-600 font-medium flex items-center">
+                                        <i class="fas fa-bolt mr-1"></i> Most popular
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                            
+                        <!-- Coupon Code -->
+                        <div class="px-6 py-4 border-t border-gray-200">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">Have a coupon code?</h4>
+                                    <p class="text-xs text-gray-500 mt-1">Enter your code to get discounts</p>
+                                </div>
+                                <button type="button" class="text-sm font-medium text-blue-600 hover:text-blue-700 transition" onclick="toggleCoupon()">
+                                    Apply Coupon
+                                </button>
+                            </div>
+                            <div class="mt-3 hidden" id="coupon-input">
+                                <div class="flex">
+                                    <input type="text" placeholder="Enter coupon code" class="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-900">
+                                    <button class="px-4 py-2 bg-blue-600 text-white rounded-r-md hover:bg-blue-700 transition">
+                                        Apply
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                                                        
+                    <!-- Continue Shopping -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden p-5 border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-base font-medium text-gray-900">Not done shopping yet?</h3>
+                                <p class="text-sm text-gray-500 mt-1">Continue browsing our premium collection</p>
+                            </div>
+                            <a href="store.html" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+                                <i class="fas fa-arrow-left mr-2"></i> Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                                                            
+                <!-- Order Summary -->
+                <div class="lg:w-1/3">
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden sticky top-24 border border-gray-200">
+                        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                            <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                                <i class="fas fa-receipt text-blue-600 mr-2"></i>
+                                Order Summary
+                            </h2>
+                        </div>
+                        <div class="px-6 py-4 space-y-4">
+                            <div class="flex justify-between">
+                                <p class="text-sm text-gray-600">Subtotal (3 items)</p>
+                                <p class="text-sm font-medium text-gray-900">$1,829.00</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-sm text-gray-600">Shipping</p>
+                                <p class="text-sm font-medium text-green-600">Free</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-sm text-gray-600">Service Fee</p>
+                                <p class="text-sm font-medium text-gray-900" id="service-fee">$5.00</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-sm text-gray-600">Estimated Tax</p>
+                                <p class="text-sm font-medium text-gray-900">$146.32</p>
+                            </div>
+                            <div class="border-t border-gray-200 pt-4 flex justify-between">
+                                <p class="text-base font-semibold text-gray-900">Total</p>
+                                <p class="text-lg font-bold text-gray-900" id="total-amount">$1,980.32</p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 bg-gray-50">
+                            <button type="button" class="w-full py-3 px-4 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition pulse-animation">
+                                Proceed to Delivery
+                                <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                                                                                                    
+                        <!-- Secure Checkout -->
+                        <div class="px-6 py-4 border-t border-gray-200">
+                            <div class="flex items-center justify-center space-x-2">
+                                <i class="fas fa-lock text-green-500"></i>
+                                <span class="text-xs text-gray-500">Secure SSL encrypted checkout</span>
+                            </div>
+                            <div class="mt-3 flex items-center justify-center space-x-4">
+                                <img src="https://cdn.worldvectorlogo.com/logos/visa.svg" alt="Visa" class="h-8 transition-transform hover:scale-110">
+                                <img src="https://cdn.worldvectorlogo.com/logos/mastercard.svg" alt="Mastercard" class="h-8 transition-transform hover:scale-110">
+                                <img src="https://cdn.worldvectorlogo.com/logos/paypal.svg" alt="PayPal" class="h-8 transition-transform hover:scale-110">
+                                <img src="https://cdn.worldvectorlogo.com/logos/apple-pay.svg" alt="Apple Pay" class="h-8 transition-transform hover:scale-110">
+                            </div>
+                        </div>
+                    </div>
+                                                                            
+                    <!-- Customer Support -->
+                    <div class="mt-6 bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
+                        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                            <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                                <i class="fas fa-headset text-blue-600 mr-2"></i>
+                                Need Help?
+                            </h2>
+                        </div>
+                        <div class="px-6 py-4">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 text-blue-600 mt-1">
+                                    <i class="fas fa-comments text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm text-gray-600">Our customer support team is available 24/7 to assist you with your order.</p>
+                                    <div class="mt-4 flex space-x-3">
+                                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-200 transition">
+                                            <i class="fas fa-phone-alt mr-2"></i> Call Us
+                                        </button>
+                                        <button class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700 transition">
+                                            <i class="fas fa-comment-dots mr-2"></i> Live Chat
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                                                            
+                    <!-- Return Policy -->
+                    <div class="mt-6 bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
+                        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                            <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                                <i class="fas fa-undo-alt text-blue-600 mr-2"></i>
+                                Easy Returns
+                            </h2>
+                        </div>
+                        <div class="px-6 py-4">
+                            <p class="text-sm text-gray-600">Not satisfied? We offer 30-day hassle-free returns on all items.</p>
+                            <a href="#" class="mt-3 inline-block text-sm font-medium text-blue-600 hover:text-blue-700 transition">
+                                Learn more about our return policy
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white text-gray-700 pt-12 pb-8 border-t border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex flex-col">
+                        <h1 class="text-2xl font-bold text-blue-600">VVV</h1>
+                        <span class="text-xs uppercase tracking-wider text-gray-500">VENI VIDI VICI</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-4">Your premium shopping destination for luxury goods and exclusive items from around the world.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-blue-600 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-blue-600 transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-blue-600 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-blue-600 transition"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-900">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="store.html" class="text-gray-500 hover:text-blue-600 transition text-sm">All Products</a></li>
+                        <li><a href="store.html" class="text-gray-500 hover:text-blue-600 transition text-sm">New Arrivals</a></li>
+                        <li><a href="store.html" class="text-gray-500 hover:text-blue-600 transition text-sm">Best Sellers</a></li>
+                        <li><a href="store.html" class="text-gray-500 hover:text-blue-600 transition text-sm">Special Offers</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-blue-600 transition text-sm">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-900">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="contactus.html" class="text-gray-500 hover:text-blue-600 transition text-sm">Contact Us</a></li>
+                        <li><a href="faq.html" class="text-gray-500 hover:text-blue-600 transition text-sm">FAQs</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-blue-600 transition text-sm">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-blue-600 transition text-sm">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-blue-600 transition text-sm">Track Order</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-900">Stay Updated</h3>
+                    <p class="text-gray-500 text-sm mb-3">Subscribe to our newsletter for exclusive offers and updates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 text-gray-900 rounded-l focus:outline-none w-full text-sm border border-gray-300">
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-r font-medium hover:bg-blue-700 transition text-sm">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 mt-8 pt-6">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-500 text-sm">&copy; 2023 VVV. All rights reserved.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="privacy.html" class="text-gray-500 hover:text-blue-600 transition text-sm">Privacy Policy</a>
+                        <a href="termsandcondition.html" class="text-gray-500 hover:text-blue-600 transition text-sm">Terms of Service</a>
+                        <a href="#" class="text-gray-500 hover:text-blue-600 transition text-sm">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Service selection functionality
+        let currentServiceFee = 5;
+        
+        function selectService(element, fee) {
+            // Remove selected class from all options
+            document.querySelectorAll('.service-card').forEach(option => {
+                option.classList.remove('selected');
+                option.querySelector('.h-3.w-3').classList.add('hidden');
+            });
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+            element.querySelector('.h-3.w-3').classList.remove('hidden');
+            
+            // Update service fee
+            currentServiceFee = fee;
+            updateOrderSummary();
+        }
+        
+        // Update order summary with new service fee
+        function updateOrderSummary() {
+            const subtotal = 1829.00;
+            const taxRate = 0.08;
+            const tax = subtotal * taxRate;
+            const total = subtotal + tax + currentServiceFee;
+            
+            document.getElementById('service-fee').textContent = `$${currentServiceFee.toFixed(2)}`;
+            document.getElementById('total-amount').textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Toggle coupon code input
+        function toggleCoupon() {
+            const couponInput = document.getElementById('coupon-input');
+            couponInput.classList.toggle('hidden');
+        }
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', function() {
+            this.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+        
+        // Floating chat button functionality
+        const floatingChatBtn = document.querySelector('.floating-chat-btn');
+        
+        floatingChatBtn.addEventListener('click', function() {
+            alert('Live chat support will open in a new window. Our agents are ready to assist you!');
+            // In a real implementation, this would open a chat widget
+        });
+
+        // Side menu functionality
+        const sideMenuButton = document.getElementById('sideMenuButton');
+        const sideMenu = document.getElementById('sideMenu');
+        const sideMenuOverlay = document.getElementById('sideMenuOverlay');
+        const closeSideMenu = document.getElementById('closeSideMenu');
+        
+        sideMenuButton.addEventListener('click', function() {
+            sideMenu.classList.add('open');
+            sideMenuOverlay.classList.add('open');
+        });
+        
+        closeSideMenu.addEventListener('click', function() {
+            sideMenu.classList.remove('open');
+            sideMenuOverlay.classList.remove('open');
+        });
+        
+        sideMenuOverlay.addEventListener('click', function() {
+            sideMenu.classList.remove('open');
+            sideMenuOverlay.classList.remove('open');
+        });
+
+        // Desktop dropdown menu functionality
+        document.querySelectorAll('.group').forEach(group => {
+            const button = group.querySelector('button');
+            const menu = group.querySelector('.dropdown-menu');
+            
+            button.addEventListener('mouseenter', () => {
+                menu.classList.add('open');
+            });
+            
+            group.addEventListener('mouseleave', () => {
+                menu.classList.remove('open');
+            });
+        });
+
+        // Mobile dropdown menu functionality
+        function toggleMobileDropdown(id) {
+            const dropdown = document.getElementById(id);
+            const toggle = dropdown.previousElementSibling.querySelector('.dropdown-toggle');
+            
+            dropdown.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

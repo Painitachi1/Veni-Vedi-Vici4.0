@@ -1,0 +1,32 @@
+{
+  "1001": {
+    "id": "1001",
+    "username": "admin",
+    "password": "$2a$08$1yZtHk0gJ6U9EjkLeFblOeJrEIbZnXbI2QpF.n4nAfT1Hu8hgn31G",
+    "tier": "Admin",
+    "balance": 0,
+    "email": "admin@vvv.com",
+    "transactions": [],
+    "createdAt": "2025-07-03T10:30:23+04:00"
+  },
+  "1002": {
+    "id": "1002",
+    "username": "john",
+    "password": "$2a$08$uCM7Ff2o9w8R7mUZXi7Uu.8jrf9G13YyYiVYJ.VAojqUqXG.zHgzu",
+    "tier": "Iron",
+    "balance": 50,
+    "email": "john@example.com",
+    "transactions": [],
+    "createdAt": "2025-07-03T10:30:23+04:00"
+  },
+  "1003": {
+    "id": "1003",
+    "username": "sarah",
+    "password": "$2a$08$hRO69hOMfXvCZj10uP.YCeJbnp6SLh7ULH19i9BS1qQz84Xl6ZgGa",
+    "tier": "Gold",
+    "balance": 500,
+    "email": "sarah@example.com",
+    "transactions": [],
+    "createdAt": "2025-07-03T10:30:23+04:00"
+  }
+}

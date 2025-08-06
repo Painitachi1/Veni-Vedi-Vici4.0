@@ -1,0 +1,1455 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV Premium - Missed Pickup Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pickup-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        .animate-pulse-slow {
+            animation: pulse 2s infinite;
+        }
+        .status-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .timeline-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 30px;
+            height: calc(100% - 30px);
+            width: 2px;
+            background-color: #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Universal Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-800 text-white z-50">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <div class="logo">
+                <a href="dashboard.html" class="flex items-center">
+                    <span class="ml-2 font-bold text-xl">VVV Platform</span>
+                </a>
+            </div>
+            <ul class="hidden md:flex space-x-6">
+                <li><a href='store.html' class="hover:text-yellow-400 transition">Store</a></li>
+                <li><a href='dashboard.html' class="hover:text-yellow-400 transition">Dashboard</a></li>
+                <li><a href='walletrechargepage.html' class="hover:text-yellow-400 transition">Wallet</a></li>
+                <li><a href='ordertracking.html' class="hover:text-yellow-400 transition">Orders</a></li>
+                <li><a href='accountsettings.html' class="hover:text-yellow-400 transition">Account</a></li>
+            </ul>
+            <div class="user-actions flex items-center space-x-4">
+                <a href="checkout.html" class="relative">
+                    <i class="fas fa-shopping-cart text-lg"></i>
+                    <span class="status-badge bg-red-500 text-white">0</span>
+                </a>
+                <a href="login.html" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded transition">Logout</a>
+                <button id="mobileMenuButton" class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-gray-700 px-4 py-2">
+            <ul class="space-y-3">
+                <li><a href='store.html' class="block py-2 hover:text-yellow-400 transition">Store</a></li>
+                <li><a href='dashboard.html' class="block py-2 hover:text-yellow-400 transition">Dashboard</a></li>
+                <li><a href='walletrechargepage.html' class="block py-2 hover:text-yellow-400 transition">Wallet</a></li>
+                <li><a href='ordertracking.html' class="block py-2 hover:text-yellow-400 transition">Orders</a></li>
+                <li><a href='accountsettings.html' class="block py-2 hover:text-yellow-400 transition">Account</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="min-h-screen pt-16">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white shadow-lg">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
+                    <div class="flex items-center space-x-3">
+                        <div class="relative">
+                            <i class="fas fa-truck text-3xl"></i>
+                            <span class="status-badge bg-yellow-500 text-black animate-pulse-slow">!</span>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Missed Pickup Assistance</h1>
+                            <p class="text-sm opacity-80">We're here to help resolve your missed pickup</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="hidden md:flex items-center space-x-2 bg-indigo-600 px-4 py-2 rounded-full">
+                            <span class="font-medium">Premium Member</span>
+                            <i class="fas fa-crown text-yellow-400"></i>
+                        </div>
+                        <div class="relative">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-10 h-10 rounded-full border-2 border-white">
+                            <div class="absolute -bottom-1 -right-1 bg-yellow-400 text-yellow-800 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                                <i class="fas fa-check text-[10px]"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- Left Column - Main Content -->
+                <div class="lg:col-span-3 space-y-6">
+                    <!-- Missed Pickup Alert -->
+                    <div class="bg-gradient-to-r from-red-50 to-red-100 border-l-4 border-red-500 p-6 rounded-r-lg shadow-sm">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-exclamation-triangle text-red-500 text-2xl mr-4"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-bold text-red-800">Missed Pickup Notification</h2>
+                                <p class="text-red-600 mt-1">Your scheduled pickup was not completed. Please review the details below.</p>
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    <span class="bg-red-200 text-red-800 text-xs px-3 py-1 rounded-full">Urgent</span>
+                                    <span class="bg-yellow-200 text-yellow-800 text-xs px-3 py-1 rounded-full">Action Required</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-6">Pickup Timeline</h2>
+                        <div class="space-y-4 relative">
+                            <!-- Timeline Item 1 -->
+                            <div class="timeline-item relative pl-10">
+                                <div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center text-white">
+                                    <i class="fas fa-check text-xs"></i>
+                                </div>
+                                <div class="bg-green-50 border border-green-100 rounded-lg p-4">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-semibold text-green-800">Pickup Scheduled</h3>
+                                            <p class="text-sm text-gray-600">June 14, 2023 at 1:30 PM</p>
+                                        </div>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Completed</span>
+                                    </div>
+                                    <p class="mt-1 text-sm text-gray-700">Your pickup was successfully scheduled through the VVV platform.</p>
+                                </div>
+                            </div>
+                                                        
+                            <!-- Timeline Item 2 -->
+                            <div class="timeline-item relative pl-10">
+                                <div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-yellow-500 flex items-center justify-center text-white">
+                                    <i class="fas fa-clock text-xs"></i>
+                                </div>
+                                <div class="bg-yellow-50 border border-yellow-100 rounded-lg p-4">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-semibold text-yellow-800">Pickup Window Started</h3>
+                                            <p class="text-sm text-gray-600">June 15, 2023 at 2:00 PM</p>
+                                        </div>
+                                        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Pending</span>
+                                    </div>
+                                    <p class="mt-1 text-sm text-gray-700">Driver was dispatched to your location.</p>
+                                </div>
+                            </div>
+                                                        
+                            <!-- Timeline Item 3 -->
+                            <div class="timeline-item relative pl-10">
+                                <div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-red-500 flex items-center justify-center text-white">
+                                    <i class="fas fa-times text-xs"></i>
+                                </div>
+                                <div class="bg-red-50 border border-red-100 rounded-lg p-4">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h3 class="font-semibold text-red-800">Pickup Missed</h3>
+                                            <p class="text-sm text-gray-600">June 15, 2023 at 4:15 PM</p>
+                                        </div>
+                                        <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Issue</span>
+                                    </div>
+                                    <p class="mt-1 text-sm text-gray-700">Driver reported unable to complete pickup at your location.</p>
+                                    <div class="mt-2">
+                                        <button class="text-sm text-red-600 hover:text-red-800 font-medium flex items-center">
+                                            <i class="fas fa-info-circle mr-1"></i> View Driver Notes
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pickup Details -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-6">Pickup Details</h2>
+                                                
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-medium text-gray-700 mb-2">Scheduled Pickup</h3>
+                                <div class="flex items-center space-x-3">
+                                    <div class="bg-indigo-100 p-3 rounded-full">
+                                        <i class="fas fa-calendar-day text-indigo-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">June 15, 2023</p>
+                                        <p class="text-sm text-gray-500">2:00 PM - 4:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                                                        
+                            <div>
+                                <h3 class="font-medium text-gray-700 mb-2">Pickup Location</h3>
+                                <div class="flex items-center space-x-3">
+                                    <div class="bg-indigo-100 p-3 rounded-full">
+                                        <i class="fas fa-map-marker-alt text-indigo-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">123 Business Center Dr</p>
+                                        <p class="text-sm text-gray-500">Suite 200, New York, NY 10001</p>
+                                        <button class="text-sm text-indigo-600 hover:text-indigo-800 mt-1 flex items-center">
+                                            <i class="fas fa-directions mr-1"></i> Get Directions
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                                                        
+                            <div>
+                                <h3 class="font-medium text-gray-700 mb-2">Package Details</h3>
+                                <div class="flex items-center space-x-3">
+                                    <div class="bg-indigo-100 p-3 rounded-full">
+                                        <i class="fas fa-box-open text-indigo-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">2 Packages</p>
+                                        <p class="text-sm text-gray-500">Total weight: 12.5 lbs</p>
+                                        <button class="text-sm text-indigo-600 hover:text-indigo-800 mt-1 flex items-center">
+                                            <i class="fas fa-list-ul mr-1"></i> View Package Contents
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                                                        
+                            <div>
+                                <h3 class="font-medium text-gray-700 mb-2">Service Level</h3>
+                                <div class="flex items-center space-x-3">
+                                    <div class="bg-indigo-100 p-3 rounded-full">
+                                        <i class="fas fa-bolt text-indigo-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">Priority Express</p>
+                                        <p class="text-sm text-gray-500">Guaranteed next-day delivery</p>
+                                        <div class="mt-1">
+                                            <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2 py-0.5 rounded-full">Premium Service</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Details -->
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <h3 class="font-medium text-gray-700 mb-3">Additional Information</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-sm text-gray-500">Tracking Number</p>
+                                    <p class="font-medium">VVV-789456123</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Order Value</p>
+                                    <p class="font-medium">$1,245.00</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Insurance Coverage</p>
+                                    <p class="font-medium">Full Coverage ($1,500)</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Assigned Driver</p>
+                                    <p class="font-medium">Michael S. (Driver ID: DS-7845)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Solutions Section -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-6">Available Solutions</h2>
+
+                        <!-- Penalty Notice -->
+                        <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 border-l-4 border-yellow-500 p-4 rounded-r-lg mb-6">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-exclamation-circle text-yellow-500 mr-3 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-yellow-800">Missed Pickup Fee</h3>
+                                    <p class="text-yellow-700 text-sm mt-1">
+                                        Due to our guaranteed service commitment, a <span class="font-bold">$25 missed pickup fee</span> will be applied to your account. 
+                                        This fee will be waived if you select one of the solutions below within 24 hours.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Solution Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Solution 1: Immediate Reschedule -->
+                            <div class="pickup-card bg-white border border-gray-200 rounded-lg p-5 transition duration-200 cursor-pointer hover:border-green-300 hover:shadow-md" onclick="showRescheduleModal('today')">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-green-100 p-3 rounded-full">
+                                        <i class="fas fa-bolt text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Same-Day Pickup</h4>
+                                        <p class="text-gray-600 text-sm mt-1">Request immediate pickup (within 2 hours). Additional $15 expedite fee applies.</p>
+                                        <div class="mt-3">
+                                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded-full">Recommended</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solution 2: Next Day -->
+                            <div class="pickup-card bg-white border border-gray-200 rounded-lg p-5 transition duration-200 cursor-pointer hover:border-blue-300 hover:shadow-md" onclick="showRescheduleModal('next-day')">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-blue-100 p-3 rounded-full">
+                                        <i class="fas fa-calendar-check text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Next Business Day</h4>
+                                        <p class="text-gray-600 text-sm mt-1">Standard pickup during our next available time slot (no additional fee).</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solution 3: Drop-off -->
+                            <div class="pickup-card bg-white border border-gray-200 rounded-lg p-5 transition duration-200 cursor-pointer hover:border-orange-300 hover:shadow-md" onclick="showDropoffOptions()">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-orange-100 p-3 rounded-full">
+                                        <i class="fas fa-store text-orange-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Drop-off at VVV Center</h4>
+                                        <p class="text-gray-600 text-sm mt-1">Bring your packages to one of our locations. No additional fees.</p>
+                                        <div class="mt-2">
+                                            <span class="bg-orange-100 text-orange-800 text-xs font-medium px-2 py-0.5 rounded-full">Fastest Resolution</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Solution 4: Custom Date -->
+                            <div class="pickup-card bg-white border border-gray-200 rounded-lg p-5 transition duration-200 cursor-pointer hover:border-purple-300 hover:shadow-md" onclick="showRescheduleModal('custom')">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-purple-100 p-3 rounded-full">
+                                        <i class="fas fa-calendar-alt text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Custom Date & Time</h4>
+                                        <p class="text-gray-600 text-sm mt-1">Select your preferred date and time from available slots.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alternative Solutions -->
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <h3 class="font-bold text-gray-700 mb-3">Alternative Solutions</h3>
+                                                        
+                            <div class="space-y-4">
+                                <!-- Option 1: Waiver Request -->
+                                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="bg-indigo-100 p-3 rounded-full">
+                                            <i class="fas fa-file-alt text-indigo-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">Request Fee Waiver</h4>
+                                            <p class="text-gray-600 text-sm mt-1">If you believe this was our error, request a waiver of the $25 fee.</p>
+                                            <button onclick="showWaiverModal()" class="mt-2 text-indigo-600 hover:text-indigo-800 font-medium flex items-center text-sm">
+                                                <i class="fas fa-file-alt mr-2"></i> Request Waiver
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Option 2: Credit Request -->
+                                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="bg-green-100 p-3 rounded-full">
+                                            <i class="fas fa-coins text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">Request Service Credit</h4>
+                                            <p class="text-gray-600 text-sm mt-1">Get credit towards future services instead of rescheduling.</p>
+                                            <button onclick="showCreditModal()" class="mt-2 text-green-600 hover:text-green-800 font-medium flex items-center text-sm">
+                                                <i class="fas fa-coins mr-2"></i> Request Credit
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Option 3: Cancel Order -->
+                                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="bg-red-100 p-3 rounded-full">
+                                            <i class="fas fa-times-circle text-red-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">Cancel This Pickup</h4>
+                                            <p class="text-gray-600 text-sm mt-1">Cancel this pickup request entirely. $25 fee may still apply.</p>
+                                            <button onclick="showCancelModal()" class="mt-2 text-red-600 hover:text-red-800 font-medium flex items-center text-sm">
+                                                <i class="fas fa-times-circle mr-2"></i> Cancel Pickup
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Sidebar -->
+                <div class="space-y-6">
+                    <!-- Account Status -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">Pickup Status</h2>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Completed Pickups</span>
+                                <span class="font-semibold">24</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">Missed Pickups</span>
+                                <span class="font-semibold text-red-600">1</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">On-Time Rate</span>
+                                <span class="font-semibold">96%</span>
+                            </div>
+                            <div class="pt-3 mt-3 border-t border-gray-200">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700 font-medium">Membership Level</span>
+                                    <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Premium</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Urgency Card -->
+                    <div class="bg-gradient-to-r from-red-50 to-red-100 border-l-4 border-red-500 rounded-xl p-6">
+                        <h2 class="text-lg font-bold text-red-800 mb-3">Time-Sensitive Action</h2>
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-clock text-red-500 mr-2"></i>
+                            <span class="font-medium">Time Remaining: <span id="countdownTimer" class="font-bold">23:42:15</span></span>
+                        </div>
+                        <p class="text-red-700 text-sm mb-4">
+                            To avoid the $25 missed pickup fee, please select a solution within the next 24 hours.
+                        </p>
+                        <button onclick="scrollToSolutions()" class="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center">
+                            <i class="fas fa-arrow-down mr-2"></i> View Solutions
+                        </button>
+                    </div>
+
+                    <!-- Support Card -->
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6">
+                        <h2 class="text-lg font-bold text-indigo-800 mb-3">Need Help?</h2>
+                        <p class="text-indigo-700 text-sm mb-4">
+                            Our support team is available 24/7 to assist with any pickup issues or questions.
+                        </p>
+                        <div class="space-y-3">
+                            <button onclick="contactSupport('chat')" class="w-full bg-white hover:bg-gray-50 text-indigo-700 font-medium py-2 px-4 rounded-lg border border-indigo-200 transition duration-200 flex items-center justify-center">
+                                <i class="fas fa-comment-dots mr-2"></i> Live Chat
+                            </button>
+                            <button onclick="contactSupport('call')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center">
+                                <i class="fas fa-phone-alt mr-2"></i> Call Support
+                            </button>
+                            <button onclick="contactSupport('email')" class="w-full bg-white hover:bg-gray-50 text-indigo-700 font-medium py-2 px-4 rounded-lg border border-indigo-200 transition duration-200 flex items-center justify-center">
+                                <i class="fas fa-envelope mr-2"></i> Email Support
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Penalty History -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-3">Pickup History</h2>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                <div>
+                                    <p class="font-medium">June 10, 2023</p>
+                                    <p class="text-gray-500 text-xs">On-time pickup</p>
+                                </div>
+                                <i class="fas fa-check-circle text-green-500"></i>
+                            </div>
+                            <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                <div>
+                                    <p class="font-medium">June 5, 2023</p>
+                                    <p class="text-gray-500 text-xs">Rescheduled</p>
+                                </div>
+                                <i class="fas fa-calendar-alt text-blue-500"></i>
+                            </div>
+                            <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                                <div>
+                                    <p class="font-medium">May 28, 2023</p>
+                                    <p class="text-gray-500 text-xs">On-time pickup</p>
+                                </div>
+                                <i class="fas fa-check-circle text-green-500"></i>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-medium">May 20, 2023</p>
+                                    <p class="text-gray-500 text-xs">Late pickup (15 min)</p>
+                                </div>
+                                <i class="fas fa-clock text-yellow-500"></i>
+                            </div>
+                        </div>
+                        <button class="w-full mt-4 text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                            View Full History
+                        </button>
+                    </div>
+
+                    <!-- FAQ Card -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-3">Common Questions</h2>
+                        <div class="space-y-3 text-sm">
+                            <button onclick="toggleFAQ(1)" class="w-full text-left text-indigo-600 hover:text-indigo-800 flex justify-between items-center">
+                                <span>Why was my pickup missed?</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div id="faqAnswer1" class="hidden mt-2 text-gray-600 text-xs">
+                                Pickups can be missed for various reasons including incorrect address, packages not ready, or driver issues. Check the driver notes for specific details.
+                            </div>
+
+                            <button onclick="toggleFAQ(2)" class="w-full text-left text-indigo-600 hover:text-indigo-800 flex justify-between items-center mt-3">
+                                <span>How can I avoid fees?</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div id="faqAnswer2" class="hidden mt-2 text-gray-600 text-xs">
+                                Select a reschedule option within 24 hours to have the $25 fee waived. Same-day pickups may incur an additional $15 expedite fee.
+                            </div>
+
+                            <button onclick="toggleFAQ(3)" class="w-full text-left text-indigo-600 hover:text-indigo-800 flex justify-between items-center mt-3">
+                                <span>What if I need to cancel?</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div id="faqAnswer3" class="hidden mt-2 text-gray-600 text-xs">
+                                Cancellations may still incur the $25 fee unless you can prove it was our error. Consider rescheduling instead.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Reschedule Modal -->
+    <div id="rescheduleModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800" id="rescheduleModalTitle">Reschedule Pickup</h3>
+                    <button onclick="closeRescheduleModal()" class="text-gray-400 hover:text-gray-500">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="py-4">
+                    <div id="todayOptions" class="hidden">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Available Time Slots</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="selectTimeSlot('ASAP')" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200">
+                                    ASAP (2 hours)
+                                </button>
+                                <button onclick="selectTimeSlot('3:00 PM')" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200">
+                                    3:00 - 5:00 PM
+                                </button>
+                                <button onclick="selectTimeSlot('5:00 PM')" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200">
+                                    5:00 - 7:00 PM
+                                </button>
+                                <button onclick="selectTimeSlot('7:00 PM')" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200">
+                                    7:00 - 9:00 PM
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-r-lg mb-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-exclamation-circle text-yellow-500 mr-3"></i>
+                                </div>
+                                <div>
+                                    <p class="text-yellow-700 text-sm">
+                                        <span class="font-bold">$15 expedite fee</span> applies for same-day pickup. 
+                                        Missed pickup fee will be waived.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="nextDayOptions" class="hidden">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Available Time Slots</label>
+                            <div class="space-y-3">
+                                <button onclick="selectTimeSlot('9:00 AM')" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200 text-left">
+                                    9:00 - 11:00 AM
+                                </button>
+                                <button onclick="selectTimeSlot('11:00 AM')" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200 text-left">
+                                    11:00 AM - 1:00 PM
+                                </button>
+                                <button onclick="selectTimeSlot('2:00 PM')" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200 text-left">
+                                    2:00 - 4:00 PM
+                                </button>
+                                <button onclick="selectTimeSlot('4:00 PM')" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200 text-left">
+                                    4:00 - 6:00 PM
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg mb-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                </div>
+                                <div>
+                                    <p class="text-green-700 text-sm">
+                                        <span class="font-bold">No additional fees</span> and missed pickup fee will be waived.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="customOptions" class="hidden">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select Date</label>
+                            <input type="date" id="customDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500" min="2023-06-16">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Available Time Slots</label>
+                            <div class="grid grid-cols-2 gap-3" id="timeSlotsContainer">
+                                <!-- Time slots will be populated based on date selection -->
+                                <div class="bg-gray-200 text-gray-400 font-medium py-2 px-4 rounded-lg border border-gray-300 text-center">
+                                    Select date first
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg mb-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-info-circle text-blue-500 mr-3"></i>
+                                </div>
+                                <div>
+                                    <p class="text-blue-700 text-sm">
+                                        Missed pickup fee will be waived if rescheduled within 24 hours of original pickup time.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="confirmationSection" class="hidden">
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-4">
+                            <h4 class="font-bold text-gray-800 mb-2">Reschedule Details</h4>
+                            <p class="text-gray-700" id="confirmationText"></p>
+                            <p class="text-gray-700 mt-2" id="feeText"></p>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <input id="confirmReschedule" type="checkbox" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                            <label for="confirmReschedule" class="ml-2 block text-sm text-gray-700">
+                                I confirm that my packages will be ready for pickup at the scheduled time
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="rescheduleError" class="hidden bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        <span id="rescheduleErrorMessage">Please select a time slot</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4 flex justify-between">
+                    <button onclick="closeRescheduleModal()" class="bg-white hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200">
+                        Cancel
+                    </button>
+                    <button onclick="confirmReschedule()" class="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200" id="rescheduleActionButton">
+                        Select Time
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drop-off Options Modal -->
+    <div id="dropoffModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Drop-off Options</h3>
+                    <button onclick="closeDropoffModal()" class="text-gray-400 hover:text-gray-500">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="py-4">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nearest VVV Centers</label>
+                        <div class="space-y-3">
+                            <div class="flex items-start p-3 border border-gray-200 rounded-lg hover:border-orange-300 cursor-pointer">
+                                <div class="bg-orange-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-map-marker-alt text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">VVV Midtown</h4>
+                                    <p class="text-gray-600 text-sm">450 W 33rd St, New York, NY 10001</p>
+                                    <p class="text-gray-500 text-xs mt-1"><i class="fas fa-clock mr-1"></i> Open until 9:00 PM</p>
+                                    <p class="text-green-600 text-xs mt-1"><i class="fas fa-check-circle mr-1"></i> 0.8 miles from you</p>
+                                </div>
+                            </div>
+                                                        
+                            <div class="flex items-start p-3 border border-gray-200 rounded-lg hover:border-orange-300 cursor-pointer">
+                                <div class="bg-orange-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-map-marker-alt text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">VVV Financial District</h4>
+                                    <p class="text-gray-600 text-sm">85 Broad St, New York, NY 10004</p>
+                                    <p class="text-gray-500 text-xs mt-1"><i class="fas fa-clock mr-1"></i> Open until 8:00 PM</p>
+                                    <p class="text-gray-500 text-xs mt-1"><i class="fas fa-car mr-1"></i> 2.1 miles from you</p>
+                                </div>
+                            </div>
+                                                        
+                            <div class="flex items-start p-3 border border-gray-200 rounded-lg hover:border-orange-300 cursor-pointer">
+                                <div class="bg-orange-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-map-marker-alt text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">VVV Upper West Side</h4>
+                                    <p class="text-gray-600 text-sm">235 Columbus Ave, New York, NY 10023</p>
+                                    <p class="text-gray-500 text-xs mt-1"><i class="fas fa-clock mr-1"></i> Open until 10:00 PM</p>
+                                    <p class="text-gray-500 text-xs mt-1"><i class="fas fa-car mr-1"></i> 3.5 miles from you</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg mb-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-info-circle text-blue-500 mr-3"></i>
+                            </div>
+                            <div>
+                                <p class="text-blue-700 text-sm">
+                                    <span class="font-bold">No additional fees</span> for drop-off. Simply bring your packages to any VVV Center and present your tracking number (VVV-789456123).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center mb-4">
+                        <input id="confirmDropoff" type="checkbox" class="h-4 w-4 text-orange-600 focus:ring-orange-500 border-gray-300 rounded">
+                        <label for="confirmDropoff" class="ml-2 block text-sm text-gray-700">
+                            I confirm that I will drop off my packages at a VVV Center
+                        </label>
+                        </div>
+
+                    <div id="dropoffError" class="hidden bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        <span id="dropoffErrorMessage">Please confirm you will drop off your packages</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4 flex justify-between">
+                    <button onclick="closeDropoffModal()" class="bg-white hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDropoff()" class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                        Confirm Drop-off
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fee Waiver Modal -->
+    <div id="waiverModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Request Fee Waiver</h3>
+                    <button onclick="closeWaiverModal()" class="text-gray-400 hover:text-gray-500">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="py-4">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Reason for Waiver</label>
+                        <select id="waiverReason" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                            <option value="">Select a reason</option>
+                            <option value="driver_error">Driver did not arrive</option>
+                            <option value="time_window">Pickup was outside scheduled window</option>
+                            <option value="system_error">System scheduling error</option>
+                            <option value="incorrect_info">Incorrect pickup information provided</option>
+                            <option value="other">Other (please specify)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4 hidden" id="otherReasonContainer">
+                        <label for="otherReason" class="block text-sm font-medium text-gray-700 mb-2">Please specify</label>
+                        <textarea id="otherReason" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Additional Information</label>
+                        <textarea id="waiverDetails" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500" placeholder="Provide any additional details that might help us process your request"></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Upload Supporting Documents (Optional)</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                            <div class="space-y-1 text-center">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4h-8m-8 0H8m16 0h8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <div class="flex text-sm text-gray-600">
+                                    <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none">
+                                        <span>Upload a file</span>
+                                        <input id="file-upload" name="file-upload" type="file" class="sr-only">
+                                    </label>
+                                    <p class="pl-1">or drag and drop</p>
+                                </div>
+                                <p class="text-xs text-gray-500">PNG, JPG, PDF up to 10MB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg mb-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-info-circle text-blue-500 mr-3"></i>
+                            </div>
+                            <div>
+                                <p class="text-blue-700 text-sm">
+                                    Waiver requests are typically processed within 24 hours. You'll receive an email notification once your request has been reviewed.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="waiverError" class="hidden bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        <span id="waiverErrorMessage">Please select a reason for your waiver request</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4 flex justify-between">
+                    <button onclick="closeWaiverModal()" class="bg-white hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200">
+                        Cancel
+                    </button>
+                    <button onclick="submitWaiverRequest()" class="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                        Submit Request
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Credit Request Modal -->
+    <div id="creditModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Request Service Credit</h3>
+                    <button onclick="closeCreditModal()" class="text-gray-400 hover:text-gray-500">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="py-4">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Credit Amount Request</label>
+                        <select id="creditAmount" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                            <option value="25">$25 (Missed Pickup Fee)</option>
+                            <option value="15">$15 (Partial Credit)</option>
+                            <option value="40">$40 (Full Service Credit)</option>
+                            <option value="custom">Custom Amount</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4 hidden" id="customAmountContainer">
+                        <label for="customAmount" class="block text-sm font-medium text-gray-700 mb-2">Enter Custom Amount</label>
+                        <div class="relative rounded-md shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-gray-500 sm:text-sm">$</span>
+                            </div>
+                            <input type="number" id="customAmount" class="focus:ring-green-500 focus:border-green-500 block w-full pl-7 pr-12 py-3 border-gray-300 rounded-md" placeholder="0.00">
+                            <div class="absolute inset-y-0 right-0 flex items-center">
+                                <span class="text-gray-500 sm:text-sm pr-3">USD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Reason for Credit</label>
+                        <textarea id="creditReason" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500" placeholder="Explain why you're requesting this credit"></textarea>
+                    </div>
+
+                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg mb-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-info-circle text-green-500 mr-3"></i>
+                            </div>
+                            <div>
+                                <p class="text-green-700 text-sm">
+                                    Approved credits will be applied to your VVV account and can be used towards future services. Credits expire after 90 days.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="creditError" class="hidden bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        <span id="creditErrorMessage">Please select a credit amount</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4 flex justify-between">
+                    <button onclick="closeCreditModal()" class="bg-white hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200">
+                        Cancel
+                    </button>
+                    <button onclick="submitCreditRequest()" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                        Request Credit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Pickup Modal -->
+    <div id="cancelModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Cancel Pickup Request</h3>
+                    <button onclick="closeCancelModal()" class="text-gray-400 hover:text-gray-500">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="py-4">
+                    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg mb-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-exclamation-triangle text-red-500 mr-3"></i>
+                            </div>
+                            <div>
+                                <p class="text-red-700 text-sm">
+                                    <span class="font-bold">Important:</span> Cancelling this pickup may still result in a $25 missed pickup fee unless you can prove it was our error.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Reason for Cancellation</label>
+                        <select id="cancelReason" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                            <option value="">Select a reason</option>
+                            <option value="no_longer_needed">No longer needed</option>
+                            <option value="arranged_alternate">Arranged alternate shipping</option>
+                            <option value="vvv_error">VVV service error</option>
+                            <option value="other">Other (please specify)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4 hidden" id="cancelOtherReasonContainer">
+                        <label for="cancelOtherReason" class="block text-sm font-medium text-gray-700 mb-2">Please specify</label>
+                        <textarea id="cancelOtherReason" rows="2" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Additional Notes</label>
+                        <textarea id="cancelNotes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Add any additional information about your cancellation"></textarea>
+                    </div>
+
+                    <div class="flex items-center mb-4">
+                        <input id="confirmCancel" type="checkbox" class="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded">
+                        <label for="confirmCancel" class="ml-2 block text-sm text-gray-700">
+                            I understand that a $25 fee may still apply to my account
+                        </label>
+                    </div>
+
+                    <div id="cancelError" class="hidden bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        <span id="cancelErrorMessage">Please select a cancellation reason</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4 flex justify-between">
+                    <button onclick="closeCancelModal()" class="bg-white hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200">
+                        Go Back
+                    </button>
+                    <button onclick="confirmCancellation()" class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                        Confirm Cancellation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 overflow-hidden text-center">
+            <div class="p-6">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
+                    <i class="fas fa-check text-green-600 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mt-3" id="successTitle">Success!</h3>
+                <div class="mt-2">
+                    <p class="text-sm text-gray-500" id="successMessage">Your pickup has been successfully rescheduled.</p>
+                </div>
+                <div class="mt-6">
+                    <button onclick="closeSuccessModal()" type="button" class="inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-purple-600 text-base font-medium text-white hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 sm:text-sm">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Premium Shopping</h3>
+                    <p class="text-gray-400">Your exclusive gateway to the world's best shopping experiences.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="store.html" class="text-gray-400 hover:text-white transition">Stores</a></li>
+                        <li><a href="search.html" class="text-gray-400 hover:text-white transition">Categories</a></li>
+                        <li><a href="accountsettings.html" class="text-gray-400 hover:text-white transition">My Account</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href='faq.html' class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href='contactus.html' class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="termsandcondition.html" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect With Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-400">Subscribe to our newsletter</p>
+                        <div class="flex mt-2">
+                            <input type="email" placeholder="Your email" class="px-3 py-2 text-gray-800 rounded-l focus:outline-none w-full">
+                            <button class="bg-yellow-500 text-white px-4 rounded-r hover:bg-yellow-600 transition">Go</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Premium Shopping. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuButton').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Current reschedule data
+        let currentRescheduleType = '';
+        let selectedTimeSlot = '';
+        let selectedDate = '';
+                
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const endTime = new Date(now);
+            endTime.setHours(now.getHours() + 23, now.getMinutes() + 42, now.getSeconds() + 15);
+                        
+            const diff = endTime - now;
+                        
+            if (diff <= 0) {
+                document.getElementById('countdownTimer').textContent = "00:00:00";
+                return;
+            }
+                        
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                        
+            document.getElementById('countdownTimer').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+                
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Scroll to solutions
+        function scrollToSolutions() {
+            document.querySelector('.bg-white.rounded-xl.shadow-md.p-6 h2').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Toggle FAQ answers
+        function toggleFAQ(num) {
+            const answer = document.getElementById(`faqAnswer${num}`);
+            answer.classList.toggle('hidden');
+        }
+
+        // Show reschedule modal based on type
+        function showRescheduleModal(type) {
+            currentRescheduleType = type;
+            document.getElementById('rescheduleModal').classList.remove('hidden');
+            document.getElementById('rescheduleError').classList.add('hidden');
+            document.getElementById('confirmationSection').classList.add('hidden');
+            document.getElementById('rescheduleActionButton').textContent = 'Select Time';
+
+            // Hide all options first
+            document.getElementById('todayOptions').classList.add('hidden');
+            document.getElementById('nextDayOptions').classList.add('hidden');
+            document.getElementById('customOptions').classList.add('hidden');
+
+            // Show relevant options
+            if (type === 'today') {
+                document.getElementById('rescheduleModalTitle').textContent = 'Same-Day Pickup';
+                document.getElementById('todayOptions').classList.remove('hidden');
+            } else if (type === 'next-day') {
+                document.getElementById('rescheduleModalTitle').textContent = 'Next Business Day Pickup';
+                document.getElementById('nextDayOptions').classList.remove('hidden');
+            } else if (type === 'custom') {
+                document.getElementById('rescheduleModalTitle').textContent = 'Custom Pickup Date';
+                document.getElementById('customOptions').classList.remove('hidden');
+
+                // Set minimum date to tomorrow
+                const today = new Date();
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                const tomorrowStr = tomorrow.toISOString().split('T')[0];
+                document.getElementById('customDate').min = tomorrowStr;
+            }
+        }
+
+        // Close reschedule modal
+        function closeRescheduleModal() {
+            document.getElementById('rescheduleModal').classList.add('hidden');
+        }
+
+        // Select time slot for today or next day
+        function selectTimeSlot(time) {
+            selectedTimeSlot = time;
+
+            // Show confirmation
+            document.getElementById('confirmationSection').classList.remove('hidden');
+            document.getElementById('rescheduleActionButton').textContent = 'Confirm Reschedule';
+
+            let confirmationText = '';
+            let feeText = '';
+
+            if (currentRescheduleType === 'today') {
+                confirmationText = `Your pickup has been rescheduled for today ${time === 'ASAP' ? 'within 2 hours' : 'between ' + time}.`;
+                feeText = '$15 expedite fee will be applied. $25 missed pickup fee will be waived.';
+            } else if (currentRescheduleType === 'next-day') {
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                const options = { weekday: 'long', month: 'long', day: 'numeric' };
+                const dateStr = tomorrow.toLocaleDateString('en-US', options);
+
+                confirmationText = `Your pickup has been rescheduled for tomorrow (${dateStr}) between ${time}.`;
+                feeText = 'No additional fees. $25 missed pickup fee will be waived.';
+            }
+
+            document.getElementById('confirmationText').textContent = confirmationText;
+            document.getElementById('feeText').textContent = feeText;
+        }
+
+        // Handle date selection for custom reschedule
+        document.getElementById('customDate').addEventListener('change', function(e) {
+            selectedDate = e.target.value;
+
+            // Generate time slots (in a real app, this would come from an API)
+            const timeSlotsContainer = document.getElementById('timeSlotsContainer');
+            timeSlotsContainer.innerHTML = '';
+
+            const slots = ['9:00 AM', '11:00 AM', '2:00 PM', '4:00 PM'];
+            slots.forEach(slot => {
+                const button = document.createElement('button');
+                button.className = 'bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg border border-gray-300 transition duration-200';
+                button.textContent = slot;
+                button.onclick = function() {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('#timeSlotsContainer button').forEach(btn => {
+                        btn.classList.remove('bg-indigo-100', 'border-indigo-300');
+                    });
+
+                    // Add active class to selected button
+                    button.classList.add('bg-indigo-100', 'border-indigo-300');
+                    selectedTimeSlot = slot;
+
+                    // Show confirmation
+                    document.getElementById('confirmationSection').classList.remove('hidden');
+                    document.getElementById('rescheduleActionButton').textContent = 'Confirm Reschedule';
+
+                    const dateObj = new Date(selectedDate);
+                    const options = { weekday: 'long', month: 'long', day: 'numeric' };
+                    const dateStr = dateObj.toLocaleDateString('en-US', options);
+
+                    const confirmationText = `Your pickup has been rescheduled for ${dateStr} between ${slot}.`;
+                    let feeText = '$25 missed pickup fee will be waived.';
+
+                    // Check if within 24 hours for fee waiver
+                    const now = new Date();
+                    const originalPickupTime = new Date(now); // In a real app, this would be the actual original pickup time
+                    originalPickupTime.setHours(14, 0, 0, 0); // Set to 2:00 PM as example
+
+                    const rescheduleTime = new Date(selectedDate);
+                    const [hours, period] = slot.split(' ');
+                    let hour = parseInt(hours);
+                    if (period === 'PM' && hour < 12) hour += 12;
+                    if (period === 'AM' && hour === 12) hour = 0;
+                    rescheduleTime.setHours(hour, 0, 0, 0);
+
+                    const timeDiff = rescheduleTime - originalPickupTime;
+                    const hoursDiff = timeDiff / (1000 * 60 * 60);
+
+                    if (hoursDiff > 24) {
+                        feeText = '$25 missed pickup fee will be applied.';
+                    }
+
+                    document.getElementById('confirmationText').textContent = confirmationText;
+                    document.getElementById('feeText').textContent = feeText;
+                };
+                timeSlotsContainer.appendChild(button);
+            });
+        });
+
+        // Confirm reschedule
+        function confirmReschedule() {
+            if (selectedTimeSlot === '') {
+                document.getElementById('rescheduleError').classList.remove('hidden');
+                document.getElementById('rescheduleErrorMessage').textContent = 'Please select a time slot';
+                return;
+            }
+
+            if (!document.getElementById('confirmReschedule').checked) {
+                document.getElementById('rescheduleError').classList.remove('hidden');
+                document.getElementById('rescheduleErrorMessage').textContent = 'Please confirm your packages will be ready for pickup';
+                return;
+            }
+
+            // Reschedule logic here (in a real app, this would be an API call)
+            console.log('Reschedule confirmed');
+
+            // Close modal and show success message
+            closeRescheduleModal();
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successTitle').textContent = 'Reschedule Successful!';
+            document.getElementById('successMessage').textContent = 'Your pickup has been rescheduled for ' + selectedDate + ' between ' + selectedTimeSlot + '.';
+        }
+
+        // Close reschedule modal
+        function closeRescheduleModal() {
+            document.getElementById('rescheduleModal').classList.add('hidden');
+        }
+
+        // Show drop-off options
+        function showDropoffOptions() {
+            document.getElementById('dropoffModal').classList.remove('hidden');
+        }
+
+        // Close drop-off modal
+        function closeDropoffModal() {
+            document.getElementById('dropoffModal').classList.add('hidden');
+        }
+
+        // Confirm drop-off
+        function confirmDropoff() {
+            if (!document.getElementById('confirmDropoff').checked) {
+                document.getElementById('dropoffError').classList.remove('hidden');
+                document.getElementById('dropoffErrorMessage').textContent = 'Please confirm you will drop off your packages';
+                return;
+            }
+
+            // Drop-off logic here (in a real app, this would be an API call)
+            console.log('Drop-off confirmed');
+
+            // Close modal and show success message
+            closeDropoffModal();
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successTitle').textContent = 'Drop-off Successful!';
+            document.getElementById('successMessage').textContent = 'Your packages have been marked for drop-off.';
+        }
+
+        // Show waiver modal
+        function showWaiverModal() {
+            document.getElementById('waiverModal').classList.remove('hidden');
+        }
+
+        // Close waiver modal
+        function closeWaiverModal() {
+            document.getElementById('waiverModal').classList.add('hidden');
+        }
+
+        // Submit waiver request
+        function submitWaiverRequest() {
+            const reason = document.getElementById('waiverReason').value;
+            if (reason === '') {
+                document.getElementById('waiverError').classList.remove('hidden');
+                document.getElementById('waiverErrorMessage').textContent = 'Please select a reason for your waiver request';
+                return;
+            }
+
+            if (reason === 'other') {
+                const otherReason = document.getElementById('otherReason').value;
+                if (otherReason === '') {
+                    document.getElementById('waiverError').classList.remove('hidden');
+                    document.getElementById('waiverErrorMessage').textContent = 'Please specify the reason for your waiver request';
+                    return;
+                }
+            }
+
+            // Waiver logic here (in a real app, this would be an API call)
+            console.log('Waiver request submitted');
+
+            // Close modal and show success message
+            closeWaiverModal();
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successTitle').textContent = 'Waiver Request Successful!';
+            document.getElementById('successMessage').textContent = 'Your waiver request has been submitted for review.';
+        }
+
+        // Show credit modal
+        function showCreditModal() {
+            document.getElementById('creditModal').classList.remove('hidden');
+        }
+
+        // Close credit modal
+        function closeCreditModal() {
+            document.getElementById('creditModal').classList.add('hidden');
+        }
+
+        // Submit credit request
+        function submitCreditRequest() {
+            const amount = document.getElementById('creditAmount').value;
+            if (amount === '') {
+                document.getElementById('creditError').classList.remove('hidden');
+                document.getElementById('creditErrorMessage').textContent = 'Please select a credit amount';
+                return;
+            }
+
+            if (amount === 'custom') {
+                const customAmount = document.getElementById('customAmount').value;
+                if (customAmount === '') {
+                    document.getElementById('creditError').classList.remove('hidden');
+                    document.getElementById('creditErrorMessage').textContent = 'Please enter a custom credit amount';
+                    return;
+                }
+            }
+
+            // Credit logic here (in a real app, this would be an API call)
+            console.log('Credit request submitted');
+
+            // Close modal and show success message
+            closeCreditModal();
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successTitle').textContent = 'Credit Request Successful!';
+            document.getElementById('successMessage').textContent = 'Your credit request has been submitted for review.';
+        }
+
+        // Show cancel modal
+        function showCancelModal() {
+            document.getElementById('cancelModal').classList.remove('hidden');
+        }
+
+        // Close cancel modal
+        function closeCancelModal() {
+            document.getElementById('cancelModal').classList.add('hidden');
+        }
+
+        // Confirm cancellation
+        function confirmCancellation() {
+            const reason = document.getElementById('cancelReason').value;
+            if (reason === '') {
+                document.getElementById('cancelError').classList.remove('hidden');
+                document.getElementById('cancelErrorMessage').textContent = 'Please select a cancellation reason';
+                return;
+            }
+
+            if (reason === 'other') {
+                const otherReason = document.getElementById('cancelOtherReason').value;
+                if (otherReason === '') {
+                    document.getElementById('cancelError').classList.remove('hidden');
+                    document.getElementById('cancelErrorMessage').textContent = 'Please specify the reason for your cancellation';
+                    return;
+                }
+            }
+
+            if (!document.getElementById('confirmCancel').checked) {
+                document.getElementById('cancelError').classList.remove('hidden');
+                document.getElementById('cancelErrorMessage').textContent = 'Please confirm you understand a $25 fee may still apply';
+                return;
+            }
+
+            // Cancellation logic here (in a real app, this would be an API call)
+            console.log('Cancellation confirmed');
+
+            // Close modal and show success message
+            closeCancelModal();
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successTitle').textContent = 'Cancellation Successful!';
+            document.getElementById('successMessage').textContent = 'Your pickup request has been cancelled.';
+        }
+
+        // Close success modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        // Contact support
+        function contactSupport(type) {
+            if (type === 'chat') {
+                // Open chat window
+                console.log('Chat window opened');
+            } else if (type === 'call') {
+                // Make phone call
+                console.log('Phone call made');
+            } else if (type === 'email') {
+                // Open email client
+                console.log('Email client opened');
+            }
+        }
+    </script>
+</body>
+</html>

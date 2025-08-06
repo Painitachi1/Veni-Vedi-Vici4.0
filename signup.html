@@ -1,0 +1,340 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VVV | Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.5;
+      z-index: -1;
+    }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    
+    .hover-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(118, 75, 162, 0.4);
+    }
+    
+    .fade-in {
+      animation: fadeInUp 0.8s ease-out both;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .floating {
+      animation: floating 6s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0% { transform: translate(0, 0px); }
+      50% { transform: translate(0, 15px); }
+      100% { transform: translate(0, -0px); }
+    }
+    
+    .input-focus:focus {
+      box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .checkbox:checked {
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M5.707 7.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4a1 1 0 0 0-1.414-1.414L7 8.586 5.707 7.293z'/%3e%3c/svg%3e");
+      background-color: #667eea;
+      border-color: #667eea;
+    }
+    
+    .toggle-password {
+      transition: all 0.2s;
+    }
+    
+    .toggle-password:hover {
+      color: #667eea;
+      transform: scale(1.1);
+    }
+    
+    .btn-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(118, 75, 162, 0.6);
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+  </style>
+</head>
+<body class="text-white">
+  <!-- Floating decorative elements -->
+  <div class="fixed -left-20 -top-20 w-64 h-64 rounded-full bg-blue-500 opacity-10 blur-3xl"></div>
+  <div class="fixed -right-20 bottom-0 w-64 h-64 rounded-full bg-indigo-500 opacity-10 blur-3xl"></div>
+  <div class="fixed right-1/4 top-1/4 w-32 h-32 rounded-full bg-white opacity-5 blur-xl floating"></div>
+  <div class="fixed left-1/3 bottom-1/4 w-24 h-24 rounded-full bg-blue-300 opacity-5 blur-lg floating" style="animation-delay: 2s;"></div>
+  
+  <!-- Main content -->
+  <div class="min-h-screen flex flex-col md:flex-row items-center justify-center p-4 md:p-8">
+    <!-- Left panel - Brand showcase -->
+    <div class="hidden md:flex w-1/2 flex-col items-center justify-center text-center mb-10 md:mb-0 fade-in">
+      <h1 class="text-6xl font-extrabold tracking-widest drop-shadow-lg mb-4">VVV</h1>
+      <p class="text-2xl font-medium text-gray-300 mb-6">Veni Vedi Vici</p>
+      <h2 class="text-4xl font-bold text-white mb-4">Join Our Community</h2>
+      <p class="text-xl text-gray-300 opacity-90">The World's Top Ecommerce, At the Tips of your Hand</p>
+      
+      <div class="mt-8 grid grid-cols-3 gap-4 max-w-md mx-auto">
+        <div class="bg-white bg-opacity-10 p-4 rounded-xl shadow-sm flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-blue-500 bg-opacity-20 flex items-center justify-center mb-2 text-blue-300">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <span class="text-xs font-medium text-gray-300">Fast</span>
+        </div>
+        <div class="bg-white bg-opacity-10 p-4 rounded-xl shadow-sm flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-indigo-500 bg-opacity-20 flex items-center justify-center mb-2 text-indigo-300">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <span class="text-xs font-medium text-gray-300">Secure</span>
+        </div>
+        <div class="bg-white bg-opacity-10 p-4 rounded-xl shadow-sm flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-purple-500 bg-opacity-20 flex items-center justify-center mb-2 text-purple-300">
+            <i class="fas fa-heart"></i>
+          </div>
+          <span class="text-xs font-medium text-gray-300">Loved</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel - Signup Form -->
+    <div class="w-full md:w-1/2 lg:w-2/5 max-w-xl glass rounded-2xl p-8 md:p-10 z-10 transition-all transform hover-glow fade-in">
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-r from-blue-600 to-indigo-700 flex items-center justify-center mx-auto mb-4 shadow-md">
+          <i class="fas fa-user-plus text-2xl text-white"></i>
+        </div>
+        <h2 class="text-3xl font-bold mb-2 text-white">Create Your Account</h2>
+        <p class="text-gray-300">Join our community and start your journey</p>
+      </div>
+      
+      <!-- Google Sign In -->
+      <button id="googleSignIn" class="w-full flex items-center justify-center gap-3 bg-white bg-opacity-10 text-white border border-gray-500 rounded-lg py-3 px-4 font-medium mb-6 hover:bg-opacity-20 transition-all">
+        <i class="fab fa-google text-red-400"></i>
+        Continue with Google
+      </button>
+      
+      <!-- Divider -->
+      <div class="relative mb-6">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-gray-500"></div>
+        </div>
+        <div class="relative flex justify-center text-sm">
+          <span class="px-3 bg-transparent text-gray-400">Or register with email</span>
+        </div>
+      </div>
+      
+      <!-- Form -->
+      <form id="signupForm" class="space-y-5">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-user text-gray-400"></i>
+            </div>
+            <input type="text" id="name" placeholder="John Doe" required
+                    class="w-full pl-10 pr-4 py-3 rounded-lg bg-white bg-opacity-10 text-white placeholder-gray-400 focus:outline-none input-focus border border-transparent hover:border-gray-500 transition-all" />
+          </div>
+        </div>
+        
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-envelope text-gray-400"></i>
+            </div>
+            <input type="email" id="email" placeholder="your@email.com" required
+                    class="w-full pl-10 pr-4 py-3 rounded-lg bg-white bg-opacity-10 text-white placeholder-gray-400 focus:outline-none input-focus border border-transparent hover:border-gray-500 transition-all" />
+          </div>
+        </div>
+        
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-lock text-gray-400"></i>
+            </div>
+            <input type="password" id="password" placeholder="••••••••" required
+                    class="w-full pl-10 pr-10 py-3 rounded-lg bg-white bg-opacity-10 text-white placeholder-gray-400 focus:outline-none input-focus border border-transparent hover:border-gray-500 transition-all" />
+            <button type="button" class="absolute right-3 top-3 text-gray-400 hover:text-white toggle-password" onclick="togglePassword('password')">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div>
+          <label for="confirmPassword" class="block text-sm font-medium text-gray-300 mb-1">Confirm Password</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-lock text-gray-400"></i>
+            </div>
+            <input type="password" id="confirmPassword" placeholder="••••••••" required
+                    class="w-full pl-10 pr-10 py-3 rounded-lg bg-white bg-opacity-10 text-white placeholder-gray-400 focus:outline-none input-focus border border-transparent hover:border-gray-500 transition-all" />
+            <button type="button" class="absolute right-3 top-3 text-gray-400 hover:text-white toggle-password" onclick="togglePassword('confirmPassword')">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="flex items-start">
+          <div class="flex items-center h-5">
+            <input id="terms" name="terms" type="checkbox" class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-500 rounded checkbox">
+          </div>
+          <div class="ml-3 text-sm">
+            <label for="terms" class="font-medium text-gray-300">
+              I agree to the <a href="#" class="text-blue-400 hover:underline">Terms of Service</a> and <a href="#" class="text-blue-400 hover:underline">Privacy Policy</a>
+            </label>
+          </div>
+        </div>
+        
+        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-3 rounded-lg font-bold hover:from-blue-700 hover:to-indigo-800 transition-all flex items-center justify-center shadow-md btn-hover">
+          Create Account <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+      </form>
+      
+      <p class="mt-6 text-sm text-center text-gray-400">
+        Already have an account? 
+        <a href="#" class="text-blue-400 font-medium hover:underline">Sign in here</a>
+      </p>
+    </div>
+  </div>
+  
+  <footer class="py-6 text-center text-gray-500 text-xs">
+    © 2025 VVV. All rights reserved. | <a href="#" class="hover:underline">Privacy Policy</a> | <a href="#" class="hover:underline">Terms of Service</a>
+  </footer>
+  
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const terms = document.getElementById('terms').checked;
+      
+      if (password !== confirmPassword) {
+        showToast('Passwords do not match!', 'error');
+        return;
+      }
+      
+      if (!terms) {
+        showToast('Please agree to the terms and conditions', 'error');
+        return;
+      }
+      
+      showToast('Account created successfully! Welcome aboard!', 'success');
+      
+      // Simulate redirect
+      setTimeout(() => {
+        window.location.href = '#';
+      }, 2000);
+    });
+    
+    document.getElementById('googleSignIn').addEventListener('click', function() {
+      showToast('Redirecting to Google authentication...', 'info');
+    });
+    
+    function togglePassword(id) {
+      const input = document.getElementById(id);
+      const icon = input.nextElementSibling.querySelector('i');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+    
+    function showToast(message, type) {
+      const toast = document.createElement('div');
+      toast.className = `fixed bottom-6 right-6 px-6 py-3 rounded-lg shadow-lg text-white font-medium flex items-center animate-bounce ${type === 'error' ? 'bg-red-500' : type === 'success' ? 'bg-green-500' : 'bg-blue-500'}`;
+      toast.innerHTML = `
+        <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-2"></i>
+        ${message}
+      `;
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => {
+          toast.remove();
+        }, 300);
+      }, 3000);
+    }
+    
+    // Add animation to form inputs on focus
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.querySelector('i').classList.add('text-blue-400');
+      });
+      input.addEventListener('blur', function() {
+        this.parentElement.querySelector('i').classList.remove('text-blue-400');
+      });
+    });
+  </script>
+</body>
+</html>

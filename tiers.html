@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV - Tier System | Premium Shopping</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .logo-glow {
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.7);
+            animation: pulse 3s infinite;
+        }
+        
+        .metallic-gradient {
+            background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 50%, #3a7bd5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(58, 123, 213, 0.5);
+        }
+        
+        .luxury-pink-bg {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+        }
+        
+        .metallic-blue-bg {
+            background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #3a7bd5;
+            color: white;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+            50% { box-shadow: 0 0 30px rgba(0, 150, 255, 0.9); }
+            100% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        
+        .store-slider {
+            animation: slide 40s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .image-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%);
+        }
+        
+        .store-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .store-icon:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.2);
+        }
+
+        #adminDashboard {
+            transition: opacity 0.3s ease;
+        }
+
+        /* Tier specific styles */
+        .iron-tier {
+            background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
+        }
+        
+        .silver-tier {
+            background: linear-gradient(135deg, #a1a1aa 0%, #d4d4d8 100%);
+        }
+        
+        .gold-tier {
+            background: linear-gradient(135deg, #f59e0b 0%, #fcd34d 100%);
+        }
+        
+        .vip-tier {
+            background: linear-gradient(135deg, #8b5cf6 0%, #c4b5fd 100%);
+        }
+        
+        .tier-card {
+            transition: all 0.3s ease;
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .tier-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tier-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5rem;
+        }
+        
+        .progress-bar {
+            height: 0.5rem;
+            border-radius: 0.25rem;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 0.25rem;
+            background: linear-gradient(90deg, #3a7bd5 0%, #00d2ff 100%);
+        }
+        
+        .locked-store {
+            filter: blur(5px);
+            position: relative;
+        }
+        
+        .locked-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+        }
+        
+        .tier-benefit {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tier-benefit i {
+            width: 1.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Universal Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900 text-white z-50 border-b border-gray-800">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <!-- Left Branding -->
+            <div class="flex items-center space-x-4">
+                <div class="flex flex-col">
+                    <h1 class="text-3xl font-bold metallic-gradient hover:scale-105 transition-transform">VVV</h1>
+                    <span class="text-xs uppercase tracking-wider text-gray-300">VENI VIDI VICI</span>
+                </div>
+                <span class="text-xs bg-pink-600 px-2 py-1 rounded-full animate-pulse hidden md:block">#FREEDOME</span>
+            </div>
+            
+            <!-- Center Navigation -->
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="store.html" class="nav-link hover:text-white transition">Store</a></li>
+                <li><a href="#dashboard" class="nav-link hover:text-white transition">Dashboard</a></li>
+                <li><a href="transaction.html" class="nav-link hover:text-white transition">Wallet</a></li>
+                <li><a href="#orders" class="nav-link hover:text-white transition">Orders</a></li>
+                <li><a href="accountsettings.html" class="nav-link hover:text-white transition">Account</a></li>
+            </ul>
+            
+            <!-- Right Buttons -->
+            <div class="flex items-center space-x-6">
+                <div class="relative">
+                    <a href="#cart" class="text-white relative">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </a>
+                </div>
+                <div class="relative group">
+                    <button class="luxury-pink-bg px-6 py-2 rounded-full font-medium hover:opacity-90 transition hover:scale-105 flex items-center space-x-2">
+                        <span>PREMIUM</span>
+                        <i class="fas fa-crown text-sm"></i>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-64 bg-gray-900/90 backdrop-blur-sm rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-gray-800">
+                        <div class="p-2">
+                            <a href="#vip" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                                <i class="fas fa-star text-sm"></i>
+                                <span>VIP Membership</span>
+                            </a>
+                            <a href="#deals" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                                <i class="fas fa-tag text-sm"></i>
+                                <span>Exclusive Deals</span>
+                            </a>
+                            <a href="#shopper" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                                <i class="fas fa-user-tie text-sm"></i>
+                                <span>Personal Shopper</span>
+                            </a>
+                            <a href="#support" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                                <i class="fas fa-headset text-sm"></i>
+                                <span>Priority Support</span>
+                            </a>
+                            <a href="#early" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                                <i class="fas fa-clock text-sm"></i>
+                                <span>Early Access</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <button class="metallic-blue-bg px-6 py-2 rounded-full font-medium hover:opacity-90 transition hover:scale-105 flex items-center space-x-2">
+                    <span>CONTACT</span>
+                    <i class="fas fa-paper-plane text-sm"></i>
+                </button>
+                <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center cursor-pointer hover:bg-gray-700 transition hover:scale-105" onclick="document.getElementById('adminDashboard').classList.remove('hidden')">
+                    <i class="fas fa-user text-gray-300"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 pb-12">
+        <!-- Hero Section -->
+        <section class="relative bg-gray-900 py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="md:w-1/2">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-900 text-blue-300 px-3 py-1 rounded-full text-sm font-medium">
+                                <i class="fas fa-crown mr-2"></i>
+                                TIER SYSTEM
+                            </div>
+                        </div>
+                        <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                            Unlock <span class="metallic-gradient">Exclusive Benefits</span> with VVV Tiers
+                        </h1>
+                        <p class="text-lg text-gray-300 mb-8">
+                            Elevate your shopping experience with our tiered membership system. 
+                            Enjoy premium perks, early access, and VIP treatment as you climb the ranks.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#tiers" class="metallic-blue-bg hover:opacity-90 text-white px-6 py-3 rounded-lg font-medium transition">
+                                Explore Tiers
+                            </a>
+                            <a href="#how-to-upgrade" class="border border-gray-700 hover:bg-gray-800 px-6 py-3 rounded-lg font-medium transition">
+                                How to Upgrade
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 relative">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                                  alt="Premium Shopping"
+                                  class="rounded-xl shadow-2xl w-full h-auto">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70 rounded-xl"></div>
+                            <div class="absolute bottom-6 left-6 right-6 text-white">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="text-xl font-bold">Current Tier</h3>
+                                        <p class="text-gray-300">Silver Member</p>
+                                    </div>
+                                    <div class="bg-white text-gray-900 px-4 py-2 rounded-full font-bold">
+                                        <i class="fas fa-arrow-up mr-2"></i>
+                                        Upgrade Now
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="progress-bar w-full">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                    </div>
+                                    <p class="text-sm mt-2 text-gray-300">Complete $5,000 more in purchases to reach Gold Tier</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tier System Section -->
+        <section id="tiers" class="py-16 bg-gray-950">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">VVV Tier System</h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                        Our tiered system rewards your loyalty with increasing benefits and exclusive access.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Iron Tier -->
+                    <div class="tier-card iron-tier hover-scale">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold">Iron Tier</h3>
+                                <div class="tier-badge bg-gray-700 text-gray-300">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-6">Basic access to standard stores and features.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-semibold mb-3">Benefits:</h4>
+                                <div class="space-y-2">
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-400"></i>
+                                        <span>Access to public stores</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-400"></i>
+                                        <span>Basic transactions</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-400"></i>
+                                        <span>Standard support</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-sm text-gray-400">
+                                <p><i class="fas fa-info-circle mr-2"></i> Automatic upon sign-up</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Silver Tier -->
+                    <div class="tier-card silver-tier hover-scale">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold">Silver Tier</h3>
+                                <div class="tier-badge bg-gray-300 text-gray-800">
+                                    <i class="fas fa-medal"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 mb-6">Enhanced access with additional perks.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-semibold mb-3">Benefits:</h4>
+                                <div class="space-y-2">
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-600"></i>
+                                        <span>Access to trusted stores</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-600"></i>
+                                        <span>Higher transaction limits</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-600"></i>
+                                        <span>Early access to selected products</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-600"></i>
+                                        <span>Loyalty points</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-sm text-gray-700">
+                                <p><i class="fas fa-info-circle mr-2"></i> Complete KYC + $10,000 in purchases</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Gold Tier -->
+                    <div class="tier-card gold-tier hover-scale">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold">Gold Tier</h3>
+                                <div class="tier-badge bg-yellow-600 text-white">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 mb-6">Premium access with VIP treatment.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-semibold mb-3">Benefits:</h4>
+                                <div class="space-y-2">
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-600"></i>
+                                        <span>Full access to all stores</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-600"></i>
+                                        <span>Priority pickup at hubs</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-600"></i>
+                                        <span>Maximum loyalty points</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-600"></i>
+                                        <span>Exclusive product drops</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-600"></i>
+                                        <span>Eligible for VIP program</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-sm text-gray-700">
+                                <p><i class="fas fa-info-circle mr-2"></i> $50,000+ in purchases + Verified ID</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- VIP Tier -->
+                    <div class="tier-card vip-tier hover-scale">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold">Conqueror's Club</h3>
+                                <div class="tier-badge bg-purple-600 text-white">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-6">Elite VIP program for top members.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-semibold mb-3">Benefits:</h4>
+                                <div class="space-y-2">
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-400"></i>
+                                        <span>Early platform-wide access</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-400"></i>
+                                        <span>Extra wallet bonuses</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-400"></i>
+                                        <span>Private pickup lounges</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-400"></i>
+                                        <span>Personalized support</span>
+                                    </div>
+                                    <div class="tier-benefit">
+                                        <i class="fas fa-check text-green-400"></i>
+                                        <span>Gift cards & recognition</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-sm text-gray-400">
+                                <p><i class="fas fa-info-circle mr-2"></i> $100,000+ in purchases + Invite-only</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Upgrade Section -->
+        <section id="how-to-upgrade" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">How to Upgrade Your Tier</h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                        Progress through our tier system by completing purchases and unlocking new benefits.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Upgrade Path -->
+                    <div class="bg-gray-800 rounded-xl p-8 hover-scale">
+                        <h3 class="text-2xl font-bold mb-6">Tier Upgrade Path</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Iron Tier -->
+                            <div class="flex items-start">
+                                <div class="bg-gray-700 text-gray-300 rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Iron Tier</h4>
+                                    <p class="text-gray-400">Default tier for all new members</p>
+                                    <div class="mt-2 text-sm text-gray-500">
+                                        <p><i class="fas fa-check-circle mr-2 text-green-400"></i> Automatic upon sign-up</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Arrow -->
+                            <div class="flex justify-center">
+                                <div class="h-8 w-8 bg-gray-700 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-arrow-down text-gray-400"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Silver Tier -->
+                            <div class="flex items-start">
+                                <div class="bg-gray-300 text-gray-800 rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-medal"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Silver Tier</h4>
+                                    <p class="text-gray-400">Enhanced access with additional perks</p>
+                                    <div class="mt-2">
+                                        <div class="text-sm">
+                                            <p class="text-gray-500 mb-1"><i class="fas fa-check-circle mr-2 text-green-400"></i> Complete KYC verification</p>
+                                            <p class="text-gray-500 mb-1"><i class="fas fa-check-circle mr-2 text-green-400"></i> $10,000+ in purchases</p>
+                                            <p class="text-gray-500"><i class="fas fa-check-circle mr-2 text-green-400"></i> Maintain good account standing</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Arrow -->
+                            <div class="flex justify-center">
+                                <div class="h-8 w-8 bg-gray-700 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-arrow-down text-gray-400"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Gold Tier -->
+                            <div class="flex items-start">
+                                <div class="bg-yellow-500 text-white rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Gold Tier</h4>
+                                    <p class="text-gray-400">Premium access with VIP treatment</p>
+                                    <div class="mt-2">
+                                        <div class="text-sm">
+                                            <p class="text-gray-500 mb-1"><i class="fas fa-check-circle mr-2 text-green-400"></i> $50,000+ in purchases</p>
+                                            <p class="text-gray-500 mb-1"><i class="fas fa-check-circle mr-2 text-green-400"></i> Verified ID and address</p>
+                                            <p class="text-gray-500 mb-1"><i class="fas fa-check-circle mr-2 text-green-400"></i> High trust score</p>
+                                            <p class="text-gray-500"><i class="fas fa-check-circle mr-2 text-green-400"></i> Consistent shopping activity</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Arrow -->
+                            <div class="flex justify-center">
+                                <div class="h-8 w-8 bg-gray-700 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-arrow-down text-gray-400"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- VIP Tier -->
+                            <div class="flex items-start">
+                                <div class="bg-purple-600 text-white rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Conqueror's Club</h4>
+                                    <p class="text-gray-400">Elite VIP program for top members</p>
+                                    <div class="mt-2">
+                                        <div class="text-sm">
+                                            <p class="text-gray-500 mb-1"><i class="fas fa-check-circle mr-2 text-green-400"></i> $100,000+ in purchases</p>
+                                            <p class="text-gray-500 mb-1"><i class="fas fa-check-circle mr-2 text-green-400"></i> Exceptional account history</p>
+                                            <p class="text-gray-500"><i class="fas fa-check-circle mr-2 text-green-400"></i> Invitation from VVV management</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Where to Upgrade -->
+                    <div class="bg-gray-800 rounded-xl p-8 hover-scale">
+                        <h3 class="text-2xl font-bold mb-6">Shopping-Based Upgrades</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Dashboard -->
+                            <div class="flex items-start">
+                                <div class="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Purchase More</h4>
+                                    <p class="text-gray-400">Your spending directly impacts your tier status</p>
+                                    <div class="mt-2">
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-check-circle mr-2 text-green-400"></i>
+                                            <span>Every dollar spent counts toward upgrade</span>
+                                        </div>
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-check-circle mr-2 text-green-400"></i>
+                                            <span>Lifetime purchases considered</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Rewards -->
+                            <div class="flex items-start">
+                                <div class="bg-yellow-600 text-white rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Track Progress</h4>
+                                    <p class="text-gray-400">Monitor your spending toward next tier</p>
+                                    <div class="mt-2">
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-check-circle mr-2 text-green-400"></i>
+                                            <span>Real-time spending tracker</span>
+                                        </div>
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-check-circle mr-2 text-green-400"></i>
+                                            <span>Personalized upgrade goals</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Automatic -->
+                            <div class="flex items-start">
+                                <div class="bg-green-600 text-white rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Automatic Upgrades</h4>
+                                    <p class="text-gray-400">System detects when you qualify</p>
+                                    <div class="mt-2">
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-check-circle mr-2 text-green-400"></i>
+                                            <span>Instant upgrade when thresholds met</span>
+                                        </div>
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-check-circle mr-2 text-green-400"></i>
+                                            <span>Confirmation email and dashboard notification</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- VIP -->
+                            <div class="flex items-start">
+                                <div class="bg-purple-600 text-white rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">VIP Recognition</h4>
+                                    <p class="text-gray-400">Exceptional spending rewarded</p>
+                                    <div class="mt-2">
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-check-circle mr-2 text-green-400"></i>
+                                            <span>Personal invitation from VVV</span>
+                                        </div>
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-check-circle mr-2 text-green-400"></i>
+                                            <span>Exclusive concierge service</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tier Benefits Comparison -->
+        <section class="py-16 bg-gray-950">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Tier Benefits Comparison</h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                        See how each tier unlocks new features and benefits for your shopping experience.
+                    </p>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full bg-gray-900 rounded-xl overflow-hidden">
+                        <thead>
+                            <tr class="border-b border-gray-800">
+                                <th class="px-6 py-4 text-left font-bold">Feature</th>
+                                <th class="px-6 py-4 text-center font-bold">Iron</th>
+                                <th class="px-6 py-4 text-center font-bold">Silver</th>
+                                <th class="px-6 py-4 text-center font-bold">Gold</th>
+                                <th class="px-6 py-4 text-center font-bold">VIP</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr>
+                                <td class="px-6 py-4 text-left">Access to standard stores</td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-left">Access to premium stores</td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-times text-red-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-left">Monthly transaction limit</td>
+                                <td class="px-6 py-4 text-center">$5,000</td>
+                                <td class="px-6 py-4 text-center">$25,000</td>
+                                <td class="px-6 py-4 text-center">Unlimited</td>
+                                <td class="px-6 py-4 text-center">Unlimited</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-left">Loyalty points rate</td>
+                                <td class="px-6 py-4 text-center">1%</td>
+                                <td class="px-6 py-4 text-center">2%</td>
+                                <td class="px-6 py-4 text-center">5%</td>
+                                <td class="px-6 py-4 text-center">7%</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-left">Priority pickup</td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-times text-red-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-times text-red-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-left">Early access to products</td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-times text-red-400"></i></td>
+                                <td class="px-6 py-4 text-center">Selected</td>
+                                <td class="px-6 py-4 text-center">All</td>
+                                <td class="px-6 py-4 text-center">All + Exclusive</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-left">Private pickup lounges</td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-times text-red-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-times text-red-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-times text-red-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-check text-green-400"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-left">Personalized support</td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-times text-red-400"></i></td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-times text-red-400"></i></td>
+                                <td class="px-6 py-4 text-center">Standard</td>
+                                <td class="px-6 py-4 text-center">24/7 Dedicated</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 text-left">Minimum Purchase Requirement</td>
+                                <td class="px-6 py-4 text-center">$0</td>
+                                <td class="px-6 py-4 text-center">$10,000</td>
+                                <td class="px-6 py-4 text-center">$50,000</td>
+                                <td class="px-6 py-4 text-center">$100,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tier Locked Stores -->
+        <section class="py-16 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Unlock Premium Stores</h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                        Upgrade your tier by increasing your purchase volume to access these exclusive stores and products.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Locked Store 1 -->
+                    <div class="locked-store bg-gray-800 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                              alt="Luxury Store"
+                              class="w-full h-48 object-cover">
+                        <div class="locked-overlay">
+                            <div class="bg-yellow-500 text-white px-4 py-1 rounded-full mb-4 font-bold">
+                                <i class="fas fa-lock mr-2"></i>
+                                Gold Tier Required
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Luxury Fashion House</h3>
+                            <p class="text-gray-300 mb-4 text-center px-4">Exclusive designer collections and limited edition pieces</p>
+                            <button class="metallic-blue-bg hover:opacity-90 text-white px-6 py-2 rounded-full font-medium transition">
+                                Spend $50,000 to Unlock
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold">Luxury Fashion House</h3>
+                            <p class="text-gray-400 text-sm">Designer Collections</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Locked Store 2 -->
+                    <div class="locked-store bg-gray-800 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                              alt="Tech Store"
+                              class="w-full h-48 object-cover">
+                        <div class="locked-overlay">
+                            <div class="bg-gray-300 text-gray-800 px-4 py-1 rounded-full mb-4 font-bold">
+                                <i class="fas fa-lock mr-2"></i>
+                                Silver Tier Required
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Premium Tech Gadgets</h3>
+                            <p class="text-gray-300 mb-4 text-center px-4">Cutting-edge technology and early access to new releases</p>
+                            <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-2 rounded-full font-medium transition">
+                                Spend $10,000 to Unlock
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold">Premium Tech Gadgets</h3>
+                            <p class="text-gray-400 text-sm">Cutting-edge Technology</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Locked Store 3 -->
+                    <div class="locked-store bg-gray-800 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1601924638867-3a6de6b17a6f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                              alt="VIP Store"
+                              class="w-full h-48 object-cover">
+                        <div class="locked-overlay">
+                            <div class="bg-purple-500 text-white px-4 py-1 rounded-full mb-4 font-bold">
+                                <i class="fas fa-lock mr-2"></i>
+                                VIP Access Only
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Conqueror's Collection</h3>
+                            <p class="text-gray-300 mb-4 text-center px-4">Ultra-exclusive products for our most valued members</p>
+                            <button class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full font-medium transition">
+                                Spend $100,000 to Unlock
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold">Conqueror's Collection</h3>
+                            <p class="text-gray-400 text-sm">Ultra-Exclusive Products</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upgrade CTA -->
+        <section class="py-16 bg-gradient-to-r from-blue-900 to-purple-900">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Upgrade Your Experience?</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    Start shopping now to unlock premium benefits and exclusive access.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="bg-white hover:bg-gray-100 text-gray-900 px-8 py-4 rounded-full font-bold text-lg transition flex items-center">
+                        <i class="fas fa-shopping-bag mr-3"></i>
+                        Shop Now to Upgrade
+                    </button>
+                    <button class="border-2 border-white hover:bg-white hover:bg-opacity-10 text-white px-8 py-4 rounded-full font-bold text-lg transition">
+                        View Purchase History
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">VVV</h3>
+                    <p class="mb-4">Your Vision, Our Mission. Premium shopping experience for discerning customers.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="store.html" class="hover:text-white transition">All Products</a></li>
+                        <li><a href="#" class="hover:text-white transition">Featured</a></li>
+                        <li><a href="#" class="hover:text-white transition">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white transition">Premium Stores</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sales & Deals</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="contactus.html" class="hover:text-white transition">Contact Us</a></li>
+        <li><a href="faq.html" class="hover:text-white transition">FAQs</a></li>
+        <li><a href="#" class="hover:text-white transition">Shipping</a></li>
+        <li><a href="#" class="hover:text-white transition">Returns</a></li>
+        <li><a href="privacy.html" class="hover:text-white transition">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-lg font-semibold text-white mb-4">Tier System</h4>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-white transition">About Tiers</a></li>
+        <li><a href="#" class="hover:text-white transition">How to Upgrade</a></li>
+        <li><a href="#" class="hover:text-white transition">Benefits</a></li>
+        <li><a href="tiers.html" class="hover:text-white transition">VIP Program</a></li>
+        <li><a href="termsandcondition.html" class="hover:text-white transition">Terms & Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+    <p>&copy; 2023 VVV. All rights reserved. Veni Vidi Vici.</p>
+  </div>
+</div>
+</footer>
+
+<!-- Admin Dashboard Section -->
+<div class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden" id="adminDashboard">
+  <button class="absolute top-6 right-6 text-white text-2xl z-50 hover:text-gray-300 transition" onclick="document.getElementById('adminDashboard').classList.add('hidden')">
+    <i class="fas fa-times"></i>
+  </button>
+  <div class="flex h-full">
+    <!-- Sidebar -->
+    <div class="w-64 bg-gray-900 border-r border-gray-800 flex flex-col">
+      <div class="p-4 border-b border-gray-800">
+        <h1 class="text-2xl font-bold metallic-gradient">VVV Admin</h1>
+      </div>
+      <nav class="flex-1 overflow-y-auto py-4">
+        <div class="px-4 space-y-1">
+          <h3 class="text-xs uppercase text-gray-500 tracking-wider px-4 py-2">Dashboard</h3>
+          <a href="#" class="block px-4 py-2 text-white bg-blue-900 rounded-md">Overview</a>
+          <a href="view.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Activity Logs</a>
+          
+          <h3 class="text-xs uppercase text-gray-500 tracking-wider px-4 py-2 mt-4">Users</h3>
+          <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">User List</a>
+          <a href="tiers.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Badges & Tiers</a>
+          <a href="referal.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Referrals</a>
+          <a href="transaction.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Wallets</a>
+          
+          <h3 class="text-xs uppercase text-gray-500 tracking-wider px-4 py-2 mt-4">Content</h3>
+          <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Pages</a>
+          <a href="notification.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Announcements</a>
+          <a href="community.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 rounded-md">Community</a>
+        </div>
+      </nav>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="flex-1 overflow-y-auto">
+      <!-- Top Bar -->
+      <div class="bg-gray-800 border-b border-gray-700 p-4 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-400 hover:text-white">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="relative w-64">
+            <input type="text" class="bg-gray-700 text-white px-4 py-2 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Search...">
+            <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-400 hover:text-white relative">
+            <i class="fas fa-bell"></i>
+            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+          </button>
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
+              <i class="fas fa-user text-white"></i>
+            </div>
+            <span class="text-white">Admin</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Dashboard Content -->
+      <div class="p-6">
+        <h2 class="text-2xl font-bold text-white mb-6">Dashboard Overview</h2>
+        
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-400 text-sm">Total Users</p>
+                <h3 class="text-2xl font-bold text-white">12,458</h3>
+              </div>
+              <div class="text-blue-400">
+                <i class="fas fa-users text-2xl"></i>
+              </div>
+            </div>
+          </div>
+          <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-400 text-sm">Active Sessions</p>
+                <h3 class="text-2xl font-bold text-white">1,024</h3>
+              </div>
+              <div class="text-green-400">
+                <i class="fas fa-signal text-2xl"></i>
+              </div>
+            </div>
+          </div>
+          <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-400 text-sm">Today's Orders</p>
+                <h3 class="text-2xl font-bold text-white">342</h3>
+              </div>
+              <div class="text-yellow-400">
+                <i class="fas fa-shopping-bag text-2xl"></i>
+              </div>
+            </div>
+          </div>
+          <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-400 text-sm">Pending Payments</p>
+                <h3 class="text-2xl font-bold text-white">$12,450</h3>
+              </div>
+              <div class="text-red-400">
+                <i class="fas fa-dollar-sign text-2xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+            <h3 class="text-lg font-semibold text-white mb-4">Sales Overview</h3>
+            <div class="h-64 bg-gray-700 rounded flex items-center justify-center">
+              <p class="text-gray-400">Chart will be displayed here</p>
+            </div>
+          </div>
+          <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+            <h3 class="text-lg font-semibold text-white mb-4">User Growth</h3>
+            <div class="h-64 bg-gray-700 rounded flex items-center justify-center">
+              <p class="text-gray-400">Chart will be displayed here</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="bg-gray-800 rounded-lg p-6 hover-scale">
+          <h3 class="text-lg font-semibold text-white mb-4">Recent Activity</h3>
+          <div class="space-y-4">
+            <div class="flex items-start">
+              <div class="flex-shrink-0 bg-blue-500 rounded-full p-2">
+                <i class="fas fa-user-plus text-white text-sm"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-white">New user registered: johndoe@example.com</p>
+                <p class="text-xs text-gray-400">2 minutes ago</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="flex-shrink-0 bg-green-500 rounded-full p-2">
+                <i class="fas fa-shopping-cart text-white text-sm"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-white">Order #12345 completed</p>
+                <p class="text-xs text-gray-400">15 minutes ago</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Simple tab functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    // Store slider animation
+    const slider = document.querySelector('.store-slider');
+    let position = 0;
+    const speed = 1;
+    
+    function animateSlider() {
+      position -= speed;
+      if (position <= -slider.scrollWidth / 2) {
+        position = 0;
+      }
+      slider.style.transform = `translateX(${position}px)`;
+      requestAnimationFrame(animateSlider);
+    }
+    
+    animateSlider();
+    
+    const tabs = document.querySelectorAll('.flex.justify-center.space-x-6 button');
+    
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        // Remove active class from all tabs
+        tabs.forEach(t => t.classList.remove('tab-active', 'text-white'));
+        tabs.forEach(t => t.classList.add('text-gray-400'));
+        
+        // Add active class to clicked tab
+        this.classList.add('tab-active', 'text-white');
+        this.classList.remove('text-gray-400');
+      });
+    });
+    
+    // Add hover effect to all hover-scale elements
+    const hoverElements = document.querySelectorAll('.hover-scale');
+    hoverElements.forEach(el => {
+      el.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.03)';
+      });
+      el.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+      });
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>

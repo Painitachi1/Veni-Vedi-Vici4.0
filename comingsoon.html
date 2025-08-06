@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | VVV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .metallic-gradient {
+            background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 50%, #3a7bd5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(58, 123, 213, 0.5);
+        }
+        
+        .logo-glow {
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.7);
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+            50% { box-shadow: 0 0 30px rgba(0, 150, 255, 0.9); }
+            100% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+        }
+        
+        .progress-bar {
+            height: 0.5rem;
+            border-radius: 0.25rem;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 0.25rem;
+            background: linear-gradient(90deg, #3a7bd5 0%, #00d2ff 100%);
+        }
+        
+        .countdown-item {
+            position: relative;
+        }
+        
+        .countdown-item:not(:last-child):after {
+            content: ":";
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900/80 backdrop-blur-sm text-white z-50 border-b border-gray-800">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <div class="flex items-center space-x-4">
+                <div class="flex flex-col">
+                    <h1 class="text-3xl font-bold metallic-gradient hover:scale-105 transition-transform">VVV</h1>
+                    <span class="text-xs uppercase tracking-wider text-gray-300">VENI VIDI VICI</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <a href="..../vvv/index.html" class="text-gray-300 hover:text-white transition">Home</a>
+                <a href="..../vvv/store.html" class="text-gray-300 hover:text-white transition">Store</a>
+                <a href="../dashboard/dashboard.html" class="text-gray-300 hover:text-white transition">Account</a>
+                <button class="bg-gradient-to-r from-blue-600 to-blue-400 px-6 py-2 rounded-full font-medium hover:opacity-90 transition">
+                    Contact
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="min-h-screen flex items-center justify-center pt-20 pb-12 px-4">
+        <div class="container mx-auto max-w-4xl text-center">
+            <!-- VVV Logo -->
+            <div class="logo-glow w-24 h-24 rounded-full bg-gray-800 flex items-center justify-center mx-auto mb-8">
+                <h1 class="text-4xl font-bold metallic-gradient">VVV</h1>
+            </div>
+            
+            <!-- Main Title -->
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                <span class="metallic-gradient">Coming Soon</span> to VVV
+            </h1>
+            
+            <!-- Description -->
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                "The conquerors haven't unlocked this territory yet. We're working behind the scenes to bring something amazing to life."
+            </p>
+            
+            <!-- Progress Bar -->
+            <div class="mb-10">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm text-gray-400">Development Progress</span>
+                    <span class="text-sm font-medium">65% Complete</span>
+                </div>
+                <div class="progress-bar w-full">
+                    <div class="progress-fill" style="width: 65%"></div>
+                </div>
+            </div>
+            
+            <!-- Countdown Timer -->
+            <div class="flex justify-center items-center space-x-4 mb-12">
+                <div class="countdown-item">
+                    <div class="text-4xl font-bold">23</div>
+                    <div class="text-sm text-gray-400">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="text-4xl font-bold">07</div>
+                    <div class="text-sm text-gray-400">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="text-4xl font-bold">42</div>
+                    <div class="text-sm text-gray-400">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="text-4xl font-bold">18</div>
+                    <div class="text-sm text-gray-400">Seconds</div>
+                </div>
+            </div>
+            
+            <!-- Estimated Launch -->
+            <div class="bg-gray-800/50 border border-gray-700 rounded-lg p-4 mb-10 inline-block">
+                <div class="flex items-center justify-center space-x-2">
+                    <i class="fas fa-calendar-alt text-blue-400"></i>
+                    <span class="font-medium">Expected launch: August 2025</span>
+                </div>
+            </div>
+            
+            <!-- Notify Me Form -->
+            <div class="max-w-md mx-auto mb-12">
+                <h3 class="text-lg font-semibold mb-4">Get notified when we launch</h3>
+                <form class="flex flex-col sm:flex-row gap-2">
+                    <input type="email" placeholder="Your email address" class="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="submit" class="bg-gradient-to-r from-blue-600 to-blue-400 px-6 py-3 rounded-lg font-medium hover:opacity-90 transition whitespace-nowrap">
+                        Notify Me
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Motivational Quote -->
+            <div class="border-l-4 border-blue-500 pl-4 py-2 mb-12">
+                <p class="italic text-gray-300">"Veni. Vidi. Vici. (But not just yet...)"</p>
+            </div>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="../dashboard/dashboard.html" class="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg font-medium transition flex items-center justify-center space-x-2">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Go Back to Dashboard</span>
+                </a>
+                <a href="../store/store.html" class="bg-gradient-to-r from-blue-600 to-blue-400 hover:opacity-90 px-6 py-3 rounded-lg font-medium transition flex items-center justify-center space-x-2">
+                    <i class="fas fa-store"></i>
+                    <span>Explore Other Stores</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/50 text-gray-400 py-8 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="..#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="..#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="..#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="..#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-discord"></i>
+                </a>
+            </div>
+            <p class="text-sm">&copy; 2023 VVV. All rights reserved. Veni Vidi Vici.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            // Set the date we're counting down to (August 1, 2025)
+            const countDownDate = new Date("Aug 1, 2025 00:00:00").getTime();
+            
+            // Get today's date and time
+            const now = new Date().getTime();
+            
+            // Find the distance between now and the count down date
+            const distance = countDownDate - now;
+            
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Display the result
+            document.querySelectorAll('.countdown-item')[0].querySelector('div:first-child').textContent = days.toString().padStart(2, '0');
+            document.querySelectorAll('.countdown-item')[1].querySelector('div:first-child').textContent = hours.toString().padStart(2, '0');
+            document.querySelectorAll('.countdown-item')[2].querySelector('div:first-child').textContent = minutes.toString().padStart(2, '0');
+            document.querySelectorAll('.countdown-item')[3].querySelector('div:first-child').textContent = seconds.toString().padStart(2, '0');
+            
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.querySelectorAll('.countdown-item div:first-child').forEach(el => el.textContent = "00");
+            }
+        }
+        
+        // Update the countdown every 1 second
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            if (email) {
+                alert(`Thank you! We'll notify you at ${email} when we launch.`);
+                this.querySelector('input').value = '';
+            }
+        });
+    </script>
+</body>
+</html>

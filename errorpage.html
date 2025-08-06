@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Lost in Space</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .astronaut {
+            animation: float 6s ease-in-out infinite, rotate 20s linear infinite;
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(white 1px, transparent 1px),
+                radial-gradient(white 1px, transparent 1px);
+            background-size: 50px 50px, 70px 70px;
+            background-position: 0 0, 25px 25px;
+            animation: twinkle 5s linear infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .planet {
+            animation: spin 40s linear infinite;
+            box-shadow: inset -20px -20px 60px rgba(0, 0, 0, 0.5),
+                        0 0 40px rgba(98, 0, 255, 0.5);
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .meteor {
+            position: absolute;
+            width: 300px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(-45deg);
+            animation: meteor 8s linear infinite;
+            opacity: 0;
+        }
+        @keyframes meteor {
+            0% { transform: translateX(-100px) translateY(-100px) rotate(-45deg); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translateX(600px) translateY(600px) rotate(-45deg); opacity: 0; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(104, 211, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+    <!-- Universal Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-800/90 backdrop-blur-sm text-white z-50">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <div class="logo">
+                <a href="dashboard.html" class="flex items-center">
+                    <i class="fas fa-rocket text-yellow-400 text-xl"></i>
+                    <span class="ml-2 font-bold text-xl">Cosmic Voyage</span>
+                </a>
+            </div>
+            <ul class="hidden md:flex space-x-6">
+                <li><a href='store.html' class="hover:text-yellow-400 transition">Store</a></li>
+                <li><a href='dashboard.html' class="hover:text-yellow-400 transition">Dashboard</a></li>
+                <li><a href='walletrechargepage.html' class="hover:text-yellow-400 transition">Wallet</a></li>
+                <li><a href='ordertracking.html' class="hover:text-yellow-400 transition">Orders</a></li>
+                <li><a href='accountsettings.html' class="hover:text-yellow-400 transition">Account</a></li>
+            </ul>
+            <div class="user-actions flex items-center space-x-4">
+                <a href="checkout.html" class="relative hover:text-yellow-400 transition">
+                    <i class="fas fa-shopping-cart text-lg"></i>
+                    <span class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                </a>
+                <a href="login.html" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-full font-medium transition">
+                    <i class="fas fa-user-astronaut mr-1"></i> Login
+                </a>
+                <button class="md:hidden text-xl" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden bg-gray-800 hidden" id="mobileMenu">
+            <ul class="flex flex-col space-y-3 p-4">
+                <li><a href='store.html' class="block py-2 hover:text-yellow-400 transition">Store</a></li>
+                <li><a href='dashboard.html' class="block py-2 hover:text-yellow-400 transition">Dashboard</a></li>
+                <li><a href='walletrechargepage.html' class="block py-2 hover:text-yellow-400 transition">Wallet</a></li>
+                <li><a href='ordertracking.html' class="block py-2 hover:text-yellow-400 transition">Orders</a></li>
+                <li><a href='accountsettings.html' class="block py-2 hover:text-yellow-400 transition">Account</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="stars"></div>
+    
+    <!-- Meteor Effects -->
+    <div class="meteor" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="meteor" style="top: 30%; left: 20%; animation-delay: 2s;"></div>
+    <div class="meteor" style="top: 60%; left: 5%; animation-delay: 4s;"></div>
+    <div class="meteor" style="top: 80%; left: 15%; animation-delay: 6s;"></div>
+
+    <div class="relative z-10 text-center px-4 w-full">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-center mb-8 md:mb-12">
+                <div class="relative">
+                    <div class="planet w-40 h-40 md:w-60 md:h-60 rounded-full bg-gradient-to-br from-purple-600 via-blue-500 to-indigo-700 shadow-xl"></div>
+                    <div class="astronaut absolute -top-24 -right-24 md:-top-32 md:-right-32">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="5"></circle>
+                            <path d="M12 13c-4 0-8 2-8 6v1h16v-1c0-4-4-6-8-6z"></path>
+                            <path d="M15 5l-3 3-3-3"></path>
+                        </svg>
+                    </div>
+                    <div class="absolute -bottom-10 left-0 right-0 flex justify-center">
+                        <div class="w-24 h-8 bg-gray-800 rounded-full blur-md"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <h1 class="text-7xl md:text-9xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-blue-400 to-indigo-500 glow-text">404</h1>
+            <h2 class="text-3xl md:text-4xl font-semibold mb-6">Lost in the Cosmic Void</h2>
+            <p class="text-gray-300 mb-8 text-lg max-w-2xl mx-auto">
+                The page you're looking for has been sucked into a black hole or drifted into uncharted space. 
+                Don't panic! Our cosmic rescue team is already on the way.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full font-medium hover:from-purple-700 hover:to-blue-700 transition-all duration-300 flex items-center justify-center gap-2 pulse">
+                    <i class="fas fa-home"></i> Beam Me Home
+                </a>
+                <button id="searchBtn" class="px-8 py-4 bg-gray-800/50 border border-gray-700 rounded-full font-medium hover:bg-gray-700/70 transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fas fa-satellite-dish"></i> Send Distress Signal
+                </button>
+            </div>
+            
+            <div class="mt-12 flex justify-center space-x-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gray-800/50 rounded-full flex items-center justify-center mx-auto mb-2 border border-gray-700">
+                        <i class="fas fa-map-marked-alt text-2xl text-yellow-400"></i>
+                    </div>
+                    <p class="text-sm">Navigation</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gray-800/50 rounded-full flex items-center justify-center mx-auto mb-2 border border-gray-700">
+                        <i class="fas fa-space-shuttle text-2xl text-blue-400"></i>
+                    </div>
+                    <p class="text-sm">Expeditions</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gray-800/50 rounded-full flex items-center justify-center mx-auto mb-2 border border-gray-700">
+                        <i class="fas fa-user-astronaut text-2xl text-purple-400"></i>
+                    </div>
+                    <p class="text-sm">Crew</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="searchModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800/90 border border-gray-700 rounded-xl p-8 max-w-xl w-full mx-4 relative">
+            <button id="closeSearch" class="absolute top-6 right-6 text-gray-400 hover:text-white text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class="fas fa-satellite text-yellow-400"></i>
+                <span>Cosmic Search Beacon</span>
+            </h3>
+            <div class="relative mb-6">
+                <input type="text" placeholder="Transmit your search coordinates..." 
+                       class="w-full bg-gray-700/50 border border-gray-600 rounded-full py-4 px-6 pr-14 focus:outline-none focus:ring-2 focus:ring-purple-500 text-lg placeholder-gray-400">
+                <button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white bg-blue-600 rounded-full w-10 h-10 flex items-center justify-center">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="text-gray-400 text-sm">
+                <p>Our deep space scanners will attempt to locate your missing destination.</p>
+                <p class="mt-2">Try common terms like "home", "store", or "account".</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="bg-gray-800/90 backdrop-blur-sm text-white py-12 w-full mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        <i class="fas fa-rocket text-yellow-400 mr-2"></i>
+                        Cosmic Voyage
+                    </h3>
+                    <p class="text-gray-400">Exploring the digital universe to bring you the best shopping experiences across the galaxy.</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="https://twitter.com/vvv_platform" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/vvv_platform" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="https://discord.com/invite/vvv_platform" class="text-gray-400 hover:text-white transition"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Space Routes</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition flex items-center"><i class="fas fa-home mr-2"></i> Home</a></li>
+                        <li><a href="store.html" class="text-gray-400 hover:text-white transition flex items-center"><i class="fas fa-shopping-bag mr-2"></i> Stores</a></li>
+                        <li><a href="search.html" class="text-gray-400 hover:text-white transition flex items-center"><i class="fas fa-tags mr-2"></i> Categories</a></li>
+                        <li><a href="accountsettings.html" class="text-gray-400 hover:text-white transition flex items-center"><i class="fas fa-user-astronaut mr-2"></i> My Account</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support Center</h3>
+                    <ul class="space-y-2">
+                        <li><a href='faq.html' class="text-gray-400 hover:text-white transition flex items-center"><i class="fas fa-question-circle mr-2"></i> FAQ</a></li>
+                        <li><a href='contactus.html' class="text-gray-400 hover:text-white transition flex items-center"><i class="fas fa-headset mr-2"></i> Contact Us</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-white transition flex items-center"><i class="fas fa-shield-alt mr-2"></i> Privacy Policy</a></li>
+                        <li><a href="termsandcondition.html" class="text-gray-400 hover:text-white transition flex items-center"><i class="fas fa-file-contract mr-2"></i> Terms</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Join Our Mission</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our interstellar newsletter for cosmic deals and updates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-3 text-gray-800 rounded-l focus:outline-none w-full">
+                        <button class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 rounded-r font-medium transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4 flex items-center text-gray-400 text-sm">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <p>We promise not to spam your orbit.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Cosmic Voyage. All rights reserved across the known universe.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Search modal
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            document.getElementById('searchModal').classList.remove('hidden');
+        });
+        
+        document.getElementById('closeSearch').addEventListener('click', function() {
+            document.getElementById('searchModal').classList.add('hidden');
+        });
+        
+        // Close modal when clicking outside
+        document.getElementById('searchModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+        
+        // Create shooting stars on click
+        document.body.addEventListener('click', function(e) {
+            // Create a star burst effect
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('div');
+                star.className = 'absolute w-2 h-2 bg-white rounded-full';
+                star.style.left = `${e.clientX + (Math.random() * 20 - 10)}px`;
+                star.style.top = `${e.clientY + (Math.random() * 20 - 10)}px`;
+                star.style.opacity = '0.8';
+                document.body.appendChild(star);
+                
+                // Random direction for each star
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 100;
+                
+                // Animate the star
+                setTimeout(() => {
+                    star.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
+                    star.style.opacity = '0';
+                    star.style.transition = 'all 0.8s ease-out';
+                }, 10);
+                
+                // Remove the star after animation
+                setTimeout(() => {
+                    star.remove();
+                }, 1000);
+            }
+            
+            // Create a ripple effect
+            const ripple = document.createElement('div');
+            ripple.className = 'absolute bg-white/20 rounded-full pointer-events-none';
+            ripple.style.left = `${e.clientX - 20}px`;
+            ripple.style.top = `${e.clientY - 20}px`;
+            ripple.style.width = '40px';
+            ripple.style.height = '40px';
+            document.body.appendChild(ripple);
+            
+            // Animate the ripple
+            setTimeout(() => {
+                ripple.style.transform = 'scale(3)';
+                ripple.style.opacity = '0';
+                ripple.style.transition = 'all 0.6s ease-out';
+            }, 10);
+            
+            // Remove the ripple after animation
+            setTimeout(() => {
+                ripple.remove();
+            }, 700);
+        });
+        
+        // Create floating space debris
+        function createSpaceDebris() {
+            const debris = document.createElement('div');
+            const types = ['fas fa-meteor', 'fas fa-satellite', 'fas fa-star', 'fas fa-rocket'];
+            const randomType = types[Math.floor(Math.random() * types.length)];
+            const size = Math.random() * 20 + 10;
+            const duration = Math.random() * 20 + 10;
+            
+            debris.className = `absolute text-gray-500 ${randomType}`;
+            debris.style.fontSize = `${size}px`;
+            debris.style.left = `${Math.random() * 100}%`;
+            debris.style.top = `${Math.random() * 100}%`;
+            debris.style.animation = `float ${duration}s linear infinite`;
+            
+            document.body.appendChild(debris);
+            
+            // Remove debris after animation completes (to prevent DOM buildup)
+            setTimeout(() => {
+                debris.remove();
+            }, duration * 1000);
+        }
+        
+        // Create initial space debris
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createSpaceDebris, i * 1000);
+        }
+        
+        // Continue creating debris periodically
+        setInterval(createSpaceDebris, 3000);
+    </script>
+</body>
+</html>

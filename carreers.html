@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | Exciting Careers Ahead</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        .glow {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .file-upload {
+            border: 2px dashed #4b5563;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .file-upload:hover {
+            border-color: #8b5cf6;
+            background-color: rgba(139, 92, 246, 0.05);
+        }
+        .file-upload.dragover {
+            border-color: #3b82f6;
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+    <div class="absolute inset-0 overflow-hidden opacity-20">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10"></div>
+    </div>
+
+    <header class="relative z-10 py-6 px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center">
+            <div class="text-2xl font-bold gradient-text">VVV</div>
+            <div class="text-xs text-gray-400">Veni Vedi Vici</div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="hover:text-blue-400 transition">Home</a>
+                <a href="aboutus.html" class="hover:text-purple-400 transition">About</a>
+                <a href="contactus.html" class="hover:text-pink-400 transition">Contact</a>
+            </nav>
+            <button class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Coming Soon Section -->
+                <div id="coming-soon" class="form-section active">
+                    <div class="floating mb-8">
+                        <div class="inline-block p-6 rounded-full bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-pink-600/20 backdrop-blur-sm">
+                            <i class="fas fa-rocket text-5xl gradient-text"></i>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 glow">
+                        Some <span class="gradient-text">Amazing</span> Careers are Coming Soon
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                        We're working hard to bring you an incredible experience. Stay tuned for our launch!
+                    </p>
+                    
+                    <div class="mb-12">
+                        <div class="inline-flex items-center space-x-4 bg-gray-800/50 backdrop-blur-sm rounded-full px-6 py-3 border border-gray-700">
+                            <div class="text-2xl">
+                                <i class="fas fa-clock gradient-text"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-sm text-gray-400">Launching in</div>
+                                <div id="countdown" class="text-2xl font-bold"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="max-w-md mx-auto">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input 
+                                type="email" 
+                                placeholder="Enter your email"
+                                id="notify-email"
+                                class="flex-grow px-5 py-3 rounded-full bg-gray-800/50 backdrop-blur-sm border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            >
+                            <button onclick="submitNotification()" class="px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 font-medium transition-all transform hover:scale-105">
+                                Notify Me
+                            </button>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-3">We'll notify you when we're ready. No spam, promise!</p>
+                    </div>
+                    
+                    <div class="mt-12">
+                        <button onclick="showForm()" class="px-8 py-3 rounded-full bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 font-medium transition-all transform hover:scale-105">
+                            <i class="fas fa-paper-plane mr-2"></i> Apply Now for Early Consideration
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Application Form Section -->
+                <div id="application-form" class="form-section max-w-3xl mx-auto text-left">
+                    <div class="mb-8 text-center">
+                        <h2 class="text-3xl sm:text-4xl font-bold mb-2 gradient-text">Join Our Team</h2>
+                        <p class="text-gray-400">Fill out the form below to apply for your dream position</p>
+                    </div>
+                    
+                    <form id="job-application" class="space-y-6">
+                        <!-- Personal Information -->
+                        <div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-semibold mb-4 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center mr-3">1</span>
+                                Personal Information
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="full-name" class="block text-sm font-medium mb-1">Full Name*</label>
+                                    <input type="text" id="full-name" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium mb-1">Email*</label>
+                                    <input type="email" id="email" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium mb-1">Phone Number*</label>
+                                    <input type="tel" id="phone" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="location" class="block text-sm font-medium mb-1">Location*</label>
+                                    <input type="text" id="location" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Position Information -->
+                        <div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-semibold mb-4 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center mr-3">2</span>
+                                Position Information
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="position" class="block text-sm font-medium mb-1">Desired Position*</label>
+                                    <select id="position" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                                        <option value="">Select a position</option>
+                                        <option value="Software Engineer">Software Engineer</option>
+                                        <option value="Product Manager">Product Manager</option>
+                                        <option value="UX/UI Designer">UX/UI Designer</option>
+                                        <option value="Data Scientist">Data Scientist</option>
+                                        <option value="Marketing Specialist">Marketing Specialist</option>
+                                        <option value="Other">Other (specify below)</option>
+                                    </select>
+                                </div>
+                                <div id="other-position-container" class="hidden">
+                                    <label for="other-position" class="block text-sm font-medium mb-1">Specify Position</label>
+                                    <input type="text" id="other-position" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                                </div>
+                                <div>
+                                    <label for="salary-expectation" class="block text-sm font-medium mb-1">Salary Expectation*</label>
+                                    <input type="text" id="salary-expectation" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                                </div>
+                                <div>
+                                    <label for="availability" class="block text-sm font-medium mb-1">Availability*</label>
+                                    <select id="availability" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                                        <option value="">Select availability</option>
+                                        <option value="Immediately">Immediately</option>
+                                        <option value="1 month">1 month</option>
+                                        <option value="2 months">2 months</option>
+                                        <option value="3+ months">3+ months</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Experience & Education -->
+                        <div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-semibold mb-4 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center mr-3">3</span>
+                                Experience & Education
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="experience" class="block text-sm font-medium mb-1">Years of Experience*</label>
+                                    <input type="number" id="experience" required min="0" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                                </div>
+                                <div>
+                                    <label for="education" class="block text-sm font-medium mb-1">Highest Education Level*</label>
+                                    <select id="education" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                                        <option value="">Select education level</option>
+                                        <option value="High School">High School</option>
+                                        <option value="Associate Degree">Associate Degree</option>
+                                        <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                        <option value="Master's Degree">Master's Degree</option>
+                                        <option value="PhD">PhD</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="skills" class="block text-sm font-medium mb-1">Key Skills*</label>
+                                    <textarea id="skills" required rows="3" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500" placeholder="List your top skills separated by commas"></textarea>
+                                </div>
+                                <div>
+                                    <label for="portfolio" class="block text-sm font-medium mb-1">Portfolio/Website (if applicable)</label>
+                                    <input type="url" id="portfolio" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Documents Upload -->
+                        <div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-semibold mb-4 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center mr-3">4</span>
+                                Documents Upload
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Upload Your CV/Resume* (PDF only, max 5MB)</label>
+                                    <div id="cv-upload" class="file-upload" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'cv-file')">
+                                        <div class="flex flex-col items-center justify-center">
+                                            <i class="fas fa-file-pdf text-4xl mb-2 text-indigo-400"></i>
+                                            <p class="mb-1">Drag & drop your CV here or click to browse</p>
+                                            <p class="text-xs text-gray-400">PDF format only</p>
+                                            <input type="file" id="cv-file" accept=".pdf" class="hidden" onchange="handleFileSelect(this, 'cv-file-name')">
+                                        </div>
+                                    </div>
+                                    <div id="cv-file-name" class="text-sm mt-2 text-green-400 hidden"></div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Upload Cover Letter (Optional, PDF only, max 5MB)</label>
+                                    <div id="cover-letter-upload" class="file-upload" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'cover-letter-file')">
+                                        <div class="flex flex-col items-center justify-center">
+                                            <i class="fas fa-file-alt text-4xl mb-2 text-indigo-400"></i>
+                                            <p class="mb-1">Drag & drop your cover letter here or click to browse</p>
+                                            <p class="text-xs text-gray-400">PDF format only</p>
+                                            <input type="file" id="cover-letter-file" accept=".pdf" class="hidden" onchange="handleFileSelect(this, 'cover-letter-file-name')">
+                                        </div>
+                                    </div>
+                                    <div id="cover-letter-file-name" class="text-sm mt-2 text-green-400 hidden"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Information -->
+                        <div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-semibold mb-4 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center mr-3">5</span>
+                                Additional Information
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="linkedin" class="block text-sm font-medium mb-1">LinkedIn Profile (Optional)</label>
+                                    <input type="url" id="linkedin" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="github" class="block text-sm font-medium mb-1">GitHub/Code Repository (Optional)</label>
+                                    <input type="url" id="github" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="referral" class="block text-sm font-medium mb-1">How did you hear about us?*</label>
+                                    <select id="referral" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option value="">Select an option</option>
+                                        <option value="LinkedIn">LinkedIn</option>
+                                        <option value="Job Board">Job Board</option>
+                                        <option value="Company Website">Company Website</option>
+                                        <option value="Referral">Referral</option>
+                                        <option value="Social Media">Social Media</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="comments" class="block text-sm font-medium mb-1">Additional Comments</label>
+                                    <textarea id="comments" rows="3" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notification Preferences -->
+                        <div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-semibold mb-4 flex items-center">
+                                <span class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center mr-3">6</span>
+                                Notification Preferences
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="notify-status" class="w-4 h-4 text-purple-600 bg-gray-700 border-gray-600 rounded focus:ring-purple-500">
+                                    <label for="notify-status" class="ml-2 text-sm">Receive application status updates</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="notify-jobs" class="w-4 h-4 text-purple-600 bg-gray-700 border-gray-600 rounded focus:ring-purple-500">
+                                    <label for="notify-jobs" class="ml-2 text-sm">Receive notifications about similar job openings</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="notify-newsletter" class="w-4 h-4 text-purple-600 bg-gray-700 border-gray-600 rounded focus:ring-purple-500">
+                                    <label for="notify-newsletter" class="ml-2 text-sm">Subscribe to our newsletter</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Form Actions -->
+                        <div class="flex flex-col sm:flex-row justify-between gap-4">
+                            <button type="button" onclick="showComingSoon()" class="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium transition">
+                                <i class="fas fa-arrow-left mr-2"></i> Back
+                            </button>
+                            <button type="submit" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-lg font-medium transition flex items-center justify-center">
+                                <i class="fas fa-paper-plane mr-2"></i> Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Success Message -->
+                <div id="success-message" class="form-section max-w-md mx-auto text-center">
+                    <div class="mb-8">
+                        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-500/20 text-green-400">
+                            <i class="fas fa-check text-4xl"></i>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold mb-4 gradient-text">Application Submitted!</h2>
+                    
+                    <p class="text-xl text-gray-300 mb-6">
+                        Thank you for your application. We've received your information and will review it carefully.
+                    </p>
+                    
+                    <p class="text-gray-400 mb-8">
+                        You'll receive a confirmation email shortly with details about next steps in our hiring process.
+                    </p>
+                    
+                    <button onclick="showComingSoon()" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-lg font-medium transition">
+                        <i class="fas fa-home mr-2"></i> Return to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 py-8 px-4 sm:px-6 lg:px-8 border-t border-gray-800">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-gray-400"> 2023 VVV. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6 text-xl">
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-purple-400 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition"><i class="fab fa-discord"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-600 transition"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown timer
+        function updateCountdown() {
+            const launchDate = new Date();
+            launchDate.setDate(launchDate.getDate() + 30); // Set to 30 days from now
+            
+            const now = new Date();
+            const diff = launchDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown').innerHTML = `
+                ${days}d ${hours}h ${minutes}m ${seconds}s
+            `;
+        }
+        
+        // Initial call
+        updateCountdown();
+        
+        // Update every second
+        setInterval(updateCountdown, 1000);
+        
+        // Animation for the rocket icon
+        const rocket = document.querySelector('.fa-rocket');
+        rocket.addEventListener('mouseover', () => {
+            rocket.classList.add('animate-bounce');
+        });
+        rocket.addEventListener('animationend', () => {
+            rocket.classList.remove('animate-bounce');
+        });
+        
+        // Form section switching
+        function showForm() {
+            document.getElementById('coming-soon').classList.remove('active');
+            document.getElementById('application-form').classList.add('active');
+            document.getElementById('success-message').classList.remove('active');
+        }
+        
+        function showComingSoon() {
+            document.getElementById('coming-soon').classList.add('active');
+            document.getElementById('application-form').classList.remove('active');
+            document.getElementById('success-message').classList.remove('active');
+        }
+        
+        function showSuccess() {
+            document.getElementById('coming-soon').classList.remove('active');
+            document.getElementById('application-form').classList.remove('active');
+            document.getElementById('success-message').classList.add('active');
+        }
+        
+        // Handle position selection
+        document.getElementById('position').addEventListener('change', function() {
+            const otherContainer = document.getElementById('other-position-container');
+            if (this.value === 'Other') {
+                otherContainer.classList.remove('hidden');
+                document.getElementById('other-position').required = true;
+            } else {
+                otherContainer.classList.add('hidden');
+                document.getElementById('other-position').required = false;
+            }
+        });
+        
+        // File upload handling
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.currentTarget.classList.add('dragover');
+        }
+        
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.currentTarget.classList.remove('dragover');
+        }
+        
+        function handleDrop(e, inputId) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.currentTarget.classList.remove('dragover');
+            
+            const fileInput = document.getElementById(inputId);
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect(fileInput, inputId + '-name');
+            }
+        }
+        
+        function handleFileSelect(input, displayId) {
+            const fileNameDisplay = document.getElementById(displayId);
+            if (input.files && input.files.length > 0) {
+                const file = input.files[0];
+                if (file.type === 'application/pdf') {
+                    if (file.size <= 5 * 1024 * 1024) { // 5MB limit
+                        fileNameDisplay.textContent = `Selected: ${file.name}`;
+                        fileNameDisplay.classList.remove('hidden');
+                    } else {
+                        fileNameDisplay.textContent = 'File too large (max 5MB)';
+                        fileNameDisplay.classList.remove('hidden');
+                        fileNameDisplay.classList.remove('text-green-400');
+                        fileNameDisplay.classList.add('text-red-400');
+                        input.value = '';
+                    }
+                } else {
+                    fileNameDisplay.textContent = 'Only PDF files are allowed';
+                    fileNameDisplay.classList.remove('hidden');
+                    fileNameDisplay.classList.remove('text-green-400');
+                    fileNameDisplay.classList.add('text-red-400');
+                    input.value = '';
+                }
+            }
+        }
+        
+        // Click on file upload area triggers file input
+        document.querySelectorAll('.file-upload').forEach(uploadArea => {
+            uploadArea.addEventListener('click', function() {
+                const inputId = this.id.replace('-upload', '-file');
+                document.getElementById(inputId).click();
+            });
+        });
+        
+        // Form submission
+        document.getElementById('job-application').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate required fields
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+            
+            // Validate CV upload
+            const cvFile = document.getElementById('cv-file');
+            if (!cvFile.files || cvFile.files.length === 0) {
+                document.getElementById('cv-upload').classList.add('border-red-500');
+                isValid = false;
+            } else {
+                document.getElementById('cv-upload').classList.remove('border-red-500');
+            }
+            
+            if (isValid) {
+                // In a real application, you would send this data to your server
+                console.log('Form submitted:', {
+                    personalInfo: {
+                        name: document.getElementById('full-name').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        location: document.getElementById('location').value
+                    },
+                    positionInfo: {
+                        position: document.getElementById('position').value === 'Other' 
+                            ? document.getElementById('other-position').value 
+                            : document.getElementById('position').value,
+                        salary: document.getElementById('salary-expectation').value,
+                        availability: document.getElementById('availability').value
+                    },
+                    experience: {
+                        years: document.getElementById('experience').value,
+                        education: document.getElementById('education').value,
+                        skills: document.getElementById('skills').value,
+                        portfolio: document.getElementById('portfolio').value
+                    },
+                    documents: {
+                        cv: cvFile.files[0].name,
+                        coverLetter: document.getElementById('cover-letter-file').files.length 
+                            ? document.getElementById('cover-letter-file').files[0].name 
+                            : null
+                    },
+                    additionalInfo: {
+                        linkedin: document.getElementById('linkedin').value,
+                        github: document.getElementById('github').value,
+                        referral: document.getElementById('referral').value,
+                        comments: document.getElementById('comments').value
+                    },
+                    notifications: {
+                        status: document.getElementById('notify-status').checked,
+                        jobs: document.getElementById('notify-jobs').checked,
+                        newsletter: document.getElementById('notify-newsletter').checked
+                    }
+                });
+                
+                // Show success message
+                showSuccess();
+                
+                // In a real app, you would send the form data to your server here
+                // For demo purposes, we're just showing the success message
+            }
+        });
+        
+        // Notification submission
+        function submitNotification() {
+            const email = document.getElementById('notify-email').value;
+            if (email && email.includes('@') && email.includes('.')) {
+                // In a real application, you would send this to your server
+                alert(`Thank you! We'll notify you at ${email} when we launch.`);
+                document.getElementById('notify-email').value = '';
+            } else {
+                alert('Please enter a valid email address');
+            }
+        }
+    </script>
+</body>
+</html>

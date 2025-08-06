@@ -1,0 +1,4 @@
+[
+  { "id": "TX1001", "amount": -50, "desc": "Transfer to User123", "date": "2025-08-06" },
+  { "id": "TX1002", "amount": -30, "desc": "Order Payment #123", "date": "2025-08-06" }
+]

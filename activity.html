@@ -1,0 +1,951 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV Premium - Announcements</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#10b981',
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                        premium: '#f59e0b',
+                        danger: '#ef4444',
+                        warning: '#f59e0b',
+                        success: '#10b981',
+                        info: '#3b82f6'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+                
+        /* Pulse animation for new announcements */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+                
+        /* Marquee animation for important announcements */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+                
+        /* Platform color coding */
+        .platform-amazon { border-left: 4px solid #FF9900; }
+        .platform-ebay { border-left: 4px solid #0064D2; }
+        .platform-shopify { border-left: 4px solid #7AB55C; }
+        .platform-walmart { border-left: 4px solid #007dc6; }
+        .platform-etsy { border-left: 4px solid #F56400; }
+        .platform-other { border-left: 4px solid #6b7280; }
+                
+        /* Custom checkbox */
+        .custom-checkbox {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .custom-checkbox.checked {
+            background-color: #4f46e5;
+            border-color: #4f46e5;
+        }
+        .custom-checkbox.checked::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            color: white;
+            font-size: 10px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+                
+        /* Announcement card hover effect */
+        .announcement-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        .announcement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .announcement-card.unread {
+            background-color: #f8fafc;
+        }
+                
+        /* Tag styles */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+                
+        /* Floating action button */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+        .fab:hover {
+            transform: scale(1.1);
+        }
+                
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 120px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.75rem;
+        }
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+                
+        /* Custom dropdown */
+        .custom-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .custom-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+            z-index: 1;
+            border-radius: 0.375rem;
+            overflow: hidden;
+        }
+        .custom-dropdown:hover .custom-dropdown-content {
+            display: block;
+        }
+        .custom-dropdown-item {
+            padding: 0.5rem 1rem;
+            display: block;
+            color: #1e293b;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .custom-dropdown-item:hover {
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-dark">
+    <!-- Universal Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-800 text-white z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <div class="logo">
+                <a href="dashboard.html" class="flex items-center">
+                    <span class="ml-2 font-bold text-xl">VVV Platform</span>
+                </a>
+            </div>
+            <ul class="hidden md:flex space-x-6">
+                <li><a href='store.html' class="hover:text-primary transition">Store</a></li>
+                <li><a href='dashboard.html' class="hover:text-primary transition">Dashboard</a></li>
+                <li><a href='walletrechargepage.html' class="hover:text-primary transition">Wallet</a></li>
+                <li><a href='ordertracking.html' class="hover:text-primary transition">Orders</a></li>
+                <li><a href='accountsettings.html' class="hover:text-primary transition">Account</a></li>
+            </ul>
+            <div class="user-actions flex items-center space-x-4">
+                <a href="checkout.html" class="relative hover:text-primary transition">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                </a>
+                <a href="signup.html" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-lg transition flex items-center space-x-2">
+                    <i class="fas fa-user"></i>
+                    <span>Login/Signup</span>
+                </a>
+                <button class="md:hidden text-xl" id="mobile-menu-button">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-gray-700" id="mobile-menu">
+            <ul class="px-4 py-2 space-y-2">
+                <li><a href='store.html' class="block py-2 hover:text-primary transition">Store</a></li>
+                <li><a href='dashboard.html' class="block py-2 hover:text-primary transition">Dashboard</a></li>
+                <li><a href='walletrechargepage.html' class="block py-2 hover:text-primary transition">Wallet</a></li>
+                <li><a href='ordertracking.html' class="block py-2 hover:text-primary transition">Orders</a></li>
+                <li><a href='accountsettings.html' class="block py-2 hover:text-primary transition">Account</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="min-h-screen flex flex-col pt-16">
+        <!-- Header -->
+        <header class="bg-white shadow-sm sticky top-16 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-store-alt text-primary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-primary">VVV Premium</span>
+                    </div>
+                    <nav class="hidden md:flex space-x-8">
+                        <a href='dashboard.html' class="text-gray-500 hover:text-primary transition">Dashboard</a>
+                        <a href="index.html" class="text-gray-500 hover:text-primary transition">Products</a>
+                        <a href="activity.html" class="text-primary font-medium border-b-2 border-primary pb-1">Activity</a>
+                        <a href="announcements.html" class="text-gray-500 hover:text-primary transition">Announcements</a>
+                        <a href="accountsettings.html" class="text-gray-500 hover:text-primary transition">Settings</a>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button class="p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500 animate-ping"></span>
+                            <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500"></span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 focus:outline-none group">
+                            <img class="h-8 w-8 rounded-full object-cover" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                            <span class="hidden md:inline text-gray-700 group-hover:text-primary transition">John Doe</span>
+                            <span class="px-2 py-0.5 bg-premium text-white text-xs rounded-full flex items-center">
+                                <i class="fas fa-crown mr-1"></i>
+                                <span>Premium</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Navigation -->
+        <div class="md:hidden bg-white shadow-sm sticky top-32 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+                <nav class="flex justify-between space-x-4 overflow-x-auto py-2">
+                    <a href='dashboard.html' class="whitespace-nowrap px-3 py-2 text-sm font-medium text-gray-500 hover:text-primary transition">Dashboard</a>
+                    <a href="index.html" class="whitespace-nowrap px-3 py-2 text-sm font-medium text-gray-500 hover:text-primary transition">Products</a>
+                    <a href="activity.html" class="whitespace-nowrap px-3 py-2 text-sm font-medium text-primary border-b-2 border-primary">Activity</a>
+                    <a href="announcements.html" class="whitespace-nowrap px-3 py-2 text-sm font-medium text-gray-500 hover:text-primary transition">Announcements</a>
+                    <a href="accountsettings.html" class="whitespace-nowrap px-3 py-2 text-sm font-medium text-gray-500 hover:text-primary transition">Settings</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Important Announcement Banner -->
+        <div class="bg-gradient-to-r from-yellow-50 to-amber-50 border-b border-yellow-200 sticky top-48 z-20" id="important-banner">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex items-center justify-between">
+                    <div class="overflow-hidden w-full">
+                        <div class="marquee flex items-center">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full mr-3 flex items-center">
+                                <i class="fas fa-exclamation-circle mr-1"></i>
+                                <span>Important</span>
+                            </span>
+                            <span class="text-sm font-medium text-yellow-900">Black Friday preparation webinar tomorrow at 2PM EST - </span>
+                            <span class="text-sm font-bold text-yellow-900 ml-2 underline">Register now to secure your spot!</span>
+                            <span class="mx-4 text-yellow-300">|</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full mr-3 flex items-center">
+                                <i class="fas fa-sync-alt mr-1"></i>
+                                <span>Update</span>
+                            </span>
+                            <span class="text-sm font-medium text-blue-900">Amazon API changes coming November 15th - </span>
+                            <span class="text-sm font-bold text-blue-900 ml-2 underline">Update your integration settings</span>
+                        </div>
+                    </div>
+                    <button class="ml-4 text-yellow-500 hover:text-yellow-700 focus:outline-none" id="close-banner">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-grow">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <!-- Page Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 flex items-center">
+                            <i class="fas fa-bullhorn text-primary mr-3"></i>
+                            Announcements Center
+                        </h1>
+                        <p class="mt-2 text-sm text-gray-500">Stay updated with platform-wide news, updates, and promotions for all VVV users</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-3">
+                        <button class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition">
+                            <i class="fas fa-bell-slash mr-2"></i> Mute
+                        </button>
+                        <button class="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition" id="create-announcement">
+                            <i class="fas fa-plus mr-2"></i> Create Announcement
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Announcement Filters -->
+                <div class="bg-white rounded-xl shadow-md mb-6 p-5">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm font-medium text-gray-700">Filter by:</span>
+                            <div class="relative">
+                                <select class="block w-full md:w-48 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-lg bg-gray-50">
+                                    <option>All Announcements</option>
+                                    <option>Platform Updates</option>
+                                    <option>Promotions</option>
+                                    <option>Maintenance</option>
+                                    <option>New Features</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <i class="fas fa-filter text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm font-medium text-gray-700">Audience:</span>
+                            <div class="relative">
+                                <select class="block w-full md:w-48 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-lg bg-gray-50">
+                                    <option>All Users</option>
+                                    <option>Premium Only</option>
+                                    <option>Basic Users</option>
+                                    <option>Specific Platforms</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <i class="fas fa-users text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm font-medium text-gray-700">Status:</span>
+                            <div class="relative">
+                                <select class="block w-full md:w-48 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-lg bg-gray-50">
+                                    <option>All Statuses</option>
+                                    <option>Unread</option>
+                                    <option>Important</option>
+                                    <option>Archived</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <i class="fas fa-tag text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary transition">
+                            <i class="fas fa-check mr-2"></i>
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Announcement Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+                    <div class="bg-white rounded-xl shadow-md p-5 hover:shadow-lg transition">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-indigo-100 text-indigo-600">
+                                <i class="fas fa-bullhorn text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-500">Total Announcements</p>
+                                <p class="text-2xl font-bold text-gray-900">24</p>
+                                <p class="text-xs text-gray-500 mt-1"><span class="text-green-500">+3</span> this week</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md p-5 hover:shadow-lg transition">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-green-100 text-green-600">
+                                <i class="fas fa-eye text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-500">Views This Month</p>
+                                <p class="text-2xl font-bold text-gray-900">1,245</p>
+                                <p class="text-xs text-gray-500 mt-1"><span class="text-green-500">+12%</span> from last month</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md p-5 hover:shadow-lg transition">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-premium/20 text-premium">
+                                <i class="fas fa-crown text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-500">Premium Exclusives</p>
+                                <p class="text-2xl font-bold text-gray-900">8</p>
+                                <p class="text-xs text-gray-500 mt-1"><span class="text-premium">2 new</span> this month</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Announcement Tabs -->
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="-mb-px flex space-x-8 overflow-x-auto">
+                        <a href="announcements.html" class="border-primary text-primary whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center">
+                            <i class="fas fa-list mr-2"></i>
+                            All Announcements
+                        </a>
+                        <a href="Errorpage.html" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Unread
+                            <span class="ml-2 bg-primary text-white text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+                        </a>
+                        <a href="Errorpage.html" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center">
+                            <i class="fas fa-exclamation-circle mr-2"></i>
+                            Important
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center">
+                            <i class="fas fa-crown mr-2 text-premium"></i>
+                            Premium Only
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center">
+                            <i class="fas fa-archive mr-2"></i>
+                            Archived
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Announcement List -->
+                <div class="bg-white shadow-md overflow-hidden rounded-xl">
+                    <!-- Announcement Header -->
+                    <div class="px-6 py-4 bg-gray-50 flex flex-col md:flex-row md:items-center md:justify-between">
+                        <div class="flex items-center mb-3 md:mb-0">
+                            <h3 class="text-lg font-bold text-gray-900">Recent Announcements</h3>
+                            <span class="ml-3 px-2 py-1 bg-gray-100 text-gray-800 text-xs font-medium rounded-full">Showing 5 of 24</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center">
+                                <span class="text-sm text-gray-500 mr-2">Sort by:</span>
+                                <div class="relative">
+                                    <select class="block pl-3 pr-10 py-1 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-lg bg-gray-50">
+                                        <option>Newest First</option>
+                                        <option>Oldest First</option>
+                                        <option>Most Viewed</option>
+                                        <option>Most Important</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                                        <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="p-2 text-gray-400 hover:text-gray-600 focus:outline-none transition">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Announcement List -->
+                    <div class="divide-y divide-gray-200 max-h-[600px] overflow-y-auto">
+                        <!-- Announcement Item - New Feature (Premium) -->
+                        <div class="announcement-card px-6 py-5 hover:bg-gray-50 unread platform-amazon">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 pt-1 mr-3 flex flex-col items-center">
+                                    <div class="custom-checkbox checked" onclick="event.stopPropagation(); toggleCheckbox(this)"></div>
+                                    <div class="mt-2 h-10 w-10 rounded-full bg-premium/20 flex items-center justify-center text-premium">
+                                        <i class="fas fa-crown"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-base font-bold text-gray-900 truncate">New Premium Feature: Multi-platform Analytics Dashboard</p>
+                                            <div class="mt-1 flex flex-wrap items-center gap-2">
+                                                <span class="tag bg-premium/10 text-premium">
+                                                    <i class="fas fa-crown mr-1"></i>
+                                                    Premium Only
+                                                </span>
+                                                <span class="tag bg-green-100 text-green-800">
+                                                    <i class="fas fa-star mr-1"></i>
+                                                    New Feature
+                                                </span>
+                                                <span class="tag bg-red-100 text-red-800">
+                                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                                    Important
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="ml-2 flex-shrink-0 flex">
+                                            <button class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none transition tooltip">
+                                                <i class="fas fa-bookmark"></i>
+                                                <span class="tooltip-text">Save for later</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-sm text-gray-600">
+                                        <p>We're excited to announce our new cross-platform analytics dashboard, available exclusively to Premium members. Track performance across all your connected marketplaces in one unified view with advanced filtering and export options.</p>
+                                    </div>
+                                    <div class="mt-3 flex flex-wrap items-center text-xs text-gray-500 gap-x-3 gap-y-1">
+                                        <span class="flex items-center">
+                                            <i class="fas fa-clock mr-1"></i>
+                                            Posted 2 hours ago by VVV Team
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            142 views
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-comment mr-1"></i>
+                                            8 comments
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-share-alt mr-1"></i>
+                                            Share
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <div class="custom-dropdown">
+                                        <button class="p-1 text-gray-400 hover:text-gray-600 focus:outline-none transition">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                        <div class="custom-dropdown-content">
+                                            <a href="#" class="custom-dropdown-item">
+                                                <i class="fas fa-eye mr-2"></i> Mark as read
+                                            </a>
+                                            <a href="#" class="custom-dropdown-item">
+                                                <i class="fas fa-bookmark mr-2"></i> Save
+                                            </a>
+                                            <a href="#" class="custom-dropdown-item">
+                                                <i class="fas fa-share-alt mr-2"></i> Share
+                                            </a>
+                                            <a href="#" class="custom-dropdown-item text-red-500">
+                                                <i class="fas fa-archive mr-2"></i> Archive
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Announcement Item - Platform Update -->
+                        <div class="announcement-card px-6 py-5 hover:bg-gray-50 unread platform-ebay">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 pt-1 mr-3 flex flex-col items-center">
+                                    <div class="custom-checkbox" onclick="event.stopPropagation(); toggleCheckbox(this)"></div>
+                                    <div class="mt-2 h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-base font-bold text-gray-900 truncate">Amazon API Changes - Action Required</p>
+                                            <div class="mt-1 flex flex-wrap items-center gap-2">
+                                                <span class="tag bg-blue-100 text-blue-800">
+                                                    <i class="fas fa-sync-alt mr-1"></i>
+                                                    Platform Update
+                                                </span>
+                                                <span class="tag bg-yellow-100 text-yellow-800">
+                                                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                                                    Action Required
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-sm text-gray-600">
+                                        <p>Amazon has announced changes to their Seller Central API that will affect how VVV integrates with your account. Please update your integration settings by November 15th to avoid any disruption to your order processing.</p>
+                                    </div>
+                                    <div class="mt-3 flex flex-wrap items-center text-xs text-gray-500 gap-x-3 gap-y-1">
+                                        <span class="flex items-center">
+                                            <i class="fas fa-clock mr-1"></i>
+                                            Posted 1 day ago by VVV Team
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            324 views
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-comment mr-1"></i>
+                                            12 comments
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-share-alt mr-1"></i>
+                                            Share
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <button class="px-3 py-1 bg-primary text-white text-sm rounded-lg hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary transition">
+                                        Update Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Announcement Item - Promotion -->
+                        <div class="announcement-card px-6 py-5 hover:bg-gray-50 platform-shopify">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 pt-1 mr-3 flex flex-col items-center">
+                                    <div class="custom-checkbox" onclick="event.stopPropagation(); toggleCheckbox(this)"></div>
+                                    <div class="mt-2 h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 pulse">
+                                        <i class="fas fa-gift"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-base font-bold text-gray-900 truncate">Black Friday Preparation Webinar</p>
+                                            <div class="mt-1 flex flex-wrap items-center gap-2">
+                                                <span class="tag bg-purple-100 text-purple-800">
+                                                    <i class="fas fa-gift mr-1"></i>
+                                                    Promotion
+                                                </span>
+                                                <span class="tag bg-green-100 text-green-800">
+                                                    <i class="fas fa-unlock mr-1"></i>
+                                                    Free for All
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-sm text-gray-600">
+                                        <p>Join our exclusive webinar on November 15th at 2PM EST where we'll share strategies to maximize your Black Friday sales. Learn about inventory management, pricing strategies, and marketing techniques that have proven successful for our top sellers.</p>
+                                    </div>
+                                    <div class="mt-3 flex flex-wrap items-center text-xs text-gray-500 gap-x-3 gap-y-1">
+                                        <span class="flex items-center">
+                                            <i class="fas fa-clock mr-1"></i>
+                                            Posted 3 days ago by VVV Team
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            587 views
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-comment mr-1"></i>
+                                            34 comments
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-share-alt mr-1"></i>
+                                            Share
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <button class="px-3 py-1 bg-secondary text-white text-sm rounded-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 transition">
+                                        Register Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Announcement Item - Maintenance -->
+                        <div class="announcement-card px-6 py-5 hover:bg-gray-50 platform-walmart">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 pt-1 mr-3 flex flex-col items-center">
+                                    <div class="custom-checkbox" onclick="event.stopPropagation(); toggleCheckbox(this)"></div>
+                                    <div class="mt-2 h-10 w-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
+                                        <i class="fas fa-tools"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-base font-bold text-gray-900 truncate">Scheduled Maintenance - November 20th</p>
+                                            <div class="mt-1 flex flex-wrap items-center gap-2">
+                                                <span class="tag bg-orange-100 text-orange-800">
+                                                    <i class="fas fa-tools mr-1"></i>
+                                                    Maintenance
+                                                </span>
+                                                <span class="tag bg-blue-100 text-blue-800">
+                                                    <i class="fas fa-info-circle mr-1"></i>
+                                                    Notice
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-sm text-gray-600">
+                                        <p>We'll be performing scheduled maintenance on November 20th from 2AM to 5AM EST. During this time, the VVV platform will be unavailable. We apologize for any inconvenience and appreciate your understanding as we work to improve our services.</p>
+                                    </div>
+                                    <div class="mt-3 flex flex-wrap items-center text-xs text-gray-500 gap-x-3 gap-y-1">
+                                        <span class="flex items-center">
+                                            <i class="fas fa-clock mr-1"></i>
+                                            Posted 5 days ago by VVV Team
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            276 views
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-comment mr-1"></i>
+                                            5 comments
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-share-alt mr-1"></i>
+                                            Share
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <button class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 transition">
+                                        View Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Announcement Item - Success Story -->
+                        <div class="announcement-card px-6 py-5 hover:bg-gray-50 platform-etsy">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 pt-1 mr-3 flex flex-col items-center">
+                                    <div class="custom-checkbox" onclick="event.stopPropagation(); toggleCheckbox(this)"></div>
+                                    <div class="mt-2 h-10 w-10 rounded-full bg-pink-100 flex items-center justify-center text-pink-600">
+                                        <i class="fas fa-trophy"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-base font-bold text-gray-900 truncate">Seller Success Story: How Jane Increased Sales by 300%</p>
+                                            <div class="mt-1 flex flex-wrap items-center gap-2">
+                                                <span class="tag bg-pink-100 text-pink-800">
+                                                    <i class="fas fa-trophy mr-1"></i>
+                                                    Success Story
+                                                </span>
+                                                <span class="tag bg-premium/10 text-premium">
+                                                    <i class="fas fa-crown mr-1"></i>
+                                                    Premium Only
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-sm text-gray-600">
+                                        <p>Read our exclusive interview with Jane Doe, who used VVV's advanced analytics and automation tools to grow her Etsy store from $5k/month to over $20k/month in just 6 months. Learn the strategies she implemented and how you can apply them to your business.</p>
+                                    </div>
+                                    <div class="mt-3 flex flex-wrap items-center text-xs text-gray-500 gap-x-3 gap-y-1">
+                                        <span class="flex items-center">
+                                            <i class="fas fa-clock mr-1"></i>
+                                            Posted 1 week ago by VVV Team
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            842 views
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-comment mr-1"></i>
+                                            47 comments
+                                        </span>
+                                        <span class="flex items-center">
+                                            <i class="fas fa-share-alt mr-1"></i>
+                                            Share
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <button class="px-3 py-1 bg-premium text-white text-sm rounded-lg hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition">
+                                        Read Story
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="bg-gray-50 px-6 py-4 flex items-center justify-between border-t border-gray-200">
+                        <div class="flex-1 flex justify-between sm:hidden">
+                            <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                Previous
+                            </a>
+                            <a href="#" class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                Next
+                            </a>
+                        </div>
+                        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                            <div>
+                                <p class="text-sm text-gray-700">
+                                    Showing
+                                    <span class="font-medium">1</span>
+                                    to
+                                    <span class="font-medium">5</span>
+                                    of
+                                    <span class="font-medium">24</span>
+                                    results
+                                </p>
+                            </div>
+                            <div>
+                                <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+                                    <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                        <span class="sr-only">Previous</span>
+                                        <i class="fas fa-chevron-left"></i>
+                                    </a>
+                                    <a href="#" aria-current="page" class="z-10 bg-primary border-primary text-white relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                        1
+                                    </a>
+                                    <a href="#" class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                        2
+                                    </a>
+                                    <a href="#" class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                        3
+                                    </a>
+                                    <span class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700">
+                                        ...
+                                    </span>
+                                    <a href="#" class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                        8
+                                    </a>
+                                    <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                        <span class="sr-only">Next</span>
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Action Button -->
+        <div class="fab bg-primary text-white hover:bg-primary-dark cursor-pointer" id="fab-button">
+            <i class="fas fa-plus text-xl"></i>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="md:flex md:items-center md:justify-between">
+                    <div class="flex justify-center md:order-2 space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-gray-500">
+                            <span class="sr-only">Facebook</span>
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gray-500">
+                            <span class="sr-only">Instagram</span>
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gray-500">
+                            <span class="sr-only">Twitter</span>
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gray-500">
+                            <span class="sr-only">GitHub</span>
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gray-500">
+                            <span class="sr-only">YouTube</span>
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <div class="mt-8 md:mt-0 md:order-1">
+                        <p class="text-center text-base text-gray-400">
+                            &copy; 2023 VVV Premium. All rights reserved.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close important banner
+        document.getElementById('close-banner').addEventListener('click', function() {
+            const banner = document.getElementById('important-banner');
+            banner.style.display = 'none';
+        });
+
+        // Toggle checkbox
+        function toggleCheckbox(element) {
+            element.classList.toggle('checked');
+        }
+
+        // Create announcement button
+        document.getElementById('create-announcement').addEventListener('click', function() {
+            alert('Create announcement functionality would go here');
+        });
+
+        // FAB button
+        document.getElementById('fab-button').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Mark all as read
+        function markAllAsRead() {
+            const unreadCards = document.querySelectorAll('.announcement-card.unread');
+            unreadCards.forEach(card => {
+                card.classList.remove('unread');
+            });
+            alert('All announcements marked as read');
+        }
+
+        // Archive all
+        function archiveAll() {
+            if (confirm('Are you sure you want to archive all announcements?')) {
+                alert('All announcements archived');
+            }
+        }
+    </script>
+</body>
+</html>

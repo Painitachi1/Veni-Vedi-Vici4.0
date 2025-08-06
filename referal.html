@@ -1,0 +1,674 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invite Friends | Premium E-Commerce Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+        }
+        .referral-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .copy-btn:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+        .reward-card {
+            transition: all 0.3s ease;
+        }
+        .reward-card:hover {
+            transform: scale(1.03);
+        }
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #a777e3, #6e8efb);
+            transition: width 1s ease-in-out;
+        }
+        .floating-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .tier-unlocked {
+            box-shadow: 0 0 0 3px rgba(167, 119, 227, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Universal Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-800 text-white z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <div class="logo">
+                <a href="store.html" class="flex items-center">
+                    <i class="fas fa-crown text-yellow-400 text-xl mr-2"></i>
+                    <span class="ml-2 font-bold text-xl">VVV Platform</span>
+                </a>
+            </div>
+            <ul class="hidden md:flex space-x-6">
+                <li><a href='store.html' class="nav-link hover:text-yellow-300 transition">Store</a></li>
+                <li><a href='dashboard.html' class="nav-link hover:text-yellow-300 transition">Dashboard</a></li>
+                <li><a href='walletrechargepage.html' class="nav-link hover:text-yellow-300 transition">Wallet</a></li>
+                <li><a href='wishlist.html' class="nav-link hover:text-yellow-300 transition">Wishlist</a></li>
+                <li><a href='accountsettings.html' class="nav-link hover:text-yellow-300 transition">Account</a></li>
+            </ul>
+            <div class="user-actions flex items-center space-x-4">
+                <a href="checkout.html" class="relative">
+                    <i class="fas fa-shopping-cart text-xl hover:text-yellow-300 transition"></i>
+                    <span class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                </a>
+               <a href="/logout" class="btn btn-logout" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-full font-medium transition transform hover:scale-105 shadow-md">
+                    Logout
+                </a>
+                <button class="md:hidden text-xl" id="mobileMenuButton">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-gray-700 w-full" id="mobileMenu">
+            <ul class="px-4 py-2 space-y-3">
+                <li><a href='Store.html' class="block py-2 hover:text-yellow-300 transition">Store</a></li>
+                <li><a href='Dashboard.html' class="block py-2 hover:text-yellow-300 transition">Dashboard</a></li>
+                <li><a href='walletrechargepage.html' class="block py-2 hover:text-yellow-300 transition">Wallet</a></li>
+                <li><a href='Order.html' class="block py-2 hover:text-yellow-300 transition">Orders</a></li>
+                <li><a href='accountsettings.html' class="block py-2 hover:text-yellow-300 transition">Account</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg pt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="floating-icon">
+                        <i class="fas fa-gift text-4xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl md:text-4xl font-bold">Referral Program</h1>
+                        <p class="text-purple-100">Earn rewards by inviting friends</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative group">
+                        <i class="fas fa-bell text-2xl cursor-pointer hover:text-yellow-300 transition"></i>
+                        <span class="absolute top-0 right-0 h-3 w-3 rounded-full bg-red-500 animate-pulse"></span>
+                        <div class="absolute right-0 mt-2 w-72 bg-white text-gray-800 rounded-lg shadow-xl p-4 hidden group-hover:block z-50">
+                            <h4 class="font-bold mb-2">Notifications</h4>
+                            <div class="text-sm space-y-2">
+                                <p class="border-b pb-2">You earned $25 from John's purchase</p>
+                                <p class="border-b pb-2">Sarah joined using your referral</p>
+                                <p>New reward unlocked: Bronze Tier</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-10 w-10 rounded-full bg-white flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-yellow-300 transition">
+                        <i class="fas fa-user text-purple-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 mt-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Page Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-800 mb-4">Invite Friends & Earn Rewards</h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Share your unique referral link and earn exclusive benefits when your friends join our premium e-commerce platform.
+                </p>
+                <div class="mt-6">
+                    <div class="inline-block bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-sm font-medium">
+                        <i class="fas fa-bolt mr-2"></i>Limited Time: Earn double rewards this month!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition">
+                    <div class="text-purple-600 mb-3">
+                        <i class="fas fa-users text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">12</h3>
+                    <p class="text-gray-600">Friends Invited</p>
+                    <div class="mt-3">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">8 more to next reward</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition">
+                    <div class="text-green-500 mb-3">
+                        <i class="fas fa-coins text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">$240</h3>
+                    <p class="text-gray-600">Total Earnings</p>
+                    <div class="mt-3">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 48%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">$260 to next milestone</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition">
+                    <div class="text-blue-500 mb-3">
+                        <i class="fas fa-gift text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">3</h3>
+                    <p class="text-gray-600">Rewards Unlocked</p>
+                    <div class="mt-3">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">2 more rewards available</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral Link Section -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-12 transform hover:scale-[1.005] transition duration-300">
+                <div class="gradient-bg px-6 py-4 flex items-center">
+                    <i class="fas fa-link text-white mr-3 text-xl"></i>
+                    <h2 class="text-xl font-semibold text-white">Your Unique Referral Link</h2>
+                </div>
+                <div class="p-6">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-grow relative">
+                            <input 
+                                type="text"
+                                id="referralLink"
+                                value="https://ecommercesuite.com/ref/yourusername123"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                                readonly
+                            >
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none md:hidden">
+                                <span class="text-gray-500">Tap to copy</span>
+                            </div>
+                        </div>
+                        <button 
+                            id="copyButton"
+                            class="copy-btn px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition relative flex items-center justify-center"
+                        >
+                            <i class="fas fa-copy mr-2"></i>
+                            <span>Copy Link</span>
+                            <span class="tooltip absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-sm px-3 py-1 rounded opacity-0 invisible transition">
+                                Copied!
+                            </span>
+                        </button>
+                    </div>
+                    <p class="text-gray-500 mt-3 text-sm">
+                        Share this link with friends and earn 15% of their first payment plus unlock exclusive rewards.
+                    </p>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">How It Works</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="referral-card bg-white p-6 rounded-xl shadow-md transition duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-purple-100 text-purple-600 h-10 w-10 rounded-full flex items-center justify-center mr-4">
+                                <span class="font-bold">1</span>
+                            </div>
+                            <h3 class="text-lg font-semibold">Share Your Link</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            Send your unique referral link to friends via email, social media, or messaging apps.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex space-x-2">
+                                <span class="bg-purple-100 text-purple-600 px-2 py-1 rounded-full text-xs">+5 points</span>
+                                <span class="bg-blue-100 text-blue-600 px-2 py-1 rounded-full text-xs">Social Share</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="referral-card bg-white p-6 rounded-xl shadow-md transition duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-purple-100 text-purple-600 h-10 w-10 rounded-full flex items-center justify-center mr-4">
+                                <span class="font-bold">2</span>
+                            </div>
+                            <h3 class="text-lg font-semibold">They Sign Up</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            Your friends sign up using your link and make their first purchase on any connected platform.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex space-x-2">
+                                <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs">+15% commission</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="referral-card bg-white p-6 rounded-xl shadow-md transition duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-purple-100 text-purple-600 h-10 w-10 rounded-full flex items-center justify-center mr-4">
+                                <span class="font-bold">3</span>
+                            </div>
+                            <h3 class="text-lg font-semibold">You Earn Rewards</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            You receive commission and unlock rewards when they become active users.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex space-x-2">
+                                <span class="bg-yellow-100 text-yellow-600 px-2 py-1 rounded-full text-xs">Exclusive rewards</span>
+                                <span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs">Bonus cash</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Share Options Section -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-12 transform hover:scale-[1.005] transition duration-300">
+                <div class="gradient-bg px-6 py-4 flex items-center">
+                    <i class="fas fa-share-alt text-white mr-3 text-xl"></i>
+                    <h2 class="text-xl font-semibold text-white">Share Via Social Media</h2>
+                </div>
+                <div class="p-6">
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button class="social-icon bg-blue-600 text-white p-4 rounded-full w-14 h-14 flex items-center justify-center hover:bg-blue-700 shadow-md">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </button>
+                        <button class="social-icon bg-blue-400 text-white p-4 rounded-full w-14 h-14 flex items-center justify-center hover:bg-blue-500 shadow-md">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </button>
+                        <button class="social-icon bg-pink-600 text-white p-4 rounded-full w-14 h-14 flex items-center justify-center hover:bg-pink-700 shadow-md">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </button>
+                        <button class="social-icon bg-green-500 text-white p-4 rounded-full w-14 h-14 flex items-center justify-center hover:bg-green-600 shadow-md">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </button>
+                        <button class="social-icon bg-gray-800 text-white p-4 rounded-full w-14 h-14 flex items-center justify-center hover:bg-gray-900 shadow-md">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </button>
+                        <button class="social-icon bg-red-500 text-white p-4 rounded-full w-14 h-14 flex items-center justify-center hover:bg-red-600 shadow-md">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </button>
+                        <button class="social-icon bg-purple-600 text-white p-4 rounded-full w-14 h-14 flex items-center justify-center hover:bg-purple-700 shadow-md">
+                            <i class="fas fa-sms text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-lg font-semibold text-center mb-3">Or share via email</h3>
+                        <div class="max-w-md mx-auto">
+                            <form class="space-y-4">
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                    <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500" placeholder="friend@example.com">
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Personal Message</label>
+                                    <textarea id="message" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500" placeholder="Hey! Join me on this awesome platform..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-lg transition">
+                                    Send Invitation
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Tier Section -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Your Referral Rewards</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="reward-card bg-white rounded-xl shadow-md p-6 text-center border-2 border-purple-200 tier-unlocked">
+                        <div class="bg-purple-100 text-purple-600 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-medal text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Bronze Tier</h3>
+                        <p class="text-gray-600 text-sm mb-3">5 successful referrals</p>
+                        <div class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full inline-block mb-3">
+                            Completed
+                        </div>
+                        <ul class="text-left text-sm text-gray-600 space-y-1 mt-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                $10 bonus
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                Early access to sales
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                Bronze badge
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="reward-card bg-white rounded-xl shadow-md p-6 text-center border-2 border-purple-200">
+                        <div class="bg-purple-100 text-purple-600 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-award text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Silver Tier</h3>
+                        <p class="text-gray-600 text-sm mb-3">15 successful referrals</p>
+                        <div class="flex items-center justify-center mb-3">
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-purple-600 h-2.5 rounded-full" style="width: 53%"></div>
+                            </div>
+                            <span class="ml-2 text-xs text-gray-500">8/15</span>
+                        </div>
+                        <ul class="text-left text-sm text-gray-600 space-y-1 mt-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                $25 bonus
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                Free shipping
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                Silver badge
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="reward-card bg-white rounded-xl shadow-md p-6 text-center border-2 border-gray-200">
+                        <div class="bg-gray-100 text-gray-400 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-trophy text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Gold Tier</h3>
+                        <p class="text-gray-600 text-sm mb-3">30 successful referrals</p>
+                        <div class="flex items-center justify-center mb-3">
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-purple-600 h-2.5 rounded-full" style="width: 40%"></div>
+                            </div>
+                            <span class="ml-2 text-xs text-gray-500">12/30</span>
+                        </div>
+                        <ul class="text-left text-sm text-gray-600 space-y-1 mt-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-gray-300 mr-2"></i>
+                                $50 bonus
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-gray-300 mr-2"></i>
+                                VIP support
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-gray-300 mr-2"></i>
+                                Gold badge
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="reward-card bg-white rounded-xl shadow-md p-6 text-center border-2 border-gray-200">
+                        <div class="bg-gray-100 text-gray-400 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-crown text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Platinum Tier</h3>
+                        <p class="text-gray-600 text-sm mb-3">50 successful referrals</p>
+                        <div class="flex items-center justify-center mb-3">
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-purple-600 h-2.5 rounded-full" style="width: 24%"></div>
+                            </div>
+                            <span class="ml-2 text-xs text-gray-500">12/50</span>
+                        </div>
+                        <ul class="text-left text-sm text-gray-600 space-y-1 mt-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-gray-300 mr-2"></i>
+                                $100 bonus
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-gray-300 mr-2"></i>
+                                Exclusive events
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-gray-300 mr-2"></i>
+                                Platinum badge
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Section -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-12">
+                <div class="gradient-bg px-6 py-4 flex items-center">
+                    <i class="fas fa-history text-white mr-3 text-xl"></i>
+                    <h2 class="text-xl font-semibold text-white">Recent Referral Activity</h2>
+                </div>
+                <div class="p-6">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Friend</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Earnings</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                                <i class="fas fa-user text-purple-600"></i>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Sarah Johnson</div>
+                                                <div class="text-sm text-gray-500">sarah@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2 days ago</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                            Active
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$25.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                                <i class="fas fa-user text-purple-600"></i>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Michael Chen</div>
+                                                <div class="text-sm text-gray-500">michael@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 week ago</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                            Pending
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$0.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                                <i class="fas fa-user text-purple-600"></i>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Emma Wilson</div>
+                                                <div class="text-sm text-gray-500">emma@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2 weeks ago</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                            Active
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$35.50</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <a href="view.html" class="text-purple-600 hover:text-purple-800 text-sm font-medium">
+                            View all referral activity <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        <i class="fas fa-crown text-yellow-400 mr-2"></i> VVV Platform
+                    </h3>
+                    <p class="text-gray-400">Your exclusive gateway to the world's best shopping experiences.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="store.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="wishlist.html" class="text-gray-400 hover:text-white transition">Wishlist</a></li>
+                        <li><a href="search.html" class="text-gray-400 hover:text-white transition">Categories</a></li>
+                        <li><a href="accountsettings.html" class="text-gray-400 hover:text-white transition">My Account</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href='faq.html' class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href='contactus.html' class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="termsandcondition.html" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates and offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-3 py-2 text-gray-800 rounded-l focus:outline-none w-full">
+                        <button class="bg-yellow-500 text-white px-4 rounded-r hover:bg-yellow-600 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">We'll never share your email with anyone else.</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 VVV Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyButton = document.getElementById('copyButton');
+            const referralLink = document.getElementById('referralLink');
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            // Copy referral link functionality
+            copyButton.addEventListener('click', function() {
+                // Select the text field
+                referralLink.select();
+                referralLink.setSelectionRange(0, 99999); // For mobile devices
+                
+                // Copy the text inside the text field
+                navigator.clipboard.writeText(referralLink.value);
+                
+                // Show tooltip
+                const tooltip = document.querySelector('.tooltip');
+                tooltip.classList.remove('opacity-0', 'invisible');
+                tooltip.classList.add('opacity-100', 'visible');
+                
+                // Hide tooltip after 2 seconds
+                setTimeout(() => {
+                    tooltip.classList.remove('opacity-100', 'visible');
+                    tooltip.classList.add('opacity-0', 'invisible');
+                }, 2000);
+            });
+            
+            // Mobile tap to copy functionality
+            referralLink.addEventListener('click', function() {
+                if (window.innerWidth < 768) {
+                    this.select();
+                    navigator.clipboard.writeText(this.value);
+                    
+                    // Show mobile notification
+                    alert('Referral link copied to clipboard!');
+                }
+            });
+            
+            // Mobile menu toggle
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Animate progress bars on scroll into view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progressFill = entry.target.querySelector('.progress-fill');
+                        if (progressFill) {
+                            const width = progressFill.style.width;
+                            progressFill.style.width = '0';
+                            setTimeout(() => {
+                                progressFill.style.width = width;
+                            }, 100);
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.progress-bar').forEach(bar => {
+                observer.observe(bar.parentElement);
+            });
+        });
+    </script>
+</body>
+</html>

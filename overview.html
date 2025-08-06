@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV Premium - The Ultimate E-Commerce Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .logo-glow {
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.7);
+            animation: pulse 3s infinite;
+        }
+        
+        .metallic-gradient {
+            background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 50%, #3a7bd5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(58, 123, 213, 0.5);
+        }
+        
+        .luxury-pink-bg {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+        }
+        
+        .metallic-blue-bg {
+            background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #3a7bd5;
+            color: white;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+            50% { box-shadow: 0 0 30px rgba(0, 150, 255, 0.9); }
+            100% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #3a7bd5;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .cart-badge {
+            font-size: 0.6rem;
+            top: -0.5rem;
+            right: -0.5rem;
+        }
+        
+        .premium-badge {
+            background: linear-gradient(135deg, #f5d020 0%, #f53803 100%);
+            box-shadow: 0 4px 15px rgba(245, 56, 3, 0.3);
+        }
+        
+        .vip-icon {
+            color: #f5d020;
+            text-shadow: 0 0 10px rgba(245, 208, 32, 0.7);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%),
+                          url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .brand-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .brand-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .priority-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, rgba(58, 123, 213, 0.1) 0%, rgba(0, 210, 255, 0.1) 100%);
+            border: 1px solid rgba(58, 123, 213, 0.3);
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid #3a7bd5;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(58, 123, 213, 0.7);
+        }
+        
+        .platform-showcase {
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 100%),
+                         url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Video Hero Overlay */
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.9) 100%);
+        }
+        
+        /* Glassy Navbar */
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(0,0,0,0.6);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 9999px;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        
+        /* Swiper Slide */
+        .swiper-slide {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .swiper-slide:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Video Hero Section */
+        .video-hero {
+            height: 100vh;
+            min-height: 600px;
+        }
+        
+        /* Dark Gradient Background */
+        .dark-gradient {
+            background: linear-gradient(to bottom, #0a0a0a, #111);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Premium Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 nav-blur px-6 py-4 flex justify-between items-center border-b border-gray-800">
+        <div class="flex items-center space-x-4">
+            <div class="flex flex-col">
+                <h1 class="text-3xl font-bold metallic-gradient hover:scale-105 transition-transform"><a href="welcomepage.html">VVV</h1>
+                <span class="text-xs uppercase tracking-wider text-gray-300">VENI VIDI VICI</span>
+            </div>
+            <span class="text-xs premium-badge px-2 py-1 rounded-full">PREMIUM</span>
+        </div>
+        
+        <!-- Center Navigation -->
+        <nav class="hidden md:flex space-x-8 text-sm font-medium">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="index.html" class="nav-link">Stores</a>
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="index.html" class="nav-link">Hubs</a>
+            <a href="index.html" class="nav-link">VVV'S  SHOP</a>
+        </nav>
+        
+        <!-- Right Buttons -->
+        <div class="flex items-center space-x-6">
+            <div class="relative">
+                <a href="index.html" class="text-white relative">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="cart-badge absolute bg-red-500 text-white rounded-full px-2 py-1">0</span>
+                </a>
+            </div>
+            <div class="relative group">
+                <button class="luxury-pink-bg px-6 py-2 rounded-full font-medium hover:opacity-90 transition hover:scale-105 flex items-center space-x-2">
+                    <span>VIP</span>
+                    <i class="fas fa-crown vip-icon"></i>
+                </button>
+                <div class="absolute right-0 mt-2 w-64 bg-gray-900/90 backdrop-blur-sm rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-gray-800">
+                    <div class="p-2">
+                        <a href="index.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                            <i class="fas fa-star text-sm vip-icon"></i>
+                            <span>VIP Dashboard</span>
+                        </a>
+                        <a href="index.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                            <i class="fas fa-gem text-sm vip-icon"></i>
+                            <span>Exclusive Benefits</span>
+                        </a>
+                        <a href="index.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                            <i class="fas fa-user-tie text-sm"></i>
+                            <span>Personal Shopper</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center cursor-pointer hover:bg-gray-700 transition hover:scale-105">
+                <i class="fas fa-user text-gray-300"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="md:hidden bg-gray-900/90 backdrop-blur-sm py-2 px-4 fixed top-16 w-full z-40">
+        <div class="flex justify-between items-center">
+            <button id="mobile-menu-button" class="text-white focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div class="flex space-x-4">
+                <a href="index.html" class="metallic-blue-bg px-4 py-2 rounded-full text-sm">Login/Signup</a>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden mt-2 space-y-2">
+            <a href="index.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Home</a>
+            <a href="index.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Stores</a>
+            <a href="index.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Dashboard</a>
+            <a href="index.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Hubs</a>
+            <a href="index.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Conqueror's Club</a>
+        </div>
+    </div>
+
+    <!-- Video Hero Section -->
+    <section class="relative video-hero flex items-center justify-center text-center overflow-hidden">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline class="absolute w-full h-full object-cover">
+            <source src="https://cdn.coverr.co/videos/coverr-luxury-clothing-store-3849/1080p.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-3xl px-4" data-aos="fade-up">
+            <div class="flex items-center justify-center mb-6">
+                <span class="premium-badge px-3 py-1 rounded-full text-xs font-bold mr-3">PREMIUM</span>
+                <span class="priority-badge bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-bold flex items-center">
+                    <i class="fas fa-bolt text-xs mr-1"></i>
+                    GLOBAL E-COMMERCE PLATFORM
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold metallic-gradient mb-6">Your Vision, Our Mission</h1>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl">
+                A revolutionary all-in-one platform where luxury meets convenience. Shop from the world's finest brands with exclusive benefits.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="welcomepage.html"platform-features" class="metallic-blue-bg hover:opacity-90 text-white px-8 py-3 rounded-lg font-medium">
+                    Explore Platform
+                </a>
+                <a href="index.html" class="border border-white/30 hover:bg-white/10 px-8 py-3 rounded-lg font-medium">
+                    Our Brands
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Stats -->
+    <section class="py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <!-- Stat 1 -->
+                <div class="stats-card p-6 rounded-xl text-center" data-aos="fade-up">
+                    <div class="text-4xl font-bold mb-2 metallic-gradient">500+</div>
+                    <div class="text-gray-400">Premium Brands</div>
+                </div>
+                
+                <!-- Stat 2 -->
+                <div class="stats-card p-6 rounded-xl text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl font-bold mb-2 metallic-gradient">2M+</div>
+                    <div class="text-gray-400">Satisfied Customers</div>
+                </div>
+                
+                <!-- Stat 3 -->
+                <div class="stats-card p-6 rounded-xl text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl font-bold mb-2 metallic-gradient">24/7</div>
+                    <div class="text-gray-400">VIP Support</div>
+                </div>
+                
+                <!-- Stat 4 -->
+                <div class="stats-card p-6 rounded-xl text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl font-bold mb-2 metallic-gradient">100+</div>
+                    <div class="text-gray-400">Countries Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Slider Section -->
+    <section class="py-16 bg-black relative">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold metallic-gradient mb-8" data-aos="fade-up">
+                Featured Luxury Products
+            </h2>
+
+            <!-- Swiper Container -->
+            <div class="swiper luxurySwiper" data-aos="zoom-in">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide rounded-xl p-6 hover-scale">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Luxury Watch" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="font-semibold text-lg">Rolex Submariner</h3>
+                        <p class="text-gray-400 text-sm">Timeless luxury design.</p>
+                        <div class="mt-4">
+                            <span class="text-yellow-400 font-bold">$12,500</span>
+                            <button class="ml-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-sm">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide rounded-xl p-6 hover-scale">
+                        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="Macbook Pro" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="font-semibold text-lg">Macbook Pro 2025</h3>
+                        <p class="text-gray-400 text-sm">Power meets elegance.</p>
+                        <div class="mt-4">
+                            <span class="text-yellow-400 font-bold">$3,299</span>
+                            <button class="ml-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-sm">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide rounded-xl p-6 hover-scale">
+                        <img src="https://images.unsplash.com/photo-1580910051074-7d01602b56c6" alt="Samsung Galaxy" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="font-semibold text-lg">Samsung Galaxy Ultra</h3>
+                        <p class="text-gray-400 text-sm">Next-level innovation.</p>
+                        <div class="mt-4">
+                            <span class="text-yellow-400 font-bold">$1,599</span>
+                            <button class="ml-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-sm">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide rounded-xl p-6 hover-scale">
+                        <img src="https://images.unsplash.com/photo-1511389026070-a14ae610a1ae" alt="Gucci Bag" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="font-semibold text-lg">Gucci Exclusive</h3>
+                        <p class="text-gray-400 text-sm">Luxury fashion item.</p>
+                        <div class="mt-4">
+                            <span class="text-yellow-400 font-bold">$2,850</span>
+                            <button class="ml-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5 -->
+                    <div class="swiper-slide rounded-xl p-6 hover-scale">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772" alt="Nike Shoes" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="font-semibold text-lg">Nike Air Limited</h3>
+                        <p class="text-gray-400 text-sm">Exclusive edition.</p>
+                        <div class="mt-4">
+                            <span class="text-yellow-400 font-bold">$1,200</span>
+                            <button class="ml-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Swiper Navigation -->
+                <div class="swiper-pagination mt-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Showcase -->
+    <section id="platform-features" class="platform-showcase py-32 parallax-section">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 glow-text" data-aos="fade-up">The VVV Difference</h2>
+                <p class="text-xl text-gray-300 mb-12" data-aos="fade-up" data-aos-delay="100">
+                    Our platform revolutionizes e-commerce by combining luxury shopping with cutting-edge technology and exclusive benefits.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Feature 1 -->
+                <div class="feature-card p-8 rounded-xl hover-scale" data-aos="fade-up">
+                    <div class="w-16 h-16 metallic-blue-bg rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-globe text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">Global Marketplace</h3>
+                    <p class="text-gray-400 text-center">
+                        Access to international luxury brands all in one place with seamless cross-border shopping experience.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card p-8 rounded-xl hover-scale" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 luxury-pink-bg rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-crown text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">VIP Membership</h3>
+                    <p class="text-gray-400 text-center">
+                        Exclusive access to limited editions, private sales, and personal shopping services.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card p-8 rounded-xl hover-scale" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-robot text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">AI Personalization</h3>
+                    <p class="text-gray-400 text-center">
+                        Our AI learns your preferences to curate products you'll love before you even know you want them.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card p-8 rounded-xl hover-scale" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-red-500 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-shield-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">Secure Payments</h3>
+                    <p class="text-gray-400 text-center">
+                        Military-grade encryption with multiple payment options including cryptocurrency.
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card p-8 rounded-xl hover-scale" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-shipping-fast text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">Express Global Shipping</h3>
+                    <p class="text-gray-400 text-center">
+                        Guaranteed 48-hour delivery to most global destinations with white-glove service.
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card p-8 rounded-xl hover-scale" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-hands-helping text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">Concierge Service</h3>
+                    <p class="text-gray-400 text-center">
+                        Dedicated personal shoppers and 24/7 support for all your luxury needs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About VVV Section -->
+    <section class="py-20 bg-[#0d0d0d] text-white">
+        <div class="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-10">
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772" 
+                 class="w-full md:w-1/2 rounded-2xl shadow-xl hover-scale" 
+                 alt="About VVV" 
+                 data-aos="fade-right" />
+            <div class="md:w-1/2" data-aos="fade-left">
+                <h2 class="text-3xl font-bold mb-4 metallic-gradient">About VVV</h2>
+                <p class="text-gray-400 leading-relaxed mb-4">
+                    VVV is more than just a marketplace — it's a lifestyle. We bring exclusive, top-tier products to select communities across Africa, Latin America, and beyond. We're driven by access, prestige, and power — and so are you.
+                </p>
+                <p class="text-gray-500">
+                    From limited-edition gadgets to designer drops, VVV is where the elite shop. No delivery. No clutter. Only local hub pickups — smart, fast, and secure.
+                </p>
+                <div class="mt-8">
+                    <a href="index.html" class="metallic-blue-bg hover:opacity-90 text-white px-8 py-3 rounded-lg font-medium inline-block">
+                        Learn More About Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Showcase -->
+    <section id="brands" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Premium Brand Partners</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    VVV collaborates with the most prestigious brands across fashion, technology, and lifestyle.
+                </p>
+            </div>
+            
+            <!-- Luxury Fashion Brands -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold mb-8 text-center metallic-gradient" data-aos="fade-up">Luxury Fashion</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <!-- Brand 1 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Gucci_Logo.svg/2560px-Gucci_Logo.svg.png" alt="Gucci" class="h-12 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 2 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Louis_Vuitton_logo_and_wordmark.svg/2560px-Louis_Vuitton_logo_and_wordmark.svg.png" alt="Louis Vuitton" class="h-10 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 3 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Chanel_logo.svg/2560px-Chanel_logo.svg.png" alt="Chanel" class="h-12 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 4 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Prada-Logo.svg/1200px-Prada-Logo.svg.png" alt="Prada" class="h-10 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 5 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Hermes_logo.svg/2560px-Hermes_logo.svg.png" alt="Hermès" class="h-10 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 6 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="500">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Balenciaga_logo.svg/2560px-Balenciaga_logo.svg.png" alt="Balenciaga" class="h-8 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Technology Brands -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold mb-8 text-center metallic-gradient" data-aos="fade-up">Cutting-Edge Technology</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <!-- Brand 1 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/505px-Apple_logo_black.svg.png" alt="Apple" class="h-10 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 2 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Samsung_Logo.svg/2560px-Samsung_Logo.svg.png" alt="Samsung" class="h-8 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 3 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Sony_logo_2020.svg/2560px-Sony_logo_2020.svg.png" alt="Sony" class="h-10 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 4 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/HP_logo_2012.svg/2560px-HP_logo_2012.svg.png" alt="HP" class="h-8 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 5 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dyson_logo.svg/2560px-Dyson_logo.svg.png" alt="Dyson" class="h-8 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 6 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="500">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Bose_logo.svg/2560px-Bose_logo.svg.png" alt="Bose" class="h-8 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lifestyle Brands -->
+            <div>
+                <h3 class="text-2xl font-bold mb-8 text-center metallic-gradient" data-aos="fade-up">Premium Lifestyle</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <!-- Brand 1 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Rolex_logo.svg/2560px-Rolex_logo.svg.png" alt="Rolex" class="h-10 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 2 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TAG_Heuer_Logo.svg/2560px-TAG_Heuer_Logo.svg.png" alt="TAG Heuer" class="h-8 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 3 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Montblanc_logo.svg/2560px-Montblanc_logo.svg.png" alt="Montblanc" class="h-8 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 4 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rimowa_logo.svg/2560px-Rimowa_logo.svg.png" alt="Rimowa" class="h-8 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 5 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Leica_Camera_logo.svg/2560px-Leica_Camera_logo.svg.png" alt="Leica" class="h-10 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                    
+                    <!-- Brand 6 -->
+                    <div class="brand-card p-6 rounded-lg flex items-center justify-center hover-scale" data-aos="fade-up" data-aos-delay="500">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Nespresso_logo.svg/2560px-Nespresso_logo.svg.png" alt="Nespresso" class="h-8 object-contain opacity-80 hover:opacity-100 transition">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Demo -->
+    <section class="py-32 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6" data-aos="fade-right">Experience the VVV Platform</h2>
+                    <p class="text-xl text-gray-400 mb-8" data-aos="fade-right" data-aos-delay="100">
+                        Our intuitive interface makes luxury shopping effortless while providing powerful tools for serious collectors and fashion enthusiasts.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start" data-aos="fade-right" data-aos-delay="200">
+                            <div class="w-10 h-10 metallic-blue-bg rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-search text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Advanced Discovery</h3>
+                                <p class="text-gray-400">
+                                    AI-powered search that understands style preferences and suggests perfect matches.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start" data-aos="fade-right" data-aos-delay="300">
+                            <div class="w-10 h-10 luxury-pink-bg rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-vector-square text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Virtual Try-On</h3>
+                                <p class="text-gray-400">
+                                    Augmented reality to visualize products in your space or on your body before purchasing.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start" data-aos="fade-right" data-aos-delay="400">
+                            <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-chart-line text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Investment Tracking</h3>
+                                <p class="text-gray-400">
+                                    Monitor the value of your luxury purchases with our proprietary valuation algorithms.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 relative" data-aos="fade-left">
+                    <div class="relative floating-animation">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                              alt="VVV Platform" class="rounded-xl shadow-2xl w-full">
+                        <div class="absolute -bottom-6 -right-6 w-64 h-64 bg-gradient-to-r from-blue-500 to-teal-500 rounded-xl -z-10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Mission Section -->
+    <section class="py-28 text-center bg-fixed bg-cover bg-center parallax-section"
+      style="background-image: url('https://images.unsplash.com/photo-1606761568499-6dc0eaf7c53c');" >
+      <div class="bg-black/60 py-20 px-6 backdrop-blur-sm">
+        <h2 class="text-4xl font-bold text-white mb-4" data-aos="zoom-in">Our Mission</h2>
+        <p class="text-gray-300 text-lg max-w-3xl mx-auto" data-aos="fade-up">
+          To redefine access in underserved markets — one exclusive product at a time. VVV is built for dreamers, achievers, and conquerors.
+        </p>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">What Our VIP Members Say</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Hear from our elite customers about their VVV experience.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card p-8 rounded-lg hover-scale" data-aos="fade-up">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                            <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                                  alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-bold">James Wilson</h3>
+                            <p class="text-sm text-gray-400">Tech Entrepreneur</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "VVV has transformed how I shop for luxury goods. The personal shopper service saved me dozens of hours last quarter alone."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card p-8 rounded-lg hover-scale" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80"
+                                  alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Sophia Chen</h3>
+                            <p class="text-sm text-gray-400">Fashion Influencer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "The exclusive access to limited edition pieces makes VVV indispensable for my work. I've discovered brands I never knew existed."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card p-8 rounded-lg hover-scale" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80"
+                                  alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-bold">David Müller</h3>
+                            <p class="text-sm text-gray-400">Art Collector</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "The authentication guarantee gives me peace of mind when purchasing high-value items. The shipping is faster than any other platform."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Newsletter CTA -->
+    <section class="py-20 bg-gradient-to-r from-[#0d0d0d] via-[#1a1a1a] to-[#0d0d0d] text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold metallic-gradient mb-4" data-aos="fade-down">Join the Best eCommerce </h2>
+            <p class="text-gray-400 mb-8 max-w-xl mx-auto" data-aos="fade-up">
+                Get first access to new store tiers, World Best products, and exclusive deals. Power moves only.
+            </p>
+            <form class="max-w-md mx-auto flex flex-col md:flex-row items-center gap-4" data-aos="fade-up" data-aos-delay="100">
+                <input type="email" placeholder="Your email" class="w-full px-5 py-3 rounded-xl bg-[#1a1a1a] border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <button class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-xl font-semibold transition">
+                    Join Now
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-32 bg-gradient-to-r from-blue-900/50 to-purple-900/50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6" data-aos="fade-down">Ready to Experience Premium E-Commerce?</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto" data-aos="fade-up">
+                Join thousands of discerning shoppers who trust VVV for their luxury purchases.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6" data-aos="fade-up" data-aos-delay="100">
+                <a href="index.html" class="metallic-blue-bg hover:opacity-90 text-white px-8 py-4 rounded-lg font-bold text-lg">
+                    Start Shopping Now
+                </a>
+                <a href="index.html" class="border-2 border-white/30 hover:bg-white/10 px-8 py-4 rounded-lg font-bold text-lg">
+                    Explore VIP Benefits
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 border-t border-gray-800">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+          <div>
+            <h3 class="text-xl font-bold metallic-gradient mb-4">VVV</h3>
+            <p class="text-gray-400 mb-4">
+              Redefining access to premium products in emerging markets.
+            </p>
+            <div class="flex space-x-4">
+              <a href="index.html" class="text-gray-400 hover:text-blue-400 transition">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="index.html" class="text-gray-400 hover:text-pink-500 transition">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="index.html" class="text-gray-400 hover:text-blue-600 transition">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-gray-300 mb-4">Shop</h4>
+            <ul class="space-y-3">
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">New Arrivals</a></li>
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">VIP Exclusives</a></li>
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">Tech & Gadgets</a></li>
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">Fashion</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-gray-300 mb-4">Company</h4>
+            <ul class="space-y-3">
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">About Us</a></li>
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">Hubs</a></li>
+              <li><a href="carreers.html" class="text-gray-500 hover:text-white transition">Careers</a></li>
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">Press</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-gray-300 mb-4">Support</h4>
+            <ul class="space-y-3">
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">FAQ</a></li>
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">Shipping</a></li>
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">Returns</a></li>
+              <li><a href="index.html" class="text-gray-500 hover:text-white transition">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-500 text-sm mb-4 md:mb-0">
+            © 2023 VVV. All rights reserved.
+          </p>
+          <div class="flex space-x-6">
+            <a href="index.html" class="text-gray-500 hover:text-white transition text-sm">Privacy</a>
+            <a href="index.html" class="text-gray-500 hover:text-white transition text-sm">Terms</a>
+            <a href="index.html" class="text-gray-500 hover:text-white transition text-sm">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JS Libraries -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-in-out'
+        });
+
+        // GSAP Animations
+        gsap.from("header", { y: -80, opacity: 0, duration: 1, ease: "power2.out" });
+        gsap.from(".hero-overlay", { opacity: 0, duration: 2, ease: "power2.out" });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Swiper for Product Slider
+        const luxurySwiper = new Swiper(".luxurySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+            },
+        });
+    </script>
+</body>
+</html>

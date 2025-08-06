@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV Premium - Contact Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .logo-glow {
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.7);
+            animation: pulse 3s infinite;
+        }
+        
+        .metallic-gradient {
+            background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 50%, #3a7bd5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(58, 123, 213, 0.5);
+        }
+        
+        .luxury-pink-bg {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+        }
+        
+        .metallic-blue-bg {
+            background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #3a7bd5;
+            color: white;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+            50% { box-shadow: 0 0 30px rgba(0, 150, 255, 0.9); }
+            100% { box-shadow: 0 0 15px rgba(0, 150, 255, 0.7); }
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .success-message {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #3a7bd5;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .cart-badge {
+            font-size: 0.6rem;
+            top: -0.5rem;
+            right: -0.5rem;
+        }
+        
+        .premium-badge {
+            background: linear-gradient(135deg, #f5d020 0%, #f53803 100%);
+            box-shadow: 0 4px 15px rgba(245, 56, 3, 0.3);
+        }
+        
+        .vip-icon {
+            color: #f5d020;
+            text-shadow: 0 0 10px rgba(245, 208, 32, 0.7);
+        }
+        
+        .contact-hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%), 
+                        url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #3a7bd5;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(58, 123, 213, 0.5);
+        }
+        
+        .priority-badge {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Premium Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900/90 backdrop-blur-sm text-white z-50 border-b border-gray-800">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <!-- Left Branding -->
+            <div class="flex items-center space-x-4">
+                <div class="flex flex-col">
+                    <h1 class="text-3xl font-bold metallic-gradient hover:scale-105 transition-transform">VVV</h1>
+                    <span class="text-xs uppercase tracking-wider text-gray-300">VENI VIDI VICI</span>
+                </div>
+                <span class="text-xs premium-badge px-2 py-1 rounded-full">PREMIUM</span>
+            </div>
+            
+            <!-- Center Navigation -->
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="store.html" class="nav-link">Stores</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="myhubs.html" class="nav-link">Hubs</a></li>
+                <li><a href="conqueror.html" class="nav-link">Conqueror's Club</a></li>
+            </ul>
+            
+            <!-- Right Buttons -->
+            <div class="flex items-center space-x-6">
+                <div class="relative">
+                    <a href="checkout.html" class="text-white relative">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="cart-badge absolute bg-red-500 text-white rounded-full px-2 py-1">0</span>
+                    </a>
+                </div>
+                <div class="relative group">
+                    <button class="luxury-pink-bg px-6 py-2 rounded-full font-medium hover:opacity-90 transition hover:scale-105 flex items-center space-x-2">
+                        <span>VIP</span>
+                        <i class="fas fa-crown vip-icon"></i>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-64 bg-gray-900/90 backdrop-blur-sm rounded-lg shadow-xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-gray-800">
+                        <div class="p-2">
+                            <a href="dashboard.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                                <i class="fas fa-star text-sm vip-icon"></i>
+                                <span>VIP Dashboard</span>
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                                <i class="fas fa-gem text-sm vip-icon"></i>
+                                <span>Exclusive Benefits</span>
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md transition flex items-center space-x-2">
+                                <i class="fas fa-user-tie text-sm"></i>
+                                <span>Personal Shopper</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center cursor-pointer hover:bg-gray-700 transition hover:scale-105">
+                    <a href="accountsettings.html"><i class="fas fa-user text-gray-300"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="md:hidden bg-gray-900/90 backdrop-blur-sm py-2 px-4 fixed top-16 w-full z-40">
+        <div class="flex justify-between items-center">
+            <button id="mobile-menu-button" class="text-white focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div class="flex space-x-4">
+                <a href="signup.html" class="metallic-blue-bg px-4 py-2 rounded-full text-sm">Login/Signup</a>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden mt-2 space-y-2">
+            <a href="index.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Home</a>
+            <a href="store.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Stores</a>
+            <a href="dashboard.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Dashboard</a>
+            <a href="myhubs.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Hubs</a>
+            <a href="conqueror.html" class="block py-2 px-4 hover:bg-gray-800 rounded">Conqueror's Club</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="contact-hero min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-6 py-24">
+            <div class="max-w-4xl">
+                <div class="flex items-center mb-6">
+                    <span class="premium-badge px-3 py-1 rounded-full text-xs font-bold mr-3">PREMIUM</span>
+                    <span class="priority-badge bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-bold flex items-center">
+                        <i class="fas fa-bolt text-xs mr-1"></i>
+                        PRIORITY SUPPORT
+                    </span>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                    Premium <span class="metallic-gradient">Support</span> Experience
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl">
+                    As a VVV Premium member, you have access to our dedicated support team available 24/7 to assist with any inquiries or issues.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact-methods" class="metallic-blue-bg hover:opacity-90 text-white px-8 py-3 rounded-lg font-medium">
+                        Contact Options
+                    </a>
+                    <a href="#contact-form" class="border border-white/30 hover:bg-white/10 px-8 py-3 rounded-lg font-medium">
+                        Send Message
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Benefits -->
+    <section class="py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Premium Support Benefits</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Experience the difference with our exclusive support services designed for VVV Premium members.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefit 1 -->
+                <div class="contact-card p-8 rounded-xl hover-scale">
+                    <div class="w-16 h-16 metallic-blue-bg rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-headset text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">24/7 Priority Support</h3>
+                    <p class="text-gray-400 text-center">
+                        Immediate access to our premium support team anytime, anywhere with guaranteed response within 1 hour.
+                    </p>
+                </div>
+                
+                <!-- Benefit 2 -->
+                <div class="contact-card p-8 rounded-xl hover-scale">
+                    <div class="w-16 h-16 luxury-pink-bg rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-user-tie text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">Dedicated Account Manager</h3>
+                    <p class="text-gray-400 text-center">
+                        Your personal concierge who knows your preferences and handles all your requests.
+                    </p>
+                </div>
+                
+                <!-- Benefit 3 -->
+                <div class="contact-card p-8 rounded-xl hover-scale">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-gem text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">Exclusive Resolution</h3>
+                    <p class="text-gray-400 text-center">
+                        Priority handling of all issues with access to executive-level solutions not available to regular members.
+                    </p>
+                </div>
+                
+                <!-- Benefit 4 -->
+                <div class="contact-card p-8 rounded-xl hover-scale">
+                    <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-red-500 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-crown text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">VIP Treatment</h3>
+                    <p class="text-gray-400 text-center">
+                        Special accommodations, complimentary services, and surprise perks with every interaction.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section id="contact-methods" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Premium Contact Channels</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Multiple exclusive ways to reach our premium support team instantly.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Phone -->
+                <div class="contact-card p-8 rounded-xl hover-scale">
+                    <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-phone-alt text-3xl text-green-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3">Premium Hotline</h3>
+                    <p class="text-gray-400 text-center mb-6">
+                        Direct line to our premium support team with no wait times.
+                    </p>
+                    <div class="text-center">
+                        <a href="tel:+18005550123" class="inline-block bg-green-500/20 text-green-400 px-6 py-3 rounded-lg font-medium hover:bg-green-500/30 transition">
+                            <i class="fas fa-phone-alt mr-2"></i> +1 (800) 555-0123
+                        </a>
+                    </div>
+                    <div class="mt-4 text-center text-sm text-gray-500">
+                        <i class="fas fa-lock mr-1"></i> Secure encrypted line
+                    </div>
+                </div>
+                
+                <!-- Video Call -->
+                <div class="contact-card p-8 rounded-xl hover-scale">
+                    <div class="w-20 h-20 bg-blue-500/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-video text-3xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3">Video Consultation</h3>
+                    <p class="text-gray-400 text-center mb-6">
+                        Face-to-face video support with screen sharing capabilities.
+                    </p>
+                    <div class="text-center">
+                        <button class="inline-block bg-blue-500/20 text-blue-400 px-6 py-3 rounded-lg font-medium hover:bg-blue-500/30 transition">
+                            <i class="fas fa-video mr-2"></i> Start Video Call
+                        </button>
+                    </div>
+                    <div class="mt-4 text-center text-sm text-gray-500">
+                        <i class="fas fa-user-shield mr-1"></i> Private and confidential
+                    </div>
+                </div>
+                
+                <!-- Concierge -->
+                <div class="contact-card p-8 rounded-xl hover-scale">
+                    <div class="w-20 h-20 bg-purple-500/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-concierge-bell text-3xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-3">Personal Concierge</h3>
+                    <p class="text-gray-400 text-center mb-6">
+                        Your dedicated assistant available for any request.
+                    </p>
+                    <div class="text-center">
+                        <button class="inline-block bg-purple-500/20 text-purple-400 px-6 py-3 rounded-lg font-medium hover:bg-purple-500/30 transition">
+                            <i class="fas fa-comment-dots mr-2"></i> Chat Now
+                        </button>
+                    </div>
+                    <div class="mt-4 text-center text-sm text-gray-500">
+                        <i class="fas fa-star mr-1"></i> 24/7 availability
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact-form" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="contact-card p-8 md:p-12 rounded-xl">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 metallic-blue-bg rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-envelope text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold">Send Us a Priority Message</h2>
+                            <p class="text-gray-400">Your message will be prioritized and responded to within 1 hour.</p>
+                        </div>
+                    </div>
+                    
+                    <form id="premiumContactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="firstName" class="block text-sm font-medium text-gray-300 mb-2">First Name *</label>
+                                <input type="text" id="firstName" required 
+                                       class="form-input w-full px-5 py-3 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-sm font-medium text-gray-300 mb-2">Last Name *</label>
+                                <input type="text" id="lastName" required 
+                                       class="form-input w-full px-5 py-3 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email *</label>
+                            <input type="email" id="email" required 
+                                   class="form-input w-full px-5 py-3 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" 
+                                   class="form-input w-full px-5 py-3 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label for="priorityLevel" class="block text-sm font-medium text-gray-300 mb-2">Priority Level *</label>
+                            <select id="priorityLevel" class="form-input w-full px-5 py-3 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="high">High Priority (Response within 30 min)</option>
+                                <option value="normal" selected>Normal Priority (Response within 1 hour)</option>
+                                <option value="low">Low Priority (Response within 4 hours)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message *</label>
+                            <textarea id="message" rows="5" required 
+                                      class="form-input w-full px-5 py-3 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="urgent" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                            <label for="urgent" class="ml-3 block text-sm text-gray-300">Mark as urgent (24/7 callback guaranteed)</label>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button type="submit" class="metallic-blue-bg text-white px-8 py-4 rounded-lg font-bold hover:opacity-90 transition w-full md:w-auto">
+                                Send Priority Message <i class="fas fa-paper-plane ml-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Success Message -->
+                    <div id="successMessage" class="success-message mt-6 p-4 bg-green-900/50 border border-green-500 text-green-300 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3 text-xl"></i>
+                            <div>
+                                <span class="font-bold">Message Sent Successfully!</span>
+                                <p class="mt-1 text-sm">Your priority message has been received. A premium support agent will contact you shortly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Support Team -->
+    <section class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Meet Your Premium Support Team</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Our elite team of support specialists are dedicated to providing you with exceptional service.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <!-- Team Member 1 -->
+                <div class="contact-card p-6 rounded-xl hover-scale">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-blue-400/30">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" 
+                             alt="Support Agent" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-1">Michael Johnson</h3>
+                    <p class="text-blue-400 text-center mb-3">Premium Support Lead</p>
+                    <p class="text-gray-400 text-center text-sm">
+                        12 years of premium customer service experience. Specializes in account and technical issues.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="w-8 h-8 bg-blue-900/50 rounded-full flex items-center justify-center text-blue-400 hover:bg-blue-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in text-xs"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-blue-900/50 rounded-full flex items-center justify-center text-blue-400 hover:bg-blue-400 hover:text-white transition">
+                            <i class="fas fa-envelope text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="contact-card p-6 rounded-xl hover-scale">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-pink-400/30">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" 
+                             alt="Support Agent" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-1">Sarah Williams</h3>
+                    <p class="text-pink-400 text-center mb-3">VIP Concierge Specialist</p>
+                    <p class="text-gray-400 text-center text-sm">
+                        Personal shopping and luxury experience expert. Fluent in 5 languages.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="w-8 h-8 bg-pink-900/50 rounded-full flex items-center justify-center text-pink-400 hover:bg-pink-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in text-xs"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-pink-900/50 rounded-full flex items-center justify-center text-pink-400 hover:bg-pink-400 hover:text-white transition">
+                            <i class="fas fa-envelope text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="contact-card p-6 rounded-xl hover-scale">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-purple-400/30">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" 
+                             alt="Support Agent" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-1">David Chen</h3>
+                    <p class="text-purple-400 text-center mb-3">Technical Support Director</p>
+                    <p class="text-gray-400 text-center text-sm">
+                        IT systems expert with certifications in cybersecurity and cloud computing.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="w-8 h-8 bg-purple-900/50 rounded-full flex items-center justify-center text-purple-400 hover:bg-purple-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in text-xs"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-purple-900/50 rounded-full flex items-center justify-center text-purple-400 hover:bg-purple-400 hover:text-white transition">
+                            <i class="fas fa-envelope text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="contact-card p-6 rounded-xl hover-scale">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-yellow-400/30">
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Support Agent" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-1">Robert Taylor</h3>
+                    <p class="text-yellow-400 text-center mb-3">Executive Support Manager</p>
+                    <p class="text-gray-400 text-center text-sm">
+                        Handles our most prestigious clients with over 15 years of luxury service experience.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="w-8 h-8 bg-yellow-900/50 rounded-full flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in text-xs"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-yellow-900/50 rounded-full flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-white transition">
+                            <i class="fas fa-envelope text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Offices -->
+    <section class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Global Premium Support Centers</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Wherever you are in the world, we have a dedicated team ready to assist you.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- New York -->
+                <div class="contact-card p-6 rounded-xl hover-scale">
+                    <div class="w-full h-48 mb-4 rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1496442226666-8d1882580d6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="New York Office" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">New York</h3>
+                    <p class="text-gray-400 mb-4">
+                        <i class="fas fa-map-marker-alt mr-2 text-blue-400"></i> 123 Premium Avenue, Manhattan, NY 10001
+                    </p>
+                    <p class="text-gray-400 text-sm">
+                        <i class="fas fa-clock mr-2 text-blue-400"></i> Open 24/7 with dedicated VIP entrance
+                    </p>
+                </div>
+                
+                <!-- London -->
+                <div class="contact-card p-6 rounded-xl hover-scale">
+                    <div class="w-full h-48 mb-4 rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="London Office" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">London</h3>
+                    <p class="text-gray-400 mb-4">
+                        <i class="fas fa-map-marker-alt mr-2 text-blue-400"></i> 45 Concierge Square, Mayfair, W1K 2HN
+                    </p>
+                    <p class="text-gray-400 text-sm">
+                        <i class="fas fa-clock mr-2 text-blue-400"></i> Private appointments available
+                    </p>
+                </div>
+                
+                <!-- Tokyo -->
+                <div class="contact-card p-6 rounded-xl hover-scale">
+                    <div class="w-full h-48 mb-4 rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Tokyo Office" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Tokyo</h3>
+                    <p class="text-gray-400 mb-4">
+                        <i class="fas fa-map-marker-alt mr-2 text-blue-400"></i> 8-5-1 Akasaka, Minato City, 107-0052
+                    </p>
+                    <p class="text-gray-400 text-sm">
+                        <i class="fas fa-clock mr-2 text-blue-400"></i> Multilingual support available
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold metallic-gradient mb-4">VVV Premium</h3>
+                    <p class="text-gray-400">
+                        Your exclusive gateway to premium shopping experiences worldwide.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="store.html" class="text-gray-400 hover:text-white transition">Stores</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Categories</a></li>
+                        <li><a href="accountsettings.html" class="text-gray-400 hover:text-white transition">My Account</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="faq.html" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href="contactus.html" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="termsandcondition.html" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates and offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg focus:outline-none text-gray-800 w-full">
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700 transition">Go</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0"> 2023 Premium Shopping. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Form submission
+        document.getElementById('premiumContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate form submission
+            setTimeout(() => {
+                // Show success message
+                const successMessage = document.getElementById('successMessage');
+                successMessage.classList.add('show');
+                
+                // Reset form
+                this.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

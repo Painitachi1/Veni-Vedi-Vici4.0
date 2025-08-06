@@ -1,0 +1,1363 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Security | 2FA Setup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hover-glow:hover {
+            transform: scale(1.01);
+            box-shadow: 0 10px 20px -10px rgba(255, 255, 255, 0.2);
+        }
+
+        .fade-in {
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating {
+            animation: floating 8s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0,  0px); }
+            50%  { transform: translate(0, 15px); }
+            100%   { transform: translate(0, -0px); }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(118, 75, 162, 0.6);
+        }
+
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .premium-badge {
+            background: linear-gradient(135deg, #f5d020 0%, #f53803 100%);
+        }
+        .security-level {
+            height: 6px;
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        .qr-code-placeholder {
+            background: linear-gradient(45deg, #eee 25%, #fff 25%, #fff 50%, #eee 50%, #eee 75%, #fff 75%, #fff 100%);
+            background-size: 20px 20px;
+        }
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #3b82f6;
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        .code-input {
+            caret-color: transparent;
+        }
+        .code-input:focus {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+        .code-input.error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        .verification-attempts {
+            position: relative;
+            height: 4px;
+            background-color: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .verification-progress {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            background-color: #10b981;
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        /* Sidebar styles */
+        .sidebar {
+            width: 280px;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .sidebar.open {
+            transform: translateX(0);
+        }
+        .sidebar-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .sidebar-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .sidebar-item {
+            transition: all 0.2s ease;
+        }
+        .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .sidebar-item.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Floating abstract elements -->
+    <div class="fixed -left-20 -top-20 w-64 h-64 rounded-full bg-blue-500 opacity-10 blur-3xl"></div>
+    <div class="fixed -right-20 bottom-0 w-64 h-64 rounded-full bg-indigo-500 opacity-10 blur-3xl"></div>
+    <div class="fixed right-1/4 top-1/4 w-32 h-32 rounded-full bg-white opacity-5 blur-xl floating"></div>
+    <div class="fixed left-1/3 bottom-1/4 w-24 h-24 rounded-full bg-blue-300 opacity-5 blur-lg floating" style="animation-delay: 2s;"></div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed top-0 left-0 h-full bg-gray-900 text-white z-50 shadow-xl">
+        <div class="p-4 flex items-center justify-between border-b border-gray-700">
+            <div class="flex items-center">
+                <i class="fas fa-store text-blue-400 mr-2"></i>
+                <span class="font-bold text-xl">VVV Platform</span>
+            </div>
+            <button id="closeSidebar" class="text-gray-400 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="overflow-y-auto h-full pb-20">
+            <div class="p-4">
+                <div class="mb-6">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i class="fas fa-user text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">John Doe</p>
+                            <span class="premium-badge text-white text-xs px-2 py-1 rounded-full">
+                                <i class="fas fa-crown mr-1"></i> Premium
+                            </span>
+                        </div>
+                    </div>
+                    <a href="accountsettings.html" class="block text-sm text-gray-300 hover:text-white transition">
+                        <i class="fas fa-cog mr-2"></i> Account Settings
+                    </a>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase text-gray-500 mb-2 tracking-wider">Shopping</h3>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="store.html" class="sidebar-item flex items-center px-3 py-2 rounded-lg">
+                                <i class="fas fa-store mr-3 text-blue-400"></i>
+                                Store
+                            </a>
+                        </li>
+                        <li>
+                            <a href="dashboard.html" class="sidebar-item flex items-center px-3 py-2 rounded-lg">
+                                <i class="fas fa-tachometer-alt mr-3 text-purple-400"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <a href="walletrechargepage.html" class="sidebar-item flex items-center px-3 py-2 rounded-lg">
+                                <i class="fas fa-wallet mr-3 text-green-400"></i>
+                                Wallet
+                            </a>
+                        </li>
+                        <li>
+                            <a href="order.html" class="sidebar-item flex items-center px-3 py-2 rounded-lg">
+                                <i class="fas fa-shopping-bag mr-3 text-yellow-400"></i>
+                                Orders
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase text-gray-500 mb-2 tracking-wider">Account</h3>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="accountsettings.html" class="sidebar-item flex items-center px-3 py-2 rounded-lg">
+                                <i class="fas fa-user-cog mr-3 text-indigo-400"></i>
+                                Account Settings
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-item flex items-center px-3 py-2 rounded-lg active">
+                                <i class="fas fa-shield-alt mr-3 text-red-400"></i>
+                                Security
+                            </a>
+                        </li>
+                        <li>
+                            <a href="faq.html" class="sidebar-item flex items-center px-3 py-2 rounded-lg">
+                                <i class="fas fa-question-circle mr-3 text-orange-400"></i>
+                                FAQ
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase text-gray-500 mb-2 tracking-wider">Support</h3>
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="contactus.html" class="sidebar-item flex items-center px-3 py-2 rounded-lg">
+                                <i class="fas fa-headset mr-3 text-pink-400"></i>
+                                Contact Us
+                            </a>
+                        </li>
+                        <li>
+                            <a href="privacy.html" class="sidebar-item flex items-center px-3 py-2 rounded-lg">
+                                <i class="fas fa-lock mr-3 text-teal-400"></i>
+                                Privacy Policy
+                            </a>
+                        </li>
+                        <li>
+                            <a href="termsandcondition.html" class="sidebar-item flex items-center px-3 py-2 rounded-lg">
+                                <i class="fas fa-file-contract mr-3 text-gray-400"></i>
+                                Terms & Conditions
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900 text-white z-40">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <div class="flex items-center">
+                <button id="openSidebar" class="mr-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <a href="store.html" class="flex items-center">
+                    <span class="ml-2 font-bold text-xl">VVV Platform</span>
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="store.html" class="hover:text-blue-400 transition">Store</a>
+                <a href="dashboard.html" class="hover:text-blue-400 transition">Dashboard</a>
+                <a href="walletrechargepage.html" class="hover:text-blue-400 transition">Wallet</a>
+                <a href="order.html" class="hover:text-blue-400 transition">Orders</a>
+                <a href="accountsettings.html" class="hover:text-blue-400 transition">Account</a>
+            </div>
+            <div class="user-actions flex items-center space-x-4">
+                <a href="Checkout.html" class="relative">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                </a>
+                <a href="#" class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-4 py-2 rounded-lg hover:from-blue-700 hover:to-indigo-800 transition">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+        
+    <!-- Header -->
+    <header class="bg-gray-800 shadow-sm glass mt-16">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-shield-alt text-2xl text-blue-400"></i>
+                    <span class="text-xl font-bold">Account Security</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="faq.html" class="text-sm text-gray-300 hover:text-white">
+                        <i class="fas fa-question-circle mr-1"></i> FAQ
+                    </a>
+                    <a href="accountsettings.html" class="text-sm text-gray-300 hover:text-white">
+                        <i class="fas fa-cog mr-1"></i> Settings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6 mt-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Security Overview -->
+            <div class="glass rounded-xl shadow-md overflow-hidden mb-6">
+                <div class="px-6 py-4 border-b border-gray-700">
+                    <h2 class="text-lg font-semibold">Your Security Status</h2>
+                    <p class="text-sm text-gray-400">Complete these steps to maximize your account protection</p>
+                </div>
+                <div class="p-6">
+                    <!-- Security Meter -->
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium">Account Protection</span>
+                            <span class="text-sm font-medium">Medium</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5">
+                            <div class="bg-blue-500 h-2.5 rounded-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                                    
+                    <!-- Security Checklist -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 rounded-lg border border-gray-700 bg-gray-800">
+                            <div class="flex items-center">
+                                <div class="h-8 w-8 rounded-full bg-green-900 flex items-center justify-center mr-3">
+                                    <i class="fas fa-check text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Password</h3>
+                                    <p class="text-xs text-gray-400">Strong password set</p>
+                                </div>
+                            </div>
+                            <button class="text-blue-400 text-sm font-medium"><a href="accountsettings.html">Change Password</a></button>
+                        </div>
+                                                
+                        <div class="flex items-center justify-between p-3 rounded-lg border border-blue-700 bg-blue-900 bg-opacity-30">
+                            <div class="flex items-center">
+                                <div class="h-8 w-8 rounded-full bg-blue-900 flex items-center justify-center mr-3">
+                                    <i class="fas fa-mobile-alt text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Phone Verification</h3>
+                                    <p class="text-xs text-gray-400">Add phone number for SMS codes</p>
+                                </div>
+                            </div>
+                            <button class="text-blue-400 text-sm font-medium">Set Up</button>
+                        </div>
+                                                
+                        <div class="flex items-center justify-between p-3 rounded-lg border border-gray-700 bg-gray-800">
+                            <div class="flex items-center">
+                                <div class="h-8 w-8 rounded-full bg-yellow-900 flex items-center justify-center mr-3">
+                                    <i class="fas fa-envelope text-yellow-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Email Verification</h3>
+                                    <p class="text-xs text-gray-400">Verify your email address</p>
+                                </div>
+                            </div>
+                            <button class="text-blue-400 text-sm font-medium">Verify</button>
+                        </div>
+                                                
+                        <div class="flex items-center justify-between p-3 rounded-lg border border-gray-700 bg-gray-800">
+                            <div class="flex items-center">
+                                <div class="h-8 w-8 rounded-full bg-gray-700 flex items-center justify-center mr-3">
+                                    <i class="fas fa-key text-gray-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium">Authenticator App</h3>
+                                    <p class="text-xs text-gray-400">Set up time-based codes</p>
+                                </div>
+                            </div>
+                            <button class="text-blue-400 text-sm font-medium">Set Up</button>
+                        </div>
+                                                
+                        <div class="flex items-center justify-between p-3 rounded-lg border border-yellow-700 bg-yellow-900 bg-opacity-20">
+                            <div class="flex items-center">
+                                <div class="h-8 w-8 rounded-full bg-purple-900 flex items-center justify-center mr-3">
+                                    <i class="fas fa-fingerprint text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center">
+                                        <h3 class="font-medium">Biometric Verification</h3>
+                                        <span class="ml-2 premium-badge text-white text-xs px-2 py-1 rounded-full">
+                                            <i class="fas fa-crown"></i> Premium
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-gray-400">Use fingerprint or face recognition</p>
+                                </div>
+                            </div>
+                            <button class="text-blue-400 text-sm font-medium">Enable</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2FA Methods -->
+            <div class="glass rounded-xl shadow-md overflow-hidden mb-6">
+                <div class="px-6 py-4 border-b border-gray-700">
+                    <h2 class="text-lg font-semibold">Two-Factor Authentication</h2>
+                    <p class="text-sm text-gray-400">Add extra security to your account</p>
+                </div>
+                <div class="divide-y divide-gray-700">
+                    <!-- SMS Authentication -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-medium flex items-center">
+                                    <i class="fas fa-mobile-alt text-blue-400 mr-2"></i>
+                                    SMS Text Message
+                                </h3>
+                                <p class="text-xs text-gray-400">Receive verification codes via SMS</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="phoneToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="pl-8">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm">Verified number: +1 ••• ••• 1234</span>
+                                <button class="text-blue-400 text-sm font-medium">Change</button>
+                            </div>
+                            <div class="text-xs text-gray-400">
+                                <p>Last used: Today at 10:42 AM</p>
+                            </div>
+                        </div>
+                    </div>
+                                        
+                    <!-- Authenticator App -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-medium flex items-center">
+                                    <i class="fas fa-key text-blue-400 mr-2"></i>
+                                    Authenticator App
+                                </h3>
+                                <p class="text-xs text-gray-400">Time-based one-time passwords</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="authAppToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div id="authenticatorSetup" class="hidden pl-8 fade-in">
+                            <div class="mb-4">
+                                <p class="text-sm mb-3">Scan this QR code with your authenticator app:</p>
+                                <div class="qr-code-placeholder w-40 h-40 mx-auto mb-3 flex items-center justify-center bg-white">
+                                    <i class="fas fa-qrcode text-4xl text-gray-400"></i>
+                                </div>
+                                <p class="text-xs text-center text-gray-400 mb-4">Or enter this code manually: <span class="font-mono">JBSWY3DPEHPK3PXP</span></p>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-300 mb-1">Enter 6-digit code</label>
+                                <div class="flex space-x-2 justify-center" id="authAppCodeContainer">
+                                    <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-800" pattern="\d*" data-index="0">
+                                    <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-800" pattern="\d*" data-index="1">
+                                    <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-800" pattern="\d*" data-index="2">
+                                    <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-800" pattern="\d*" data-index="3">
+                                    <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-800" pattern="\d*" data-index="4">
+                                    <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-800" pattern="\d*" data-index="5">
+                                </div>
+                                <p id="authAppCodeError" class="text-xs text-red-400 mt-1 hidden">Invalid verification code</p>
+                            </div>
+                            <div class="flex justify-end">
+                                <button id="cancelAuthApp" class="px-4 py-2 border border-gray-600 rounded-lg text-gray-300 hover:bg-gray-700 transition mr-2">
+                                    Cancel
+                                </button>
+                                <button id="verifyAuthApp" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                    Verify & Activate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                                        
+                    <!-- Email Authentication -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-medium flex items-center">
+                                    <i class="fas fa-envelope text-blue-400 mr-2"></i>
+                                    Email Verification
+                                </h3>
+                                <p class="text-xs text-gray-400">Receive verification codes via email</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="emailToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div id="emailSetup" class="hidden pl-8 fade-in">
+                            <div class="mb-4">
+                                <p class="text-sm mb-2">We'll send a verification code to:</p>
+                                <p class="font-medium">j•••••@example.com</p>
+                            </div>
+                            <div class="flex justify-end">
+                                <button id="sendEmailCode" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                    Send Verification Email
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                                        
+                    <!-- Premium Biometric Authentication -->
+                    <div class="p-6 bg-yellow-900 bg-opacity-20">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <div class="flex items-center">
+                                    <h3 class="font-medium flex items-center">
+                                        <i class="fas fa-fingerprint text-blue-400 mr-2"></i>
+                                        Biometric Verification
+                                    </h3>
+                                    <span class="ml-2 premium-badge text-white text-xs px-2 py-1 rounded-full">
+                                        <i class="fas fa-crown"></i> Premium
+                                    </span>
+                                </div>
+                                <p class="text-xs text-gray-400">Use fingerprint or face recognition</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="biometricToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div id="biometricSetup" class="hidden pl-8 fade-in">
+                            <div class="mb-4">
+                                <p class="text-sm mb-3">Set up biometric authentication for faster, more secure logins:</p>
+                                <div class="flex items-center p-3 bg-gray-800 border border-gray-700 rounded-lg mb-3">
+                                    <i class="fas fa-fingerprint text-2xl text-blue-400 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-medium">Fingerprint</h4>
+                                        <p class="text-xs text-gray-400">Use your device's fingerprint scanner</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-3 bg-gray-800 border border-gray-700 rounded-lg">
+                                    <i class="fas fa-user-circle text-2xl text-blue-400 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-medium">Face Recognition</h4>
+                                        <p class="text-xs text-gray-400">Use your device's facial recognition</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <button id="cancelBiometric" class="px-4 py-2 border border-gray-600 rounded-lg text-gray-300 hover:bg-gray-700 transition mr-2">
+                                    Skip
+                                </button>
+                                <button id="setupBiometric" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                    Continue Setup
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup Codes -->
+            <div class="glass rounded-xl shadow-md overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-700">
+                    <h2 class="text-lg font-semibold">Backup Options</h2>
+                    <p class="text-sm text-gray-400">Prepare for when you can't access your 2FA methods</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-start p-4 bg-blue-900 bg-opacity-30 border border-blue-700 rounded-lg mb-4">
+                        <i class="fas fa-key text-blue-400 mt-1 mr-3"></i>
+                        <div>
+                            <h3 class="font-medium">Recovery Codes</h3>
+                            <p class="text-sm text-gray-400 mb-2">One-time use codes to access your account if you lose your 2FA device</p>
+                            <button class="text-blue-400 text-sm font-medium">Generate New Codes</button>
+                        </div>
+                    </div>
+                                        
+                    <div class="flex items-start p-4 bg-yellow-900 bg-opacity-20 border border-yellow-700 rounded-lg">
+                        <i class="fas fa-user-shield text-yellow-400 mt-1 mr-3"></i>
+                        <div>
+                            <div class="flex items-center">
+                                <h3 class="font-medium">Trusted Contacts</h3>
+                                <span class="ml-2 premium-badge text-white text-xs px-2 py-1 rounded-full">
+                                    <i class="fas fa-crown"></i> Premium
+                                </span>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-2">Designate trusted friends who can help you regain access to your account</p>
+                            <button class="text-blue-400 text-sm font-medium">Set Up Trusted Contacts</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Verification Modal -->
+    <div id="verificationModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-xl p-6 max-w-md w-full mx-4 glass">
+            <div class="text-center">
+                <div class="bg-blue-900 text-blue-400 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-mobile-alt text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Verify Your Phone</h3>
+                <p class="text-gray-400 mb-6">
+                    We've sent a 6-digit verification code to +1 ••• ••• 1234
+                </p>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Enter Verification Code</label>
+                    <div class="flex space-x-2 justify-center" id="verificationCodeContainer">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="0">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="1">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="2">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="3">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="4">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="5">
+                    </div>
+                    <p id="verificationCodeError" class="text-xs text-red-400 mt-1 hidden">Invalid verification code</p>
+                </div>
+                <div class="mb-4">
+                    <div class="verification-attempts bg-gray-700">
+                        <div class="verification-progress" id="verificationProgress" style="transform: scaleX(1);"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1">Attempts remaining: <span id="attemptsRemaining">3</span>/3</p>
+                </div>
+                <p class="text-xs text-gray-400 mb-4">Didn't receive a code? <button id="resendCode" class="text-blue-400">Resend</button> <span id="resendTimer" class="hidden">(Resend available in <span id="countdown">60</span>s)</span></p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
+                    <button id="cancelVerification" class="px-6 py-2 border border-gray-600 rounded-lg text-gray-300 hover:bg-gray-700 transition">
+                        Cancel
+                    </button>
+                    <button id="confirmVerification" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        Verify
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Verification Modal -->
+    <div id="emailVerificationModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-xl p-6 max-w-md w-full mx-4 glass">
+            <div class="text-center">
+                <div class="bg-blue-900 text-blue-400 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Verify Your Email</h3>
+                <p class="text-gray-400 mb-6">
+                    We've sent a 6-digit verification code to j•••••@example.com
+                </p>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Enter Verification Code</label>
+                    <div class="flex space-x-2 justify-center" id="emailCodeContainer">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="0">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="1">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="2">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="3">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="4">
+                        <input type="text" maxlength="1" class="w-12 h-12 text-center border border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 code-input bg-gray-700" pattern="\d*" data-index="5">
+                    </div>
+                    <p id="emailCodeError" class="text-xs text-red-400 mt-1 hidden">Invalid verification code</p>
+                </div>
+                <div class="mb-4">
+                    <div class="verification-attempts bg-gray-700">
+                        <div class="verification-progress" id="emailVerificationProgress" style="transform: scaleX(1);"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1">Attempts remaining: <span id="emailAttemptsRemaining">3</span>/3</p>
+                </div>
+                <p class="text-xs text-gray-400 mb-4">Didn't receive a code? <button id="resendEmailCode" class="text-blue-400">Resend</button> <span id="emailResendTimer" class="hidden">(Resend available in <span id="emailCountdown">60</span>s)</span></p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
+                    <button id="cancelEmailVerification" class="px-6 py-2 border border-gray-600 rounded-lg text-gray-300 hover:bg-gray-700 transition">
+                        Cancel
+                    </button>
+                    <button id="confirmEmailVerification" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        Verify
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biometric Setup Modal -->
+    <div id="biometricSetupModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-xl p-6 max-w-md w-full mx-4 glass">
+            <div class="text-center">
+                <div class="bg-blue-900 text-blue-400 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-fingerprint text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Set Up Biometric Verification</h3>
+                <p class="text-gray-400 mb-6">
+                    Follow the prompts on your device to complete biometric setup
+                </p>
+                <div class="mb-6">
+                    <div class="flex justify-center mb-4">
+                        <div class="relative w-24 h-24">
+                            <div class="absolute inset-0 bg-blue-900 rounded-full animate-ping opacity-75"></div>
+                            <div class="relative w-24 h-24 bg-blue-900 rounded-full flex items-center justify-center">
+                                <i class="fas fa-fingerprint text-3xl text-blue-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400">Waiting for biometric input...</p>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
+                    <button id="cancelBiometricSetup" class="px-6 py-2 border border-gray-600 rounded-lg text-gray-300 hover:bg-gray-700 transition">
+                        Cancel
+                    </button>
+                    <button id="tryAgainBiometric" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg hidden">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span id="toastMessage">2FA method activated successfully!</span>
+            <button class="ml-4" onclick="document.getElementById('successToast').classList.add('hidden')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="fixed bottom-4 right-4 bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg hidden">
+        <div class="flex items-center">
+            <i class="fas fa-exclamation-circle mr-2"></i>
+            <span id="errorToastMessage">Verification failed. Please try again.</span>
+            <button class="ml-4" onclick="document.getElementById('errorToast').classList.add('hidden')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Premium Shopping</h3>
+                    <p class="text-gray-400">Your exclusive gateway to the world's best shopping experiences.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="store.html" class="text-gray-400 hover:text-white transition">Stores</a></li>
+                        <li><a href="search.html" class="text-gray-400 hover:text-white transition">Categories</a></li>
+                        <li><a href="accountsettings.html" class="text-gray-400 hover:text-white transition">My Account</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href='faq.html' class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href='contactus.html' class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="termsandcondition.html" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect With Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-400">Subscribe to our newsletter</p>
+                        <div class="flex mt-2">
+                            <input type="email" placeholder="Your email" class="px-3 py-2 text-gray-800 rounded-l focus:outline-none w-full">
+                            <button class="bg-yellow-500 text-white px-4 rounded-r hover:bg-yellow-600 transition">Go</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Premium Shopping. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar functionality
+            const sidebar = document.getElementById('sidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const openSidebar = document.getElementById('openSidebar');
+            const closeSidebar = document.getElementById('closeSidebar');
+
+            openSidebar.addEventListener('click', () => {
+                sidebar.classList.add('open');
+                sidebarOverlay.classList.add('open');
+            });
+
+            closeSidebar.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('open');
+            });
+
+            sidebarOverlay.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('open');
+            });
+
+            // Security state
+            const securityState = {
+                attemptsRemaining: 3,
+                emailAttemptsRemaining: 3,
+                verificationCode: '123456', // Demo code
+                emailVerificationCode: '654321', // Demo code
+                authAppCode: '789012', // Demo code
+                resendTimeout: 60,
+                emailResendTimeout: 60,
+                isResendActive: false,
+                isEmailResendActive: false
+            };
+
+            // Toggle setup panels
+            const toggleInputs = document.querySelectorAll('.toggle-switch input');
+                        
+            toggleInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const parentSection = this.closest('.p-6');
+                    let setupPanel;
+                                    
+                    if (parentSection.querySelector('#authenticatorSetup')) {
+                        setupPanel = parentSection.querySelector('#authenticatorSetup');
+                    } else if (parentSection.querySelector('#emailSetup')) {
+                        setupPanel = parentSection.querySelector('#emailSetup');
+                    } else if (parentSection.querySelector('#biometricSetup')) {
+                        setupPanel = parentSection.querySelector('#biometricSetup');
+                    }
+                                    
+                    if (setupPanel) {
+                        if (this.checked) {
+                            setupPanel.classList.remove('hidden');
+                        } else {
+                            setupPanel.classList.add('hidden');
+                        }
+                    }
+                                    
+                    // For demo purposes, show verification modal when enabling phone verification
+                    if (this.id === 'phoneToggle' && this.checked) {
+                        document.getElementById('verificationModal').classList.remove('hidden');
+                    }
+                                    
+                    // For demo purposes, show email verification modal when enabling email verification
+                    if (this.id === 'emailToggle' && this.checked) {
+                        document.getElementById('emailSetup').classList.remove('hidden');
+                    }
+                                    
+                    // For demo purposes, show biometric setup modal when enabling biometric verification
+                    if (this.id === 'biometricToggle' && this.checked) {
+                        document.getElementById('biometricSetupModal').classList.remove('hidden');
+                    }
+                });
+            });
+
+            // Handle verification modal
+            const verificationModal = document.getElementById('verificationModal');
+            const cancelVerification = document.getElementById('cancelVerification');
+            const confirmVerification = document.getElementById('confirmVerification');
+            const resendCode = document.getElementById('resendCode');
+            const resendTimer = document.getElementById('resendTimer');
+            const countdown = document.getElementById('countdown');
+            const verificationProgress = document.getElementById('verificationProgress');
+            const attemptsRemaining = document.getElementById('attemptsRemaining');
+            const verificationCodeError = document.getElementById('verificationCodeError');
+                        
+            // Handle email verification modal
+            const emailVerificationModal = document.getElementById('emailVerificationModal');
+            const cancelEmailVerification = document.getElementById('cancelEmailVerification');
+            const confirmEmailVerification = document.getElementById('confirmEmailVerification');
+            const resendEmailCode = document.getElementById('resendEmailCode');
+            const emailResendTimer = document.getElementById('emailResendTimer');
+            const emailCountdown = document.getElementById('emailCountdown');
+            const emailVerificationProgress = document.getElementById('emailVerificationProgress');
+            const emailAttemptsRemaining = document.getElementById('emailAttemptsRemaining');
+            const emailCodeError = document.getElementById('emailCodeError');
+                        
+            // Handle biometric setup modal
+            const biometricSetupModal = document.getElementById('biometricSetupModal');
+            const cancelBiometricSetup = document.getElementById('cancelBiometricSetup');
+            const tryAgainBiometric = document.getElementById('tryAgainBiometric');
+                        
+            // Handle authenticator app setup
+            const verifyAuthApp = document.getElementById('verifyAuthApp');
+            const cancelAuthApp = document.getElementById('cancelAuthApp');
+            const authAppCodeError = document.getElementById('authAppCodeError');
+                        
+            // Handle email setup
+            const sendEmailCode = document.getElementById('sendEmailCode');
+                        
+            // Handle biometric setup
+            const setupBiometric = document.getElementById('setupBiometric');
+            const cancelBiometric = document.getElementById('cancelBiometric');
+                        
+            // Show verification modal when clicking "Set Up" for phone verification
+            document.querySelector('.security-checklist button:contains("Set Up")')?.addEventListener('click', function() {
+                if (this.textContent === 'Set Up' && this.closest('.border-blue-200')) {
+                    verificationModal.classList.remove('hidden');
+                }
+            });
+                        
+            // Show email verification modal when clicking "Send Verification Email"
+            sendEmailCode?.addEventListener('click', function() {
+                document.getElementById('emailSetup').classList.add('hidden');
+                emailVerificationModal.classList.remove('hidden');
+                startEmailResendTimer();
+            });
+                        
+            // Show biometric setup modal when clicking "Continue Setup"
+            setupBiometric?.addEventListener('click', function() {
+                document.getElementById('biometricSetup').classList.add('hidden');
+                biometricSetupModal.classList.remove('hidden');
+            });
+                        
+            // Cancel verification
+            cancelVerification.addEventListener('click', () => {
+                verificationModal.classList.add('hidden');
+                // Also uncheck the toggle
+                document.querySelector('#phoneToggle').checked = false;
+                resetVerificationFields('verificationCodeContainer');
+                verificationCodeError.classList.add('hidden');
+                securityState.attemptsRemaining = 3;
+                attemptsRemaining.textContent = securityState.attemptsRemaining;
+                verificationProgress.style.transform = 'scaleX(1)';
+            });
+                        
+            // Cancel email verification
+            cancelEmailVerification.addEventListener('click', () => {
+                emailVerificationModal.classList.add('hidden');
+                // Also uncheck the toggle
+                document.querySelector('#emailToggle').checked = false;
+                resetVerificationFields('emailCodeContainer');
+                emailCodeError.classList.add('hidden');
+                securityState.emailAttemptsRemaining = 3;
+                emailAttemptsRemaining.textContent = securityState.emailAttemptsRemaining;
+                emailVerificationProgress.style.transform = 'scaleX(1)';
+                clearEmailResendTimer();
+            });
+                        
+            // Cancel biometric setup
+            cancelBiometricSetup.addEventListener('click', () => {
+                biometricSetupModal.classList.add('hidden');
+                // Also uncheck the toggle
+                document.querySelector('#biometricToggle').checked = false;
+            });
+                        
+            // Try again biometric setup
+            tryAgainBiometric.addEventListener('click', () => {
+                // In a real app, this would trigger the biometric prompt again
+                showToast('Please try your biometric input again');
+            });
+                        
+            // Cancel authenticator app setup
+            cancelAuthApp.addEventListener('click', () => {
+                document.getElementById('authenticatorSetup').classList.add('hidden');
+                // Also uncheck the toggle
+                document.querySelector('#authAppToggle').checked = false;
+                resetVerificationFields('authAppCodeContainer');
+                authAppCodeError.classList.add('hidden');
+            });
+                        
+            // Cancel biometric setup from the main panel
+            cancelBiometric.addEventListener('click', () => {
+                document.getElementById('biometricSetup').classList.add('hidden');
+                // Also uncheck the toggle
+                document.querySelector('#biometricToggle').checked = false;
+            });
+                        
+            // Confirm verification
+            confirmVerification.addEventListener('click', () => {
+                const codeInputs = document.querySelectorAll('#verificationCodeContainer input');
+                const enteredCode = Array.from(codeInputs).map(input => input.value).join('');
+                                
+                if (enteredCode.length !== 6) {
+                    verificationCodeError.textContent = 'Please enter a complete 6-digit code';
+                    verificationCodeError.classList.remove('hidden');
+                    shakeInputs(codeInputs);
+                    return;
+                }
+                                
+                if (enteredCode !== securityState.verificationCode) {
+                    securityState.attemptsRemaining--;
+                    attemptsRemaining.textContent = securityState.attemptsRemaining;
+                    verificationProgress.style.transform = `scaleX(${securityState.attemptsRemaining / 3})`;
+                                    
+                    if (securityState.attemptsRemaining <= 0) {
+                        showError('Too many incorrect attempts. Please try again later.');
+                        verificationModal.classList.add('hidden');
+                        document.querySelector('#phoneToggle').checked = false;
+                        securityState.attemptsRemaining = 3;
+                        attemptsRemaining.textContent = securityState.attemptsRemaining;
+                        verificationProgress.style.transform = 'scaleX(1)';
+                        resetVerificationFields('verificationCodeContainer');
+                        verificationCodeError.classList.add('hidden');
+                        return;
+                    }
+                                    
+                    verificationCodeError.textContent = 'Invalid verification code';
+                    verificationCodeError.classList.remove('hidden');
+                    shakeInputs(codeInputs);
+                    return;
+                }
+                                
+                // Successful verification
+                verificationModal.classList.add('hidden');
+                showToast('Phone verification completed successfully!');
+                resetVerificationFields('verificationCodeContainer');
+                verificationCodeError.classList.add('hidden');
+                securityState.attemptsRemaining = 3;
+                attemptsRemaining.textContent = securityState.attemptsRemaining;
+                verificationProgress.style.transform = 'scaleX(1)';
+            });
+                        
+            // Confirm email verification
+            confirmEmailVerification.addEventListener('click', () => {
+                const codeInputs = document.querySelectorAll('#emailCodeContainer input');
+                const enteredCode = Array.from(codeInputs).map(input => input.value).join('');
+                                
+                if (enteredCode.length !== 6) {
+                    emailCodeError.textContent = 'Please enter a complete 6-digit code';
+                    emailCodeError.classList.remove('hidden');
+                    shakeInputs(codeInputs);
+                    return;
+                }
+                                
+                if (enteredCode !== securityState.emailVerificationCode) {
+                    securityState.emailAttemptsRemaining--;
+                    emailAttemptsRemaining.textContent = securityState.emailAttemptsRemaining;
+                    emailVerificationProgress.style.transform = `scaleX(${securityState.emailAttemptsRemaining / 3})`;
+                                    
+                    if (securityState.emailAttemptsRemaining <= 0) {
+                        showError('Too many incorrect attempts. Please try again later.');
+                        emailVerificationModal.classList.add('hidden');
+                        document.querySelector('#emailToggle').checked = false;
+                        securityState.emailAttemptsRemaining = 3;
+                        emailAttemptsRemaining.textContent = securityState.emailAttemptsRemaining;
+                        emailVerificationProgress.style.transform = 'scaleX(1)';
+                        resetVerificationFields('emailCodeContainer');
+                        emailCodeError.classList.add('hidden');
+                        clearEmailResendTimer();
+                        return;
+                    }
+                                    
+                    emailCodeError.textContent = 'Invalid verification code';
+                    emailCodeError.classList.remove('hidden');
+                    shakeInputs(codeInputs);
+                    return;
+                }
+                                
+                // Successful verification
+                emailVerificationModal.classList.add('hidden');
+                showToast('Email verification completed successfully!');
+                resetVerificationFields('emailCodeContainer');
+                emailCodeError.classList.add('hidden');
+                securityState.emailAttemptsRemaining = 3;
+                emailAttemptsRemaining.textContent = securityState.emailAttemptsRemaining;
+                emailVerificationProgress.style.transform = 'scaleX(1)';
+                clearEmailResendTimer();
+            });
+                        
+            // Verify authenticator app
+            verifyAuthApp.addEventListener('click', () => {
+                const codeInputs = document.querySelectorAll('#authAppCodeContainer input');
+                const enteredCode = Array.from(codeInputs).map(input => input.value).join('');
+                                
+                if (enteredCode.length !== 6) {
+                    authAppCodeError.textContent = 'Please enter a complete 6-digit code';
+                    authAppCodeError.classList.remove('hidden');
+                    shakeInputs(codeInputs);
+                    return;
+                }
+                                
+                if (enteredCode !== securityState.authAppCode) {
+                    authAppCodeError.textContent = 'Invalid verification code';
+                    authAppCodeError.classList.remove('hidden');
+                    shakeInputs(codeInputs);
+                    return;
+                }
+                                
+                // Successful verification
+                document.getElementById('authenticatorSetup').classList.add('hidden');
+                showToast('Authenticator app setup completed successfully!');
+                resetVerificationFields('authAppCodeContainer');
+                authAppCodeError.classList.add('hidden');
+            });
+                        
+            // Resend verification code
+            resendCode.addEventListener('click', function() {
+                if (securityState.isResendActive) return;
+                                
+                startResendTimer();
+                showToast('New verification code sent to your phone');
+            });
+                        
+            // Resend email verification code
+            resendEmailCode.addEventListener('click', function() {
+                if (securityState.isEmailResendActive) return;
+                                
+                startEmailResendTimer();
+                showToast('New verification code sent to your email');
+            });
+                        
+            // Handle code input fields
+            const codeInputs = document.querySelectorAll('.code-input');
+            codeInputs.forEach((input, index) => {
+                input.addEventListener('input', function() {
+                    // Clear any error messages when user starts typing
+                    const containerId = this.closest('[id$="Container"]').id;
+                    if (containerId === 'verificationCodeContainer') {
+                        verificationCodeError.classList.add('hidden');
+                    } else if (containerId === 'emailCodeContainer') {
+                        emailCodeError.classList.add('hidden');
+                    } else if (containerId === 'authAppCodeContainer') {
+                        authAppCodeError.classList.add('hidden');
+                    }
+                                    
+                    if (this.value.length === 1) {
+                        if (index < codeInputs.length - 1) {
+                            codeInputs[index + 1].focus();
+                        } else {
+                            this.blur(); // Move focus away from the last input
+                        }
+                    }
+                                    
+                    // Auto-validate when all fields are filled
+                    const allInputs = Array.from(document.querySelectorAll(`#${containerId} input`));
+                    if (allInputs.every(i => i.value.length === 1)) {
+                        const enteredCode = allInputs.map(i => i.value).join('');
+                                                
+                        // For demo purposes, auto-submit if code is correct
+                        if (containerId === 'verificationCodeContainer' && enteredCode === securityState.verificationCode) {
+                            confirmVerification.click();
+                        } else if (containerId === 'emailCodeContainer' && enteredCode === securityState.emailVerificationCode) {
+                            confirmEmailVerification.click();
+                        } else if (containerId === 'authAppCodeContainer' && enteredCode === securityState.authAppCode) {
+                            verifyAuthApp.click();
+                        }
+                    }
+                });
+                                
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && this.value.length === 0) {
+                        if (index > 0) {
+                            codeInputs[index - 1].focus();
+                        }
+                    }
+                                    
+                    // Only allow numbers
+                    if (e.key.length === 1 && !/\d/.test(e.key)) {
+                        e.preventDefault();
+                    }
+                });
+                                
+                // Prevent pasting non-numeric values
+                input.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    const pasteData = e.clipboardData.getData('text/plain');
+                    if (/^\d+$/.test(pasteData)) {
+                        this.value = pasteData.charAt(0);
+                        if (this.value.length === 1 && index < codeInputs.length - 1) {
+                            codeInputs[index + 1].focus();
+                        }
+                    }
+                });
+            });
+                        
+            // Show toast notification
+            function showToast(message) {
+                const toast = document.getElementById('successToast');
+                document.getElementById('toastMessage').textContent = message;
+                toast.classList.remove('hidden');
+                                
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 5000);
+            }
+                        
+            // Show error notification
+            function showError(message) {
+                const toast = document.getElementById('errorToast');
+                document.getElementById('errorToastMessage').textContent = message;
+                toast.classList.remove('hidden');
+                                
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 5000);
+            }
+                        
+            // Reset verification fields
+            function resetVerificationFields(containerId) {
+                const inputs = document.querySelectorAll(`#${containerId} input`);
+                inputs.forEach(input => {
+                    input.value = '';
+                    input.classList.remove('error');
+                });
+                inputs[0].focus();
+            }
+                        
+            // Shake inputs for error effect
+            function shakeInputs(inputs) {
+                inputs.forEach(input => {
+                    input.classList.add('error');
+                    input.classList.add('shake');
+                    setTimeout(() => {
+                        input.classList.remove('shake');
+                    }, 500);
+                });
+            }
+                        
+            // Start resend timer for phone verification
+            function startResendTimer() {
+                securityState.isResendActive = true;
+                securityState.resendTimeout = 60;
+                resendTimer.classList.remove('hidden');
+                countdown.textContent = securityState.resendTimeout;
+                                
+                const timer = setInterval(() => {
+                    securityState.resendTimeout--;
+                    countdown.textContent = securityState.resendTimeout;
+                                    
+                    if (securityState.resendTimeout <= 0) {
+                        clearInterval(timer);
+                        resendTimer.classList.add('hidden');
+                        securityState.isResendActive = false;
+                    }
+                }, 1000);
+            }
+                        
+            // Start resend timer for email verification
+            function startEmailResendTimer() {
+                securityState.isEmailResendActive = true;
+                securityState.emailResendTimeout = 60;
+                emailResendTimer.classList.remove('hidden');
+                emailCountdown.textContent = securityState.emailResendTimeout;
+                                
+                const timer = setInterval(() => {
+                    securityState.emailResendTimeout--;
+                    emailCountdown.textContent = securityState.emailResendTimeout;
+                                    
+                    if (securityState.emailResendTimeout <= 0) {
+                        clearInterval(timer);
+                        emailResendTimer.classList.add('hidden');
+                        securityState.isEmailResendActive = false;
+                    }
+                }, 1000);
+            }
+                        
+            // Clear email resend timer
+            function clearEmailResendTimer() {
+                securityState.isEmailResendActive = false;
+                securityState.emailResendTimeout = 60;
+                emailResendTimer.classList.add('hidden');
+            }
+                        
+            // Demo: Show premium features modal for non-premium users
+            if (!document.querySelector('.premium-badge')) {
+                const premiumToggles = document.querySelectorAll('.bg-yellow-50 .toggle-switch input');
+                premiumToggles.forEach(toggle => {
+                    toggle.addEventListener('change', function() {
+                        if (this.checked) {
+                            showError('This feature requires a Premium subscription. Upgrade your account to access biometric verification and other premium security features.');
+                            this.checked = false;
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
